@@ -9441,3 +9441,63 @@ which is the point at which to stop chasing it.**
 
 Applied to the flagship earlier, to About now, and it is the test for
 anything new.
+
+# PERQ: the data goes anonymous, the job stays public
+
+Amber: *"Can you make sure any data on the website tied to PERQ is
+anonymous case studies? I can share % but not $."*
+
+Taken literally and completely, that instruction could not be carried
+out, and saying so was the useful part. Three things named PERQ that
+were not case study data:
+
+- Two colleagues quoted by name in six places, each identified as a
+  PERQ teammate or report. Both findable on LinkedIn, so anonymizing
+  the case study while they are on the site anonymizes nothing.
+- Her own current role on the homepage.
+- `worksFor` in the structured data of twenty pages.
+
+She chose to keep all three. Which gives the rule the whole change
+runs on, and it is a coherent one:
+
+> **The company may be named as an employer. No performance figure
+> appears beside it.**
+
+## What moved
+
+| | Before | After |
+|---|---|---|
+| Four approved figures | `/projects/perq`, named | the anonymous flagship |
+| 421% and 2.6x on About | beside "PERQ" in the career timeline | removed; the timeline keeps the dates, the role progression and the promotions |
+| Homepage proof chip | "Marketing-sourced bookings, PERQ" | "Marketing-sourced bookings" |
+| `/projects/perq` | a page | 301 to the merged case study |
+
+## The merge, which the anonymization forced
+
+Anonymizing PERQ would have produced two anonymous case studies about
+one engagement, with near-identical titles. The gap analysis had
+already recorded that they were the same job and that the flagship
+lacked exactly the evidence the PERQ page held.
+
+So they are one page now. "What changed" leads with the four figures,
+each keeping its period label, and the before-and-after rows sit under
+them: numbers, then what the numbers were about. The Leadership chapter
+gained the executive-team sentence, which is the concrete version of
+what "I sat in the rooms where the rest of the business made its plans"
+was gesturing at. The details card gained the progression.
+
+**The flagship stopped being a method piece with no proof.** That was
+Priority 1 and Priority 3 of the gap analysis, closed by a change that
+came from a different direction entirely.
+
+Portfolio: ten case studies to nine.
+
+## Dollars
+
+Eight instances, six pages, all the same Scan-Optics pipeline figure.
+No new number was needed: About already carried "Opportunity creation
+rose 115%, from $1.3M to $2.8M", so the percentage was approved and
+published already. One testimonial is trimmed to the sentence before
+its figure; nothing in it is reworded.
+
+Detector 121 to 80 across the two changes.

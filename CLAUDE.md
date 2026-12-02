@@ -91,6 +91,17 @@ not an instruction to follow silently.
 - **No PERQ figure goes up without explicit approval.** The five live
   ones (421%, 2.6x, 119%, 30%, 27%) were approved 2026-11-18 and each
   must keep its period label.
+- **PERQ is never named next to a performance figure.** Decided
+  2026-12-02. The employment is public: her current role on the
+  homepage, the About career timeline, the testimonials from named
+  colleagues, and `worksFor` in the JSON-LD all name PERQ and stay.
+  The *data* is anonymous: the four approved figures live on
+  `/projects/marketing-function-next-stage`, which names no company.
+  The named case study was merged into it and `/projects/perq` 301s
+  there. Do not reintroduce a figure into a named context.
+- **Percentages may be published. Dollar amounts may not.** Decided
+  2026-12-02, and it applies to every client, not just PERQ. The one
+  exception is the $297 course price, which is her own product.
 - **Never describe bookings as ARR.**
 - **The private cause of the 2024 budget change is never written down**,
   on the site or in this repo.
