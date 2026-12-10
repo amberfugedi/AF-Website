@@ -21,19 +21,50 @@ main { padding-bottom: 60px; }
 main section { padding: 0; }
 
 .ec-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
-.ec-hero { padding: clamp(50px, 6vw, 92px) 0 0; }
+/* The hero runs EDGE TO EDGE, which is the single biggest reason the
+   first draft felt weak at desktop width: a contained panel floating
+   inside a 1240 wrap inside a 1440 viewport reads as a card on a page
+   rather than as the top of one. The gradient now anchors the screen,
+   as it does on the homepage.
+   It is also two columns. The headline figure was below the fold,
+   which meant the strongest commercial fact on the site arrived after
+   a scroll. A recruiter now gets the claim and the proof of it in one
+   view, with the climb underneath. (Amber: "the desktop still feels
+   weak", 2026-12-10.) */
+.ec-hero { background: linear-gradient(118deg, rgba(218,212,245,0.62) 0%, rgba(251,213,228,0.34) 38%,
+  rgba(252,228,196,0.52) 100%); padding: clamp(44px, 6vw, 104px) 0 clamp(44px, 5.4vw, 92px);
+  margin-bottom: clamp(26px, 3vw, 44px); }
+.ec-hero-grid { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px);
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 86px); align-items: center; }
 .ec-panel { border-radius: clamp(20px, 2.4vw, 32px); padding: clamp(34px, 4.4vw, 72px); }
-.ec-hero-panel { background: linear-gradient(135deg, rgba(218,212,245,0.5), rgba(252,228,196,0.42)); }
 .ec-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); line-height: 1.5; opacity: 0.7; }
-.ec-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 4.6vw, 64px);
-  line-height: 1.05; letter-spacing: -0.028em; margin: 16px 0 0; max-width: 17ch; }
-.ec-deck { font-size: var(--fs-h4); line-height: 1.5; color: var(--body); max-width: 50ch; margin: 22px 0 0; }
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); line-height: 1.5; opacity: 0.72; }
+.ec-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5.6vw, 82px);
+  line-height: 1.0; letter-spacing: -0.034em; margin: 18px 0 0; max-width: 15ch; }
+.ec-deck { font-size: var(--fs-h4); line-height: 1.5; color: var(--body); max-width: 46ch; margin: 24px 0 0; }
 .ec-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(26px, 3vw, 38px) 0 0; list-style: none;
   padding: 0; }
 .ec-tags li { background: rgba(255,255,255,0.72); border-radius: 999px; padding: 7px 16px;
   font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600; color: var(--ink);
   line-height: 1.5; }
+
+/* The proof, in the hero. */
+.ec-proof { background: rgba(255,255,255,0.74); border-radius: clamp(18px, 2vw, 26px);
+  padding: clamp(28px, 3.2vw, 46px); }
+.ec-proof-n { display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(64px, 9vw, 132px); line-height: 0.86; letter-spacing: -0.045em; color: var(--ink); }
+.ec-proof-w { display: block; margin-top: 18px; font-size: var(--fs-h4); line-height: 1.32;
+  color: var(--ink); max-width: 20ch; }
+.ec-proof-when { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.5;
+  color: var(--body); }
+.ec-climb { list-style: none; margin: clamp(22px, 2.4vw, 30px) 0 0; padding: clamp(20px, 2.2vw, 26px) 0 0;
+  border-top: 1px solid rgba(46,42,39,0.14); display: grid; gap: 10px; }
+.ec-climb li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ec-climb span:first-child { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ec-climb span:last-child { font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
+.ec-climb li:last-child span:last-child { font-weight: 600; }
 
 /* The numbers, as slabs. Unmissable, and first. */
 /* The headline figure takes the width and reads across it: numeral
@@ -44,22 +75,14 @@ main section { padding: 0; }
 .ec-slabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.4vw, 18px); margin: clamp(16px, 1.8vw, 22px) 0 0; }
 .ec-slab { border-radius: clamp(16px, 1.8vw, 24px); padding: clamp(24px, 2.8vw, 40px); }
-.ec-slab:nth-child(1) {
-  background: rgba(218,212,245,0.5); grid-column: span 3;
-  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-  gap: clamp(20px, 3.4vw, 56px); align-items: center;
-}
-.ec-slab:nth-child(2) { background: rgba(252,228,196,0.5); }
-.ec-slab:nth-child(3) { background: rgba(251,213,228,0.46); }
-.ec-slab:nth-child(4) { background: rgba(217,239,211,0.5); }
+.ec-slab:nth-child(1) { background: rgba(252,228,196,0.5); }
+.ec-slab:nth-child(2) { background: rgba(251,213,228,0.46); }
+.ec-slab:nth-child(3) { background: rgba(217,239,211,0.5); }
 .ec-n { display: block; font-family: var(--font-display); font-weight: 600;
   font-size: clamp(40px, 4.4vw, 62px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
-.ec-slab:nth-child(1) .ec-n { font-size: clamp(56px, 8vw, 128px); }
 .ec-w { display: block; margin-top: 16px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink);
   max-width: 26ch; }
-.ec-slab:nth-child(1) .ec-w { margin-top: 0; font-size: var(--fs-h3); line-height: 1.3; max-width: 22ch; }
 .ec-when { display: block; margin-top: 10px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--body); }
-.ec-slab:nth-child(1) .ec-when { font-size: var(--fs-small); }
 .ec-note { margin: clamp(16px, 1.8vw, 22px) 0 0; font-size: var(--fs-small); color: var(--muted);
   line-height: 1.55; max-width: 76ch; }
 
@@ -127,11 +150,10 @@ main section { padding: 0; }
 .ec-wrap .quote-card { max-width: 640px; }
 .ec-wrap .cst-reflect { margin: clamp(54px, 6.4vw, 96px) 0 0; }
 
+@media (max-width: 980px) { .ec-hero-grid { grid-template-columns: 1fr; gap: 30px; } }
 @media (max-width: 860px) {
   .ec-slabs, .ec-ws { grid-template-columns: 1fr; }
   .ec-slab:nth-child(n), .ec-ws li:first-child { grid-column: auto; }
-  .ec-slab:nth-child(1) { display: block; }
-  .ec-slab:nth-child(1) .ec-w { margin-top: 14px; }
   .ec-ba li { grid-template-columns: 1fr; gap: 4px; }
   .ec-ba-arrow { display: none; }
 }
@@ -191,27 +213,38 @@ main section { padding: 0; }
   <!-- ============ /SHARED NAV ============ -->
 <main id="main">
 
-  <div class="ec-wrap">
-
-    <header class="ec-hero">
-      <div class="ec-panel ec-hero-panel">
-        <p class="ec-eyebrow">Marketing leadership &amp; growth</p>
-        <h1 class="ec-h1">Building a marketing function for its next stage of growth</h1>
-        <p class="ec-deck">A marketing team can be good at its work and still be built for the size the business used to be. This is the part underneath the campaigns: the roles, the operating model, the way performance is read, and the investment behind all of it.</p>
-        <ul class="ec-tags">
+  <header class="ec-hero">
+      <div class="ec-hero-grid">
+        <div>
+          <p class="ec-eyebrow">Marketing leadership &amp; growth</p>
+          <h1 class="ec-h1">Building a marketing function for its next stage of growth</h1>
+          <p class="ec-deck">A marketing team can be good at its work and still be built for the size the business used to be. This is the part underneath the campaigns: the roles, the operating model, the way performance is read, and the investment behind all of it.</p>
+          <ul class="ec-tags">
           <li>Organizational design</li>
           <li>Operating model</li>
           <li>Marketing intelligence</li>
           <li>Investment planning</li>
           <li>Executive leadership</li>
-        </ul>
+          </ul>
+        </div>
+        <div class="ec-proof">
+          <span class="ec-proof-n">421%</span>
+          <span class="ec-proof-w">year-over-year growth in marketing-sourced new customer bookings</span>
+          <span class="ec-proof-when">through October 15, 2026, against the equivalent 2025 period</span>
+          <ul class="ec-climb">
+            <li><span>Dec 2023</span><span>Director of Demand Generation</span></li>
+            <li><span>2025</span><span>Director of Growth Marketing</span></li>
+            <li><span>2026</span><span>Vice President, Growth Marketing</span></li>
+          </ul>
+        </div>
       </div>
-    </header>
+  </header>
+
+  <div class="ec-wrap">
 
     <section aria-labelledby="ec-r">
       <h2 id="ec-r" class="visually-hidden">Selected outcomes</h2>
       <div class="ec-slabs">
-        <div class="ec-slab"><span class="ec-n">421%</span><div><span class="ec-w">year-over-year growth in marketing-sourced new customer bookings</span><span class="ec-when">through October 15, 2026, against the equivalent 2025 period</span></div></div>
         <div class="ec-slab"><span class="ec-n">2.6x</span><span class="ec-w">median marketing-sourced new customer booking value</span><span class="ec-when">2025 to 2026</span></div>
         <div class="ec-slab"><span class="ec-n">119%</span><span class="ec-w">more organic MQLs</span><span class="ec-when">2025</span></div>
         <div class="ec-slab"><span class="ec-n">30%</span><span class="ec-w">forecast year-over-year reduction in professional services spending</span><span class="ec-when">2026 forecast</span></div>
