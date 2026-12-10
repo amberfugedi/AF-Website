@@ -31,6 +31,7 @@ disallows. Nothing is deployed until Amber approves a direction.
 Run from tools/gen/.
 """
 import os
+import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shell
@@ -46,6 +47,10 @@ OUT = concepts.OUT
 # PERQ figures carry their period labels wherever they appear.
 
 H1 = concepts.H1
+# The reference accents a phrase of the headline. Same words, one
+# clause set in italic -- no copy change.
+H1_EM = H1.replace('its next stage of growth',
+                   '<em>its next stage of growth</em>')
 DECK = concepts.DECK
 EYEBROW = concepts.EYEBROW
 LADDER = concepts.LADDER
@@ -466,6 +471,64 @@ CSS = '''
   .kit-res-head { flex-direction: column; gap: 6px; }
 }
 
+/* ----- the rest of the second reference -----
+   Amber: "You're missing several elements from the code I shared."
+   Correct: the first pass took four and left these. */
+
+/* An accented phrase in the headline. The reference sets `h1 em` in the
+   accent colour at normal weight; ours takes Newsreader italic in
+   --coral-deep, which is the only coral that may carry text. */
+.kit-lede-h1 em { font-style: italic; font-weight: 400; color: var(--coral-deep); }
+
+/* A lead paragraph that is bigger than body copy. */
+.kit-lead { font-size: var(--fs-intro); line-height: 1.55; color: var(--ink); }
+
+/* Numbered badges on the progression, not anonymous dots. Three stops
+   that are a sequence should be numbered like one. */
+.kit-rail li::before { display: none; }
+.kit-rail-dot { position: absolute; top: -14px; left: 0; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--lavender-mark); color: #FFFFFF;
+  display: grid; place-items: center; font-family: var(--font-body); font-size: 12px;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 4px var(--kit-ladder-ring, var(--bg)); }
+.kit-rail li { padding-top: 26px; }
+
+/* The scope of the function as a hairline list in a card. This is the
+   reference's list-card treatment, and it carries the seven areas
+   Amber asked to keep represented — go-to-market, demand generation
+   and sales enablement among them — which were otherwise absent. */
+.kit-cover { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(20px, 2.2vw, 28px); }
+.kit-cover h3 { margin: 0 0 4px; }
+.kit-cover ul { list-style: none; margin: 10px 0 0; padding: 0;
+  columns: 2; column-gap: clamp(20px, 2.6vw, 38px); }
+.kit-cover li { border-top: 1px solid var(--line); padding: 10px 0;
+  font-size: var(--fs-body); color: var(--body); break-inside: avoid; }
+
+/* A bold lead-in line above the body of a card. */
+.kit-wc-lead { display: block; font-size: var(--fs-body); font-weight: 600; color: var(--ink);
+  line-height: 1.45; margin: 0 0 10px; }
+
+/* The comparison on its own tinted band, so the page has another
+   change of surface before the end rather than running cream to the
+   footer. */
+.kit-band-blush { background: rgba(251, 213, 228, 0.34); border-color: rgba(217, 139, 168, 0.26); }
+
+/* The reflection as a band rather than a small floating card. The
+   quote was the weakest object on the page at 640px wide in the middle
+   of nothing. */
+.kit-reflect-band { background: var(--ink); border-radius: var(--radius);
+  padding: clamp(40px, 5vw, 72px) clamp(26px, 3.4vw, 56px); text-align: center; }
+.kit-reflect-band .kit-eyebrow { color: rgba(251, 213, 228, 0.9); }
+.kit-reflect-band blockquote { margin: 16px auto 0; max-width: 920px; }
+.kit-reflect-band p { font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.5rem); line-height: 1.22; letter-spacing: -0.015em;
+  color: var(--on-ink); margin: 0; text-wrap: balance; }
+
+@media (max-width: 620px) {
+  .kit-cover ul { columns: 1; }
+}
+
 /* ===== the spec sheet's own furniture (prototype only) ===== */
 .ks-item { padding: clamp(40px, 4.6vw, 72px) 0; border-top: 1px solid var(--line); }
 .ks-spec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
@@ -698,13 +761,40 @@ def summary_rule():
 
 
 def rail():
-    """The progression across the page rather than down it."""
+    """The progression across the page rather than down it, numbered."""
     items = '\n'.join('''          <li>
+            <span class="kit-rail-dot" aria-hidden="true">%d</span>
             <span class="kit-rail-when">%s</span>
             <span class="kit-rail-role">%s</span>
             <span class="kit-rail-what">%s</span>
-          </li>''' % (when, role, what) for when, role, what in LADDER)
+          </li>''' % (i + 1, when, role, what)
+                      for i, (when, role, what) in enumerate(LADDER))
     return '        <ul class="kit-rail">\n%s\n        </ul>' % items
+
+
+def cover_card():
+    """The scope of the function as a hairline list.
+
+    concepts.FUNCTION_AREAS exists because Amber asked that demand
+    generation, go-to-market and sales enablement stay represented. It
+    was not on this page in either concept; the reference's list-card
+    is where it belongs.
+    """
+    items = '\n'.join('            <li>%s</li>' % a for a in concepts.FUNCTION_AREAS)
+    return '''        <div class="kit-cover">
+          <h3 class="kit-eyebrow">What the function covers</h3>
+          <ul>
+%s
+          </ul>
+        </div>''' % items
+
+
+def reflection():
+    """The closing reflection as a band, not a small floating card."""
+    return '''      <figure class="kit-reflect-band">
+        <p class="kit-eyebrow">The reflection</p>
+        <blockquote><p>%s</p></blockquote>
+      </figure>''' % CLOSE
 
 
 def compare_panel():
@@ -753,7 +843,18 @@ def work_grid():
         if a['tint']:
             cls += ' kit-wc-' + a['tint']
         tag = ('<span class="kit-wc-tag">%s</span>' % a['tag']) if a['tag'] else ''
-        inner = paras(a['body'], indent=12)
+        # The reference lifts the opening claim out as its own bold
+        # line above the body. Where our copy already opens with a
+        # <strong>, that sentence is promoted rather than rewritten.
+        body = list(a['body'])
+        lead = ''
+        m = re.match(r'^<strong>(.+?)</strong>\s*(.*)$', body[0], re.S)
+        if m:
+            lead = '            <span class="kit-wc-lead">%s</span>\n' % m.group(1)
+            body[0] = m.group(2)
+            if not body[0].strip():
+                body.pop(0)
+        inner = lead + paras(body, indent=12)
         extra = ''
         if a.get('art'):
             extra += '\n' + app_preview()
@@ -1142,6 +1243,7 @@ def concept_e():
           <div>
             <p class="kit-eyebrow">Leadership</p>
             <h2 class="kit-split-h">Evolving the marketing function</h2>
+%s
           </div>
           <div class="kit-split-body">
 %s
@@ -1163,9 +1265,11 @@ def concept_e():
     </section>
 
     <section class="kit-wrap kit-sec" id="changed">
+      <div class="kit-band kit-band-blush">
 %s
-      <div style="margin-top: clamp(26px, 3vw, 40px)">
+        <div style="margin-top: clamp(26px, 3vw, 40px)">
 %s
+        </div>
       </div>
     </section>
 
@@ -1175,16 +1279,16 @@ def concept_e():
 
 %s
 %s
-''' % (EYEBROW, H1, DECK, summary_rule(),
+''' % (EYEBROW, H1_EM, DECK, summary_rule(),
        results_panel(),
        nav_bar(),
        split('The context', INSIGHT, INSIGHT_BODY),
-       paras(ROLE_BODY, indent=12), rail(),
+       cover_card(), paras(ROLE_BODY, indent=12), rail(),
        jump_nav(), work_grid(),
        split('What changed', 'The starting point, and the capabilities established',
              [CHANGED_LEAD]),
        compare_panel(),
-       quote(),
+       reflection(),
        concepts.shell_related(), concepts.CTA_BLOCK)
     render('concept-e', 'Concept E &#8212; the flagship, second reference',
            'Concept E',
