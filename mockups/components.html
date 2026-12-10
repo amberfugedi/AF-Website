@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Case study component kit &#8212; adapted from the Stitch export</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.cx-flag { background: var(--ink); color: var(--bg); margin: 0;
+  font-family: var(--font-body); font-size: 13px; line-height: 1.5; padding: 10px 20px; text-align: center; }
+.cx-flag a { color: var(--butter, #FCE4C4); }
+.cx-flag strong { letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; }
+main { padding-bottom: 60px; }
+/* styles.css carries a global `section { padding: 104px 0 }`. Each
+   concept owns its own vertical rhythm, so it is reset here rather than
+   fought with in three places. */
+main section { padding: 0; }
+
+/* ===== shared ===== */
+.kit-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.kit-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  margin: 0; }
+.kit-eyebrow-coral { color: var(--coral-deep); }
+
+/* ===== 1. kit-lede — results-led hero ===== */
+.kit-lede { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(28px, 4vw, 64px);
+  align-items: start; padding: clamp(40px, 5vw, 76px) 0 clamp(28px, 3.4vw, 48px); }
+.kit-lede-h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1);
+  line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); margin: 14px 0 0;
+  text-wrap: balance; }
+.kit-lede-deck { font-size: var(--fs-intro); line-height: 1.55; color: var(--body);
+  margin: 20px 0 0; max-width: 34em; }
+.kit-lede-card { background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(24px, 2.6vw, 34px); }
+.kit-lede-n { font-family: var(--font-display); font-weight: 500; font-variant-numeric: tabular-nums;
+  font-size: clamp(3.25rem, 2.4rem + 3.6vw, 5.5rem); line-height: 0.96; letter-spacing: -0.03em;
+  color: var(--ink); margin: 0; }
+.kit-lede-w { font-size: var(--fs-h4); line-height: 1.4; color: var(--ink); margin: 12px 0 0; }
+.kit-lede-when { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
+.kit-lede-dl { margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--line);
+  display: grid; gap: 12px; }
+.kit-lede-dl > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 14px;
+  align-items: baseline; }
+.kit-lede-dl dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.kit-lede-dl dd { font-size: var(--fs-small); line-height: 1.5; color: var(--body); margin: 0; }
+
+/* ===== 2. kit-figs — pastel performance metric cards ===== */
+.kit-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+.kit-fig { border-radius: 16px; padding: clamp(20px, 2vw, 28px); display: flex;
+  flex-direction: column; justify-content: space-between; gap: 18px; }
+.kit-fig-peach  { background: var(--peach); }
+.kit-fig-blush  { background: var(--blush); }
+.kit-fig-sage   { background: var(--sage); }
+.kit-fig-n { font-family: var(--font-display); font-weight: 500; font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0; }
+.kit-fig-w { font-size: var(--fs-body); line-height: 1.45; color: var(--ink); margin: 10px 0 0; }
+.kit-fig-when { font-size: var(--fs-small); color: var(--muted); margin: 0; }
+.kit-figs-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 16px 0 0; max-width: 62em; }
+
+/* ===== 3. kit-ladder — leadership progression timeline ===== */
+.kit-ladder { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative;
+  display: grid; gap: clamp(22px, 2.4vw, 34px); }
+.kit-ladder::before { content: ""; position: absolute; left: 4px; top: 7px; bottom: 7px;
+  width: 1px; background: var(--line); }
+.kit-ladder li { position: relative; }
+.kit-ladder li::before { content: ""; position: absolute; left: -30px; top: 5px; width: 9px;
+  height: 9px; border-radius: 50%; background: var(--lavender-mark);
+  box-shadow: 0 0 0 4px var(--kit-ladder-ring, var(--bg)); }
+.kit-ladder-when { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-ladder-role { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--fs-h4); line-height: 1.3; color: var(--ink); margin-top: 4px; }
+.kit-ladder-what { display: block; font-size: var(--fs-small); line-height: 1.55;
+  color: var(--body); margin-top: 6px; max-width: 42em; }
+
+/* ===== 4. kit-split — editorial split section ===== */
+.kit-split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 64px);
+  align-items: start; }
+.kit-split-h { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2);
+  line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin: 10px 0 0;
+  text-wrap: balance; }
+.kit-split-h em { font-style: italic; }
+.kit-split-body > p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); margin: 0; }
+.kit-split-body > p + p { margin-top: 18px; }
+.kit-split-body strong { color: var(--ink); font-weight: 600; }
+
+/* ===== 5. kit-pillars / kit-feat — strategic workstreams ===== */
+.kit-stream-head { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap; }
+.kit-jump { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.kit-jump a { display: inline-block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  color: var(--muted); text-decoration: none; padding: 5px 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6); border: 1px solid var(--line);
+  transition: color 150ms var(--ease), border-color 150ms var(--ease); }
+.kit-jump a:hover, .kit-jump a:focus-visible { color: var(--coral-deep);
+  border-color: rgba(184, 53, 74, 0.34); }
+
+.kit-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 24px);
+  margin-top: clamp(26px, 3vw, 40px); }
+.kit-pillar { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); }
+.kit-pillar-top { display: flex; align-items: baseline; gap: 12px; }
+.kit-pillar-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.08em; color: var(--coral-deep); }
+.kit-pillar-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.26; color: var(--ink); margin: 0; }
+.kit-pillar p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 14px 0 0; }
+.kit-pillar strong { color: var(--ink); font-weight: 600; }
+
+.kit-feat { border-radius: var(--radius); padding: clamp(26px, 3vw, 44px);
+  margin-top: clamp(16px, 1.8vw, 24px); display: grid;
+  grid-template-columns: 1fr 1fr; gap: clamp(26px, 3.4vw, 52px); align-items: center; }
+.kit-feat-lav { background: var(--lavender); }
+.kit-feat-sage { background: var(--sage); }
+.kit-feat-kicker { display: flex; align-items: baseline; gap: 12px; }
+.kit-feat-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.22; color: var(--ink); margin: 12px 0 0; text-wrap: balance; }
+.kit-feat p { font-size: var(--fs-body); line-height: 1.66; color: var(--body); margin: 16px 0 0; }
+.kit-feat strong { color: var(--ink); font-weight: 600; }
+.kit-feat-link { display: inline-block; margin-top: 18px; font-size: var(--fs-small);
+  font-weight: 600; color: var(--coral-deep); text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.kit-feat-link:hover { text-decoration-color: var(--coral-deep); }
+.kit-feat-actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 18px; }
+.kit-feat-actions .btn { margin: 0; }
+
+/* ===== 6/7. kit-app — application preview, still as trigger ===== */
+.kit-app { margin: 0; }
+.kit-app a.art-open { display: block; position: relative; padding: 0; border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden; background: var(--bg-raised); line-height: 0;
+  box-shadow: var(--shadow-soft); }
+.kit-app a.art-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+  object-fit: cover; object-position: top left; }
+.kit-app-play { position: absolute; left: 14px; bottom: 14px; display: inline-flex;
+  align-items: center; gap: 8px; background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: 14px; padding: 8px 14px; font-family: var(--font-body);
+  font-size: var(--fs-small); font-weight: 600; color: var(--ink); line-height: 1.2; }
+.kit-app-play svg { width: 14px; height: 14px; flex: none; }
+.kit-app figcaption { font-size: var(--fs-small); line-height: 1.55; color: var(--muted);
+  margin-top: 12px; }
+
+/* ===== kit-pair — figures beside a narrative ===== */
+.kit-pair { display: grid; gap: 0; background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--line); border-radius: 16px; }
+.kit-pair > div { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 18px;
+  align-items: baseline; padding: clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 26px); }
+.kit-pair > div + div { border-top: 1px solid var(--line); }
+.kit-pair-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.kit-pair-w { font-size: var(--fs-small); line-height: 1.5; color: var(--body); }
+.kit-pair-w span { display: block; color: var(--muted); margin-top: 3px; }
+
+/* ===== 8. kit-ba — before and after ===== */
+.kit-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.8vw, 24px);
+  align-items: stretch; }
+.kit-ba-card { border-radius: var(--radius); padding: clamp(22px, 2.2vw, 30px);
+  display: flex; flex-direction: column; }
+.kit-ba-was { background: var(--bg-raised); border: 1px solid var(--line); }
+.kit-ba-now { background: var(--lavender); }
+.kit-ba-card h3 { margin: 0 0 4px; }
+.kit-ba-rows { list-style: none; margin: 0; padding: 0; flex: 1; display: grid;
+  grid-auto-rows: 1fr; }
+.kit-ba-rows li { display: flex; align-items: center; font-size: var(--fs-body);
+  line-height: 1.5; padding: 14px 0; border-top: 1px solid var(--line); }
+.kit-ba-was .kit-ba-rows li { color: var(--body); }
+.kit-ba-now .kit-ba-rows li { color: var(--ink); border-top-color: rgba(46, 42, 39, 0.14); }
+
+/* ===== contained bands ===== */
+/* DIGITAL-SYSTEM.md 12a: "Nothing on a case study runs edge to edge
+   except .cst-nav". The Stitch export bands its leadership section full
+   bleed; here the band is a contained panel so the rule holds and the
+   aura stays visible down both margins. */
+.kit-band { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(28px, 3.4vw, 54px); }
+.kit-band-lav { background: rgba(218, 212, 245, 0.42); border-color: rgba(133, 121, 201, 0.2); }
+
+.kit-sec { padding: clamp(44px, 5.2vw, 84px) 0 0; }
+.kit-sec-tight { padding-top: clamp(28px, 3.2vw, 46px); }
+.kit-quote { max-width: 640px; margin: clamp(32px, 4vw, 56px) auto 0; }
+
+/* ===== responsive ===== */
+@media (max-width: 1000px) {
+  .kit-lede { grid-template-columns: 1fr; gap: 32px; }
+  .kit-feat { grid-template-columns: 1fr; gap: 28px; }
+  .kit-pillars { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .kit-split { grid-template-columns: 1fr; gap: 20px; }
+  .kit-figs { grid-template-columns: 1fr; }
+  .kit-ba { grid-template-columns: 1fr; }
+  .kit-ba-rows { grid-auto-rows: auto; }
+}
+@media (max-width: 620px) {
+  .kit-pillars { grid-template-columns: 1fr; }
+  .kit-lede-dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .kit-stream-head { align-items: flex-start; }
+}
+
+/* ===== the spec sheet's own furniture (prototype only) ===== */
+.ks-item { padding: clamp(40px, 4.6vw, 72px) 0; border-top: 1px solid var(--line); }
+.ks-spec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
+  margin: 0 0 clamp(26px, 3vw, 40px); }
+.ks-spec h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.2; color: var(--ink); margin: 6px 0 0; grid-column: 1; }
+.ks-spec .ks-meta { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 10px;
+  align-content: start; padding-top: 4px; }
+.ks-spec .ks-meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; }
+.ks-spec .ks-meta dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ks-spec .ks-meta dd { font-size: var(--fs-small); line-height: 1.5; color: var(--body);
+  margin: 0; font-family: var(--font-body); }
+.ks-spec .ks-meta code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em; }
+.ks-spec > p { grid-column: 1; font-size: var(--fs-body); line-height: 1.62; color: var(--body);
+  margin: 12px 0 0; max-width: 40em; }
+.ks-stage { background: var(--bg); border: 1px dashed rgba(46, 42, 39, 0.18);
+  border-radius: var(--radius); padding: clamp(22px, 2.6vw, 40px); }
+.ks-stage-plain { background: none; border: none; padding: 0; }
+.ks-intro { padding: clamp(44px, 5vw, 80px) 0 clamp(8px, 1vw, 16px); }
+.ks-intro h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1);
+  line-height: 1.12; color: var(--ink); margin: 14px 0 0; text-wrap: balance; }
+.ks-intro p { font-size: var(--fs-intro); line-height: 1.55; color: var(--body);
+  margin: 20px 0 0; max-width: 40em; }
+.ks-flag { background: rgba(252, 228, 196, 0.5); border: 1px solid rgba(215, 179, 107, 0.5);
+  border-radius: 16px; padding: 18px 22px; margin: 26px 0 0; }
+.ks-flag p { font-size: var(--fs-small); line-height: 1.6; color: var(--body); margin: 0;
+  max-width: none; }
+.ks-flag p + p { margin-top: 10px; }
+.ks-flag strong { color: var(--ink); }
+@media (max-width: 860px) {
+  .ks-spec { grid-template-columns: 1fr; }
+  .ks-spec .ks-meta { grid-column: 1; grid-row: auto; padding-top: 14px; }
+}
+
+</style>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="cx-flag"><strong>Component kit</strong> Ten components adapted from Amber&#8217;s Stitch export onto the real design system. Nothing here is live.</p>
+  <div class="aura" aria-hidden="true">
+    <span class="aura-blob aura-blob-1"></span>
+    <span class="aura-blob aura-blob-2"></span>
+    <span class="aura-blob aura-blob-3"></span>
+    <span class="aura-blob aura-blob-4"></span>
+  </div>
+  <!-- ============ SHARED NAV — keep in sync across all pages ============
+       Only the aria-current="page" attribute changes per page. -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/expertise">Expertise</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/projects" aria-current="true">Work</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="work-menu" aria-label="Show work categories"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Work</span>
+          <ul class="nav-drop-menu" id="work-menu">
+            <li><a href="/projects#in-house">Marketing leadership &amp; growth</a></li>
+            <li><a href="/projects#client-work">Consulting &amp; client work</a></li>
+            <li><a href="/projects#builds">Systems, technology &amp; AI</a></li>
+            <li><a href="/projects#independent">Independent &amp; industry</a></li>
+          </ul>
+        </li>
+        <li><a href="/my-approach">My Approach</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Services</span>
+          <ul class="nav-drop-menu" id="services-menu">
+            <li><a href="/services/consulting">Consulting</a></li>
+            <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+            <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+            <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+          </ul>
+        </li>
+        <li class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="shop-menu">Shop<span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Shop</span>
+          <ul class="nav-drop-menu" id="shop-menu">
+            <li><a href="/courses">Courses</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+        <!-- Student login pulled 2026-08-22: learn.amberfugedi.com returns 502. Restore per TODO.md. -->
+        <li class="nav-note" aria-hidden="true"><span>Have something in mind?</span></li>
+        <li><a class="nav-cta" href="/about#contact">Let's talk</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- ============ /SHARED NAV ============ -->
+<main id="main">
+    <section class="kit-wrap ks-intro">
+      <p class="kit-eyebrow kit-eyebrow-coral">Component kit</p>
+      <h1>Ten case study components, adapted from the Stitch export</h1>
+      <p>Each one rendered at size on the real stylesheet, with what was taken from the export,
+        what was changed and why. Nothing here is live.</p>
+      <div class="ks-flag">
+        <p><strong>Two things the export supplies that I cannot.</strong> It shows a generated
+          screenshot of the application hosted on Google&#8217;s CDN, and a hand-built modal of
+          invented app screens and figures. Neither can go on the site: one is an image of
+          nothing, the other is a fabricated product interface presented as real work. Component
+          06 uses the one real asset instead.</p>
+        <p><strong>Area 03, people development, is still the weak one.</strong> In this system a
+          card means the area is described and a panel means it carries evidence, so 03 is a card.
+          The only verified source for it is a single line of your resume. Give me the employee
+          development, organizational design or culture work behind it and it graduates to a
+          panel, which is where it belongs.</p>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">01 &#183; Adapted</p>
+        <h2>Results-led case study hero</h2>
+        <p>The export’s strongest idea. The headline figure and the engagement meta become one object on the right of the hero, instead of a meta row and a separate results strip further down. A recruiter sees the result and the scope of the role in the same glance.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-lede</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-lede</code></dd></div>
+          <div><dt>Export</dt><dd>Adapted</dd></div>
+          <div><dt>Changed</dt><dd>Figure set in Newsreader at up to 88px rather than the export’s 44px sans — the display face carries display sizes, and this is the largest number on the page. The card is a white card on 1px <code>--line</code> with no shadow. The export’s prominent job title under the H1 is folded into the meta list instead: this page names no employer, and a VP title at title-lg beside four approved figures narrows that more than the meta row does.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage ks-stage-plain">
+      <div class="kit-lede">
+        <div>
+          <a class="cst-back" href="/projects">All case studies</a>
+          <p class="kit-eyebrow kit-eyebrow-coral">Marketing leadership &amp; growth</p>
+          <h1 class="kit-lede-h1">Building a marketing function for its next stage of growth</h1>
+          <p class="kit-lede-deck">A marketing team can be good at its work and still be built for the size the business used to be. This is the part underneath the campaigns: the roles, the operating model, the way performance is read, and the investment behind all of it.</p>
+        </div>
+        <div class="kit-lede-card">
+          <p class="kit-lede-n">421%</p>
+          <p class="kit-lede-w">year-over-year growth in marketing-sourced new customer bookings</p>
+          <p class="kit-lede-when">through October 15, 2026, against the equivalent 2025 period</p>
+          <dl class="kit-lede-dl">
+          <div><dt>Context</dt><dd>Senior in-house marketing leadership</dd></div>
+          <div><dt>Scope</dt><dd>The whole marketing function</dd></div>
+          <div><dt>Period</dt><dd>December 2023 to present</dd></div>
+          <div><dt>Focus</dt><dd>Organizational design, operating model, marketing intelligence, investment planning</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">02 &#183; Rejected treatment, kept structure</p>
+        <h2>Pastel performance metric cards</h2>
+        <p>The three supporting figures, each with its period label. Equal weight, equal height, read as a set.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-fig</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-figs</code></dd></div>
+          <div><dt>Export</dt><dd>Rejected treatment, kept structure</dd></div>
+          <div><dt>Changed</dt><dd>The export puts all three on white with a hairline and a shadow. These take peach, blush and sage at full strength — the pastels are the brand’s own, and an all-white strip is what made the last round read restrained. Figures and labels are <code>--ink</code>, period labels <code>--muted</code>: the pastels stay fill-only. 16px radius per §8, compact cards inside a grid.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-figs">
+        <div class="kit-fig kit-fig-peach">
+          <div>
+            <p class="kit-fig-n">2.6x</p>
+            <p class="kit-fig-w">median marketing-sourced new customer booking value</p>
+          </div>
+          <p class="kit-fig-when">2025 to 2026</p>
+        </div>
+        <div class="kit-fig kit-fig-blush">
+          <div>
+            <p class="kit-fig-n">119%</p>
+            <p class="kit-fig-w">more organic MQLs</p>
+          </div>
+          <p class="kit-fig-when">2025</p>
+        </div>
+        <div class="kit-fig kit-fig-sage">
+          <div>
+            <p class="kit-fig-n">30%</p>
+            <p class="kit-fig-w">forecast year-over-year reduction in professional services spending</p>
+          </div>
+          <p class="kit-fig-when">2026 forecast</p>
+        </div>
+      </div>
+      <p class="kit-figs-note">Selected marketing performance and investment outcomes. The results came from the whole team and the wider business working toward the same targets.</p>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">03 &#183; Adopted</p>
+        <h2>Leadership progression timeline</h2>
+        <p>Three titles in just over two years is the clearest evidence of trajectory on the page, and a rail with dated stops reads it in one pass where a paragraph does not. Genuinely new — nothing in the existing system does this.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-ladder</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-ladder</code></dd></div>
+          <div><dt>Export</dt><dd>Adopted</dd></div>
+          <div><dt>Changed</dt><dd>Rail and dots on <code>--line</code> and <code>--lavender-mark</code>. Dates in Manrope 600, tracked and uppercase, which is the established eyebrow treatment; the export’s Spline Sans Mono is not in the stack. Roles in Newsreader at <code>--fs-h4</code>. The dot ring takes the panel colour so the component works on cream or inside a band.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-band kit-band-lav" style="--kit-ladder-ring: #F1EEFB">
+        <ul class="kit-ladder">
+          <li>
+            <span class="kit-ladder-when">Dec 2023</span>
+            <span class="kit-ladder-role">Director of Demand Generation</span>
+            <span class="kit-ladder-what">Acquisition strategy, pipeline generation and marketing performance.</span>
+          </li>
+          <li>
+            <span class="kit-ladder-when">2025</span>
+            <span class="kit-ladder-role">Director of Growth Marketing &amp; Enablement</span>
+            <span class="kit-ladder-what">The brief widens from demand generation to the function around it.</span>
+          </li>
+          <li>
+            <span class="kit-ladder-when">2026</span>
+            <span class="kit-ladder-role">Vice President, Growth Marketing &amp; Enablement</span>
+            <span class="kit-ladder-what">Ownership of the whole function, and a seat on the Executive Leadership Team.</span>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">04 &#183; Adopted</p>
+        <h2>Editorial split section</h2>
+        <p>Eyebrow and heading at 5 columns, body at 7. The export leans on this for every narrative section and it is right: the heading gets to be a statement rather than a label, and the body keeps a sane measure without a hard max-width.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-split</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-split</code></dd></div>
+          <div><dt>Export</dt><dd>Adopted</dd></div>
+          <div><dt>Changed</dt><dd>Our type scale throughout. Collapses to one column at 860px, heading first.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-split">
+        <div>
+          <p class="kit-eyebrow">The context</p>
+          <h2 class="kit-split-h">A growing business outgrows the shape its marketing was built for, and it usually happens while the campaigns are <em>still working.</em></h2>
+        </div>
+        <div class="kit-split-body">
+          <p>What lags is the structure underneath: roles drawn for an earlier size of company, operating knowledge living in individual heads, and a record of what has been spent and what it returned sitting in several places at once.</p>
+          <p>None of that is a failure. It is what happens when a function keeps delivering while the business around it changes shape. <strong>The question is never how to fix marketing.</strong> It is what marketing needs to become so the next stage of growth does not have to wait for it.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">05 &#183; Adapted — this is the fix</p>
+        <h2>Strategic workstreams</h2>
+        <p>Five areas of work. The brief says not to reproduce five identical numbered rows, and the export’s own answer is better than mine was: three equal cards for the areas that are described, and a full-width panel for each area that carries evidence. The composition now means something — <strong>a card is a claim, a panel is a claim with proof behind it.</strong></p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-pillars / kit-feat</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-areas</code></dd></div>
+          <div><dt>Export</dt><dd>Adapted — this is the fix</dd></div>
+          <div><dt>Changed</dt><dd>Cards are white on a hairline; panels take lavender (the application) and sage (the commercial result), which is the two-set colour cap respected: the tint marks evidence, not category. The numbered chips in the heading row are kept as real in-page navigation. 03, people development, is a card and not a panel because there is no verified evidence for it yet — see the note at the top of this sheet.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-stream-head">
+        <div>
+          <p class="kit-eyebrow">What I built</p>
+          <h2 class="kit-split-h">Building the function</h2>
+        </div>
+        <ul class="kit-jump">
+          <li><a href="#area-01">01</a></li>
+          <li><a href="#area-02">02</a></li>
+          <li><a href="#area-03">03</a></li>
+          <li><a href="#area-04">04</a></li>
+          <li><a href="#area-05">05</a></li>
+        </ul>
+      </div>
+      <div class="kit-pillars">
+        <article class="kit-pillar" id="area-01">
+          <div class="kit-pillar-top">
+            <span class="kit-pillar-n">01</span>
+            <h3 class="kit-pillar-h">Business strategy and investment planning</h3>
+          </div>
+          <p><strong>Start from the business plan, not the marketing plan.</strong> The first question was where the company intended to be, and what it would need from marketing to get there.</p>
+          <p>I direct the annual marketing budget: resource allocation, forecasting and scenario-based financial planning, argued in the same language as every other commercial case.</p>
+        </article>
+        <article class="kit-pillar" id="area-03">
+          <div class="kit-pillar-top">
+            <span class="kit-pillar-n">03</span>
+            <h3 class="kit-pillar-h">Organizational design and people development</h3>
+          </div>
+          <p>I drew the roles the function would need at the next stage, then worked out which of them existed, which could be grown into, and which had to be brought in.</p>
+          <p>The function was rebuilt that way, designing the roles and developing the talent inside the budget that already existed rather than against a case for a bigger one.</p>
+        </article>
+        <article class="kit-pillar" id="area-04">
+          <div class="kit-pillar-top">
+            <span class="kit-pillar-n">04</span>
+            <h3 class="kit-pillar-h">Marketing operations and infrastructure</h3>
+          </div>
+          <p>How the work actually moves: who decides, what gets written down, and what the team can hand on without a meeting.</p>
+          <p><strong>A function that only runs when a particular person is in the room has a ceiling.</strong> The operating model is what takes that ceiling off.</p>
+        </article>
+      </div>
+      <article class="kit-feat kit-feat-lav" id="area-02">
+        <div>
+          <div class="kit-feat-kicker">
+            <span class="kit-pillar-n">02</span>
+            <span class="kit-eyebrow">Built, not commissioned</span>
+          </div>
+          <h3 class="kit-feat-h">Marketing intelligence and application development</h3>
+          <p>One place to read performance, with the age of every figure visible, so a quarter can be set against the same quarter two years back.</p>
+          <p>I started from the decisions rather than from the data, then <strong>designed and built the application myself, a feature at a time.</strong> It supports historical benchmarking, attribution analysis and investment decisions.</p>
+          <a class="kit-feat-link" href="/projects/business-intelligence">Read the case study on
+            the application</a>
+        </div>
+        <figure class="kit-app">
+          <a class="art-open" href="/business-intelligence-demo.mp4" data-caption="An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented." data-poster="/business-intelligence-poster.webp">
+            <img src="/business-intelligence-poster.webp" alt="A view of the marketing intelligence application."
+                 width="1280" height="800" loading="lazy" decoding="async">
+            <span class="kit-app-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See the
+              application</span>
+          </a>
+          <figcaption>An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented.</figcaption>
+        </figure>
+      </article>
+      <article class="kit-feat kit-feat-sage" id="area-05">
+        <div>
+          <div class="kit-feat-kicker">
+            <span class="kit-pillar-n">05</span>
+            <span class="kit-eyebrow">Commercial outcome</span>
+          </div>
+          <h3 class="kit-feat-h">Commercial strategy and execution</h3>
+          <p>Full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it.</p>
+          <p>With Sales, <strong>targeted account-based campaigns and outbound sequences</strong> aimed at new customer acquisition and at cross-sell and upsell into the existing base. Those three motions start from different places and close on different timelines, and running them as one program is how marketing reports a healthy number Sales does not recognize.</p>
+          <a class="kit-feat-link" href="/projects/demand-generation-to-revenue">Read the case study
+            on connecting demand generation to revenue</a>
+        </div>
+        <div class="kit-pair">
+          <div>
+            <span class="kit-pair-n">80%</span>
+            <span class="kit-pair-w">of new customers sourced by marketing<span>2026 to date</span></span>
+          </div>
+          <div>
+            <span class="kit-pair-n">80% / 50%</span>
+            <span class="kit-pair-w">more paid search conversions, at half the cost per conversion</span>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">06 &#183; Adapted — fabrication removed</p>
+        <h2>Application preview</h2>
+        <p>A still of the application that is itself the trigger: it opens the existing lightbox over the page. Decided this morning that a walkthrough does not sit inline, and this keeps the thing visible without playing it.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-app</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-app</code></dd></div>
+          <div><dt>Export</dt><dd>Adapted — fabrication removed</dd></div>
+          <div><dt>Changed</dt><dd><strong>The export’s version cannot ship.</strong> It loads a generated image from <code>lh3.googleusercontent.com</code> and opens a hand-built modal captioned “Performance &amp; Investment Workbench” with invented figures in it (“24h / CRM &amp; spend synced”). That is a fabricated product interface presented as real work. This uses the one real asset — the anonymized mock already on the business-intelligence page — with its existing disclosure caption, and the site’s own lightbox.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div style="max-width: 560px">
+        <figure class="kit-app">
+          <a class="art-open" href="/business-intelligence-demo.mp4" data-caption="An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented." data-poster="/business-intelligence-poster.webp">
+            <img src="/business-intelligence-poster.webp" alt="A view of the marketing intelligence application."
+                 width="1280" height="800" loading="lazy" decoding="async">
+            <span class="kit-app-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See the
+              application</span>
+          </a>
+          <figcaption>An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented.</figcaption>
+        </figure>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">07 &#183; Adapted</p>
+        <h2>Figures beside a narrative</h2>
+        <p>Two figures that belong to one argument, set against the paragraph that explains them rather than floated off into the results strip. Used inside the commercial panel above.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-pair</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-pair</code></dd></div>
+          <div><dt>Export</dt><dd>Adapted</dd></div>
+          <div><dt>Changed</dt><dd>Warm card at <code>rgba(255,255,255,0.52)</code> per §8, so it reads as a surface inside a tinted panel rather than a second card.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div style="max-width: 520px">
+      <div class="kit-pair">
+        <div>
+          <span class="kit-pair-n">80%</span>
+          <span class="kit-pair-w">of new customers sourced by marketing<span>2026 to date</span></span>
+        </div>
+        <div>
+          <span class="kit-pair-n">80% / 50%</span>
+          <span class="kit-pair-w">more paid search conversions, at half the cost per conversion</span>
+        </div>
+      </div>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">08 &#183; Adopted — better than mine</p>
+        <h2>Before-and-after comparison</h2>
+        <p>The starting point against what was established. Two cards, the second tinted, so the direction of travel is visible before a word is read.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-ba</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-ba (replaces the current one)</code></dd></div>
+          <div><dt>Export</dt><dd>Adopted — better than mine</dd></div>
+          <div><dt>Changed</dt><dd>The export solves the alignment bug I solved differently and worse. I had merged the two lists into a single grid, which guaranteed alignment but lost the two cards. The export keeps two cards and gives each five explicit equal rows, so pairs cannot drift even when one side wraps to two lines. Adopted as-is, on our radius and our lavender. Rows unlock and stack at 860px.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-ba">
+        <article class="kit-ba-card kit-ba-was">
+          <h3 class="kit-eyebrow">The starting point</h3>
+          <ul class="kit-ba-rows">
+            <li>Roles drawn for an earlier size of company</li>
+            <li>Operating knowledge living in individual heads</li>
+            <li>A record of spend and return sitting in several places</li>
+            <li>A marketing plan written first</li>
+            <li>Investment argued case by case</li>
+          </ul>
+        </article>
+        <article class="kit-ba-card kit-ba-now">
+          <h3 class="kit-eyebrow">The capabilities established</h3>
+          <ul class="kit-ba-rows">
+            <li>Roles drawn for the stage the business is heading into</li>
+            <li>One operating model the team helped shape and can hand on</li>
+            <li>Performance in one place, with the age of every figure visible</li>
+            <li>A marketing plan written from the business plan, and shorter for it</li>
+            <li>An investment case in the same language as every other commercial one</li>
+          </ul>
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">09 &#183; Already shipped — convergence</p>
+        <h2>Related work</h2>
+        <p>Contained lavender panel, eyebrow, two cards picked on complementary competency, “View all case studies” underneath.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.cst-rel-panel</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-rel-panel</code></dd></div>
+          <div><dt>Export</dt><dd>Already shipped — convergence</dd></div>
+          <div><dt>Changed</dt><dd><strong>No change needed.</strong> The export independently arrived at almost exactly the component that shipped this morning — same panel, same rounded tint, same two-card grid, same trailing link. Worth noting as a check on the existing design rather than a reason to change it.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage ks-stage-plain">
+    <section class="cst-related" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="cst-rel-panel reveal">
+          <p class="cst-rel-eyebrow">Related work</p>
+          <h2 class="cst-rel-h" id="rel-title">Explore more case studies.</h2>
+          <ul class="cst-rel-grid">
+            <li><a href="/projects/demand-generation-to-revenue"><span class="cst-rel-tag">Marketing leadership &amp; growth</span><span class="cst-rel-name">Connecting demand generation to revenue</span><span class="cst-rel-what">The commercial half of the same job: marketing and sales working to one outcome.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+            <li><a href="/projects/business-intelligence"><span class="cst-rel-tag">Systems, technology &amp; AI</span><span class="cst-rel-name">Building the reporting the business plans from</span><span class="cst-rel-what">The reporting the planning work runs on, and the application behind it.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+          </ul>
+          <p class="cst-rel-all"><a href="/projects">View all case studies<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+        </div>
+      </div>
+    </section>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">10 &#183; Partly adopted</p>
+        <h2>Closing CTA</h2>
+        <p>The site-wide pre-footer CTA, unchanged on every page that has one.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.cta-band</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cta-band</code></dd></div>
+          <div><dt>Export</dt><dd>Partly adopted</dd></div>
+          <div><dt>Changed</dt><dd><strong>Nothing to adopt: the export converged on what we already do.</strong> Its highlight marker behind “comes next” is our <code>.tab-em .tab-butter</code>, and its dark closing panel is our warm-dark <code>.cta-band</code>, which has been the pre-footer treatment on every page for weeks. What is left behind is its palette (<code>#34302B</code> on <code>#A33529</code>, neither of them ours) and the fake inquiry modal attached to the button — a form that validates nothing and reports “Note received” to the visitor. The real button goes to <code>/about#contact</code>.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage ks-stage-plain">
+
+    <!-- ============ Pre-footer CTA ============ -->
+    <section class="cta-band-wrap" aria-label="Get in touch">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>Let&#8217;s figure out what <span class="tab-em tab-butter">comes next.</span></h2>
+          <p>Share what you&#8217;re trying to accomplish, what feels unclear, or where you need support.</p>
+          <a class="btn btn-arrow" href="/about#contact">Let&#8217;s talk</a>
+        </div>
+      </div>
+    </section>
+
+      </div>
+    </section>
+</main>
+  <!-- ============ SHARED FOOTER — keep in sync across all pages ============
+       Brand block, three labelled link columns, then a bottom bar.
+       404.html carries this same markup with a leading slash on every
+       internal href; everything else is relative. -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+          <p>Marketing strategy, fractional leadership, workflow and AI, and practical courses. Based in Connecticut.</p>
+        </div>
+
+        <div class="footer-cols">
+          <nav class="footer-col" aria-labelledby="ft-work">
+            <p class="footer-head" id="ft-work">What I do</p>
+            <ul>
+              <li><a href="/expertise">Expertise</a></li>
+              <li><a href="/projects">Work</a></li>
+              <li><a href="/my-approach">My Approach</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-svc">
+            <p class="footer-head" id="ft-svc">Services</p>
+            <ul>
+              <li><a href="/services/consulting">Consulting</a></li>
+              <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+              <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+              <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+              <li><a href="/services">All services</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-shop">
+            <p class="footer-head" id="ft-shop">Shop</p>
+            <ul>
+              <li><a href="/courses">Courses</a></li>
+              <!-- Student login pulled 2026-08-22: subdomain returns 502. Restore per TODO.md. -->
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-talk">
+            <p class="footer-head" id="ft-talk">Get in touch</p>
+            <ul>
+              <li><a href="/about">About Amber</a></li>
+              <li><a href="/about#contact">Start a conversation</a></li>
+              <li><a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/amberfugedi" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>© <span id="year">2026</span> Amber Fugedi · Connecticut, USA</p>
+        <p class="footer-legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============ /SHARED FOOTER ============ -->
+<script src="/main.js" defer></script>
+</body>
+</html>
