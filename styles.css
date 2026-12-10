@@ -9203,6 +9203,11 @@ footer p,
 .page-case .site-foot .wrap,
 .page-case footer .wrap { max-width: min(1240px, 88vw); }
 .cst-hero { padding: calc(var(--nav-h) + 56px) 0 0; }
+/* 21px of text is half a tap target. The padding takes it to 45px and
+   the negative top margin keeps it sitting exactly where it did, so the
+   hit area grows and the composition does not move. Same fix the site
+   already makes for .arrow-link and .more-list a. (UX audit,
+   2026-12-10.) */
 .cst-back {
   display: inline-block;
   font-size: var(--fs-eyebrow);
@@ -9211,10 +9216,12 @@ footer p,
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
-  margin-bottom: 18px;
+  padding: 12px 0;
+  margin-top: -12px;
+  margin-bottom: 6px;
 }
 .cst-back:hover { color: var(--coral-deep); }
-.cst-hero .cst-back { margin-bottom: 20px; }
+.cst-hero .cst-back { margin-bottom: 8px; }
 .cst-cat {
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
