@@ -617,23 +617,39 @@ C_CSS = '''
   line-height: 1.5; }
 
 /* The numbers, as slabs. Unmissable, and first. */
-.ec-slabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+/* The headline figure takes the width and reads across it: numeral
+   left, what it measures right. The other three sit equal beneath.
+   The first draft gave the full width to 421% AND to 30%, which handed
+   the most space on the page to its weakest figure and left both slabs
+   two-thirds empty. */
+.ec-slabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.4vw, 18px); margin: clamp(16px, 1.8vw, 22px) 0 0; }
 .ec-slab { border-radius: clamp(16px, 1.8vw, 24px); padding: clamp(24px, 2.8vw, 40px); }
-.ec-slab:nth-child(1) { background: rgba(218,212,245,0.5); grid-column: span 2; }
+.ec-slab:nth-child(1) {
+  background: rgba(218,212,245,0.5); grid-column: span 3;
+  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: clamp(20px, 3.4vw, 56px); align-items: center;
+}
 .ec-slab:nth-child(2) { background: rgba(252,228,196,0.5); }
 .ec-slab:nth-child(3) { background: rgba(251,213,228,0.46); }
-.ec-slab:nth-child(4) { background: rgba(217,239,211,0.5); grid-column: span 2; }
+.ec-slab:nth-child(4) { background: rgba(217,239,211,0.5); }
 .ec-n { display: block; font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(42px, 5.2vw, 76px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
-.ec-slab:nth-child(1) .ec-n, .ec-slab:nth-child(4) .ec-n { font-size: clamp(50px, 6.6vw, 104px); }
-.ec-w { display: block; margin-top: 16px; font-size: var(--fs-h4); line-height: 1.35; color: var(--ink);
-  max-width: 28ch; }
-.ec-when { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.5; color: var(--body); }
+  font-size: clamp(40px, 4.4vw, 62px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
+.ec-slab:nth-child(1) .ec-n { font-size: clamp(56px, 8vw, 128px); }
+.ec-w { display: block; margin-top: 16px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink);
+  max-width: 26ch; }
+.ec-slab:nth-child(1) .ec-w { margin-top: 0; font-size: var(--fs-h3); line-height: 1.3; max-width: 22ch; }
+.ec-when { display: block; margin-top: 10px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--body); }
+.ec-slab:nth-child(1) .ec-when { font-size: var(--fs-small); }
 .ec-note { margin: clamp(16px, 1.8vw, 22px) 0 0; font-size: var(--fs-small); color: var(--muted);
   line-height: 1.55; max-width: 76ch; }
 
 .ec-sec { padding: clamp(54px, 6.4vw, 96px) 0 0; }
+.ec-split { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(26px, 4vw, 72px); align-items: start; }
+.ec-split .ec-h2 { margin-bottom: 0; }
+.ec-split .ec-read { max-width: 60ch; }
+@media (max-width: 900px) { .ec-split { grid-template-columns: 1fr; gap: 20px; } }
 .ec-kicker { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral-deep); line-height: 1.5; }
 .ec-h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 3.4vw, 44px);
@@ -684,14 +700,19 @@ C_CSS = '''
 .ec-ba-was { color: var(--muted); font-size: var(--fs-body); line-height: 1.5; }
 .ec-ba-now { color: var(--ink); font-size: var(--fs-body); line-height: 1.5; font-weight: 500; }
 
-.ec-close { margin: clamp(54px, 6.4vw, 96px) 0 0; background: var(--ink); color: var(--bg);
-  border-radius: clamp(20px, 2.4vw, 32px); padding: clamp(36px, 4.6vw, 76px); }
-.ec-close p { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3vw, 42px);
-  line-height: 1.22; letter-spacing: -0.018em; margin: 0; max-width: 24ch; color: var(--bg); }
+/* The closing beat is the quote card the rest of the site uses, with
+   .cst-reflect for the space above it. No label and no attribution
+   foot. A bespoke dark slab was the first draft and Amber was right to
+   send it back: the component already exists and the page should not
+   invent a second one for the same job (2026-12-10). */
+.ec-wrap .quote-card { max-width: 640px; }
+.ec-wrap .cst-reflect { margin: clamp(54px, 6.4vw, 96px) 0 0; }
 
 @media (max-width: 860px) {
   .ec-slabs, .ec-ws { grid-template-columns: 1fr; }
   .ec-slab:nth-child(n), .ec-ws li:first-child { grid-column: auto; }
+  .ec-slab:nth-child(1) { display: block; }
+  .ec-slab:nth-child(1) .ec-w { margin-top: 14px; }
   .ec-ba li { grid-template-columns: 1fr; gap: 4px; }
   .ec-ba-arrow { display: none; }
 }
@@ -702,9 +723,12 @@ TAGS = ['Organizational design', 'Operating model', 'Marketing intelligence', 'I
 
 
 def direction_c():
-    slabs = '\n'.join(
+    lead = RESULTS[0]
+    slabs = ('        <div class="ec-slab"><span class="ec-n">%s</span><div><span class="ec-w">%s</span>'
+             '<span class="ec-when">%s</span></div></div>' % lead)
+    slabs += '\n' + '\n'.join(
         '        <div class="ec-slab"><span class="ec-n">%s</span><span class="ec-w">%s</span>'
-        '<span class="ec-when">%s</span></div>' % r for r in RESULTS)
+        '<span class="ec-when">%s</span></div>' % r for r in RESULTS[1:])
     tags = '\n'.join('          <li>%s</li>' % t for t in TAGS)
     spine = '\n'.join('        <li><span class="ec-sp-when">%s</span><span class="ec-sp-t">%s</span>'
                       '<p>%s</p></li>' % r for r in LADDER)
@@ -738,18 +762,26 @@ def direction_c():
     </section>
 
     <section class="ec-sec">
-      <p class="ec-kicker">The context</p>
-      <h2 class="ec-h2">%(insight)s</h2>
-      <div class="ec-read">
+      <div class="ec-split">
+        <div>
+          <p class="ec-kicker">The context</p>
+          <h2 class="ec-h2">%(insight)s</h2>
+        </div>
+        <div class="ec-read">
 %(insight_body)s
+        </div>
       </div>
     </section>
 
     <section class="ec-sec">
-      <p class="ec-kicker">The role</p>
-      <h2 class="ec-h2">Evolving the marketing function</h2>
-      <div class="ec-read">
+      <div class="ec-split">
+        <div>
+          <p class="ec-kicker">The role</p>
+          <h2 class="ec-h2">Evolving the marketing function</h2>
+        </div>
+        <div class="ec-read">
 %(role)s
+        </div>
       </div>
       <ol class="ec-spine">
 %(spine)s
@@ -765,19 +797,23 @@ def direction_c():
     </section>
 
     <section class="ec-sec">
-      <p class="ec-kicker">What changed</p>
-      <h2 class="ec-h2">The starting point, and the direction</h2>
-      <div class="ec-read"><p>%(extra)s</p></div>
-      <div class="ec-panel ec-ba-panel" style="margin-top:clamp(22px,2.6vw,32px)">
+      <div class="ec-split">
+        <div>
+          <p class="ec-kicker">What changed</p>
+          <h2 class="ec-h2">The starting point, and the direction</h2>
+        </div>
+        <div class="ec-read"><p>%(extra)s</p></div>
+      </div>
+      <div class="ec-ba-panel" style="margin-top:clamp(22px,2.6vw,32px);border-radius:clamp(16px,1.8vw,24px);padding:clamp(22px,2.6vw,38px)">
         <ul class="ec-ba">
 %(ba)s
         </ul>
       </div>
     </section>
 
-    <section class="ec-close">
-      <p>&#8220;%(close)s&#8221;</p>
-    </section>
+    <figure class="quote-card cst-reflect q-lavender">
+      <blockquote>%(close)s</blockquote>
+    </figure>
 
   </div>
 ''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, tags=tags, slabs=slabs, note=RESULTS_NOTE,
