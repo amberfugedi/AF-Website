@@ -6836,8 +6836,14 @@ body { font-size: var(--fs-body); line-height: 1.55; }
    2026). 17px on a phone, about 19.4px on a desktop, which is the
    comfortable band for a two-paragraph lede. Do not reintroduce a
    first-of-type override here. */
+/* No font-size. This carried a hard clamp at 17 to 19.36 that beat the
+   `font-size: var(--fs-intro)` on .hero .subhead further up the sheet
+   purely by position, so the homepage lede sat a grade under every
+   other lede on the site while the declaration that said otherwise
+   looked authoritative. Amber, 2026-12-10: "override past decisions.
+   it needs to be consistent." The September decision this encoded is
+   reversed on her instruction; a lede is --fs-intro, 22 to 20. */
 .hero .subhead {
-  font-size: clamp(1.0625rem, 0.98rem + 0.36vw, 1.21rem);
   line-height: 1.6;
   max-width: 50ch;
 }
@@ -9112,7 +9118,10 @@ footer p,
   letter-spacing: -0.025em;
   color: var(--coral-deep);
 }
-.cst-res-w { display: block; margin-top: 12px; color: var(--ink); font-size: var(--fs-small); line-height: 1.45; }
+/* What the figure IS, which is the sentence the number depends on, so
+   body grade. .cst-res-when under it stays at the label grade: a period
+   stamp is a caption. The two were both 14 and read as one block. */
+.cst-res-w { display: block; margin-top: 12px; color: var(--ink); font-size: var(--fs-body); line-height: 1.45; }
 .cst-res-when { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-eyebrow); line-height: 1.4; }
 .cst-res-note { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-eyebrow); line-height: 1.5; max-width: 80ch; }
 
@@ -9260,7 +9269,11 @@ footer p,
   border-top: 1px solid var(--line);
 }
 .cst-ba-rows > li:last-child { border-bottom: 1px solid var(--line); }
-.cst-was, .cst-now { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 12px; align-items: baseline; font-size: var(--fs-small); line-height: 1.5; }
+/* --fs-body, not --fs-small. Every row here is a sentence someone
+   reads ("Roles drawn for an earlier size of company"), so it is body
+   copy sitting in a two-column layout, not a label. At 14 it was four
+   points under the prose in the same chapter. (2026-12-10) */
+.cst-was, .cst-now { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 12px; align-items: baseline; font-size: var(--fs-body); line-height: 1.5; }
 .cst-was { color: var(--muted); }
 .cst-now { color: var(--ink); }
 .cst-was::before { content: ""; width: 11px; height: 2px; background: currentColor; opacity: 0.5; transform: translateY(-3px); }
@@ -9325,9 +9338,12 @@ footer p,
   line-height: 1.3;
   margin: 0 0 6px;
 }
-.cst-duo > div > p { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; margin: 0 0 16px; }
+/* The column lede and its items are content, not labels: body grade.
+   They were 14 under a 22px h3, which is a two-grade drop inside one
+   small block. (2026-12-10) */
+.cst-duo > div > p { color: var(--muted); font-size: var(--fs-body); line-height: 1.5; margin: 0 0 16px; }
 .cst-duo ul { list-style: none; margin: 0; padding: 0; }
-.cst-duo li { font-size: var(--fs-small); color: var(--ink); line-height: 1.5; padding: 12px 0; border-top: 1px solid var(--line); }
+.cst-duo li { font-size: var(--fs-body); color: var(--ink); line-height: 1.5; padding: 12px 0; border-top: 1px solid var(--line); }
 
 /* ---- 10. Executive reflection ---- */
 /* The quietest surface on the page and the largest type on it. */
