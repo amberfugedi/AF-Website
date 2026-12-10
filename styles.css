@@ -8691,8 +8691,14 @@ footer p,
    under them ran the full column. Headings match the column now
    (Amber, 2026-12-10). text-wrap: balance keeps a heading that does
    wrap from leaving one word on the second line. */
+/* --fs-h2, not --fs-h3. Every section heading on the site is 38/28:
+   .section-title on the other twenty pages, .cst-h on the flagship.
+   The seven generated case studies were the only pages at 28/22, a
+   full grade down, so moving from the flagship to any of its siblings
+   dropped the headings without anything saying why. (Amber, 2026-12-10:
+   "audit the font sizes, it feels weird.") */
 .cst-sec > h2 {
-  font-size: var(--fs-h3);
+  font-size: var(--fs-h2);
   line-height: 1.2;
   letter-spacing: -0.015em;
   margin-bottom: 14px;
@@ -9096,7 +9102,12 @@ footer p,
   display: block;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.1rem);
+  /* The same display-numeral grade as .cst-band .cm-fig, 32 to 44. It
+     was its own clamp at 33.6 to 49.6, so the flagship's results strip
+     and an outcome band on any other case study were two sizes doing
+     one job, about 6px apart at desktop. One role, one grade.
+     (2026-12-10) */
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--coral-deep);
