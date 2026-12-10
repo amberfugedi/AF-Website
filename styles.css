@@ -8685,12 +8685,18 @@ footer p,
    .hw-people. Run across the full column it reads as an empty slab with
    a sentence in it. */
 .cst-body .quote-card { max-width: 640px; }
+/* No max-width. It was 26ch, which broke "From inside the credit union
+   to outside it" after "credit" and "Senior marketing direction,
+   supported by specialist execution" after the comma, while the prose
+   under them ran the full column. Headings match the column now
+   (Amber, 2026-12-10). text-wrap: balance keeps a heading that does
+   wrap from leaving one word on the second line. */
 .cst-sec > h2 {
   font-size: var(--fs-h3);
   line-height: 1.2;
   letter-spacing: -0.015em;
   margin-bottom: 14px;
-  max-width: 26ch;
+  text-wrap: balance;
 }
 .cst-sec p { color: var(--body); max-width: none; line-height: 1.6; }
 .cst-sec p + p { margin-top: 14px; }

@@ -120,3 +120,10 @@ not an instruction to follow silently.
   (58 rules, no API key needed). It does not reach zero: the floor is
   the brand background, the quote marquee and the category chips, all
   deliberate. It sat at 80 on 2026-12-10. Watch the delta, not zero. Year ranges use en dashes, not em dashes.
+
+- **Push as soon as a change is done** (Amber, 2026-12-10). She reviews
+  on the branch deploy, so work that sits uncommitted is work she
+  cannot see, and describing a fix she is not looking at wastes her
+  time. Commit and push each fix as it lands rather than batching
+  several behind a full verification sweep; run the sweep after, and
+  push again if it turns something up.
