@@ -2658,7 +2658,15 @@ a.bld-item .bld-item-arrow {
   border: 1px solid transparent;
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
-.anchor-nav a:hover { color: var(--ink); border-color: var(--line); }
+/* Every tab carries the pill, not just the current one. The border was
+   `1px solid transparent` on the inactive four while the current one
+   got a white fill and a visible border, so the group read as one
+   button next to four bare words and nothing said where a tap landed.
+   Two independent UX reads flagged the same thing (2026-12-10). This is
+   a shape change, not a colour one: the current tab is still told apart
+   by ink on the raised surface, and there is still no per-tab accent. */
+.anchor-nav a { border-color: rgba(46, 42, 39, 0.14); }
+.anchor-nav a:hover { color: var(--ink); border-color: rgba(46, 42, 39, 0.3); }
 @media (max-width: 760px) {
   .anchor-nav a { padding: 13px 10px; } /* ≥44px touch target */
   /* Touch targets ≥44px for links that render small on phones */
@@ -8978,13 +8986,18 @@ footer p,
   line-height: 1.7;
   max-width: 62ch;
 }
+/* A standing underline, not one that grows on hover. These three are
+   the hub's only inline links and they sit in a sentence, so with
+   colour alone there was nothing to say they were links until the
+   pointer was already on them, and nothing at all on a touch screen.
+   The underline is there from the start and thickens on hover. */
 .pf-router a {
   color: var(--coral-deep);
   font-weight: 600;
   text-decoration: none;
   background-image: linear-gradient(var(--coral-deep), var(--coral-deep));
   background-repeat: no-repeat;
-  background-size: 0 2px;
+  background-size: 100% 1px;
   background-position: 0 100%;
   transition: background-size 0.2s var(--ease);
 }
