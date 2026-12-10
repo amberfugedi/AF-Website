@@ -1890,24 +1890,53 @@ a.bld-item .bld-item-arrow {
 
 /* Work: two cropped builds, overlapped. Two, not a grid — the hero
    states the range and the page below does the showing. */
-.work-pair { position: relative; padding-bottom: 42px; }
+/* These are two real client sites Amber built, and they were being
+   cropped into texture. 16/10 with object-position top center cut the
+   logo off the left edge and the overlap sliced the headline of the
+   first one mid-word, so the pair read as stock photography rather
+   than as work (two UX reads, 2026-12-10, both saying the same).
+   16/9 keeps more of each page, `top left` guarantees the logo is in
+   frame, and the second one sits lower and further over so the first
+   is readable past it. Nothing here is generated: a portfolio hero
+   showing invented work is the one thing this must not do. */
+/* ONE caption for the pair, under both. Per-image captions collided:
+   the first one ran 171px underneath the second card at every width
+   from 900 up, because the overlap that makes the composition work is
+   exactly where a left-aligned label wants to sit. Left to right the
+   line matches the stack, and each image carries its own alt text for
+   anyone not reading the picture. */
+.work-pair { position: relative; padding-bottom: 46px; margin: 0; }
+.work-pair > img { width: 76%; }
+.work-pair figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.5;
+}
 .work-pair img {
-  width: 78%;
+  width: 100%;
   /* height:auto or the HTML height attribute wins as a presentational
      hint and aspect-ratio is ignored entirely. */
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: top center;
+  object-position: top left;
   border: 1px solid rgba(46, 42, 39, 0.12);
   border-radius: 8px;
   background: var(--bg-raised);
+  display: block;
 }
-.work-pair img:last-child {
+.work-pair > img:nth-of-type(2) {
   position: absolute;
   right: 0;
-  bottom: 0;
-  width: 62%;
+  bottom: 46px;
+  width: 56%;
   rotate: -1.4deg;
 }
 
@@ -2038,8 +2067,8 @@ a.bld-item .bld-item-arrow {
 .hero-visual.about-shot > * { max-height: none; }
 
 @media (max-width: 900px) {
-  .work-pair img { width: 72%; }
-  .work-pair img:last-child { width: 56%; }
+  .work-pair > img { width: 72%; }
+  .work-pair > img:nth-of-type(2) { width: 52%; }
   .crs-thumb-hero { margin-left: 0; }
   .page-about .hero-visual.about-shot { max-width: 240px; }
 }
