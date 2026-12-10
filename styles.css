@@ -4685,6 +4685,9 @@ section[aria-labelledby="chapters-title"] { padding-top: clamp(72px, 8vw, 104px)
 }
 .btn-outline:hover .art-cta-n { background: rgba(253, 249, 245, 0.22); }
 
+/* SUPERSEDED 2026-12-10 by .art-cta. Unused on any page. Do not reach
+   for this for new work: a text link under a figure is the pattern
+   Amber replaced with the button. */
 .art-link { margin: 30px 0 0; padding-top: 24px; border-top: 1px solid rgba(46, 42, 39, 0.1); }
 .art-link a {
   font-family: var(--font-body);
@@ -8501,14 +8504,16 @@ footer p,
 
 
 /* ============ Case study pages (2026-11-20) ============
-   Ten standalone pages on one template. EVERY BLOCK BELOW IS OPTIONAL
-   except .cst-head: a case carries only the blocks its verified content
-   fills, which is why the pages differ in length and composition. That
-   is the brief, not an oversight — do not normalise them into one
-   shape, and do not add a block to a page to "complete the set".
-   Figures, metrics, quotes and artifact links are the existing
-   components (.case-metrics, .quote-card, .art-link); nothing here
-   re-implements them.
+   Nine standalone pages on one template, ALL OF THEM GENERATED from
+   tools/gen/ — edit the generators, not the HTML. EVERY BLOCK BELOW IS
+   OPTIONAL except .cst-head: a case carries only the blocks its
+   verified content fills, which is why the pages differ in length and
+   composition. That is the brief, not an oversight — do not normalise
+   them into one shape, and do not add a block to a page to "complete
+   the set". Metrics and quotes are the existing components
+   (.case-metrics, .quote-card); nothing here re-implements them.
+   Evidence is .art-cta, a button into the lightbox — not an inline
+   figure and not the retired .art-link under one (Amber, 2026-12-10).
    NAMESPACE IS cst-, NOT cs-. The course and consulting pages already
    own .cs-head, .cs-body, .cs-note and .cs-list; the first draft of
    this block collided with .cs-body > p and blew one section to five
@@ -8698,7 +8703,14 @@ footer p,
 .cst-calls span { grid-column: 2; grid-row: 2; color: var(--body); font-size: var(--fs-body); line-height: 1.6; }
 
 /* ---- Figures ---- */
-/* Reference scale, not feature scale (Amber, 2026-11-20: "keep inline,
+/* CURRENTLY UNUSED. Nothing is shown inline on a case study any more;
+   the work opens from .art-cta. These rules stay because they are still
+   correct for a figure that genuinely has to be read on the page rather
+   than opened — and because .cst-disclosure below them is how an
+   illustrative mock-up declares itself, which is a confidentiality rule,
+   not a style. (2026-12-10)
+
+   Reference scale, not feature scale (Amber, 2026-11-20: "keep inline,
    but smaller"). One artifact shown at about half the reading column,
    with the lightbox carrying the rest at full size. 860px made the
    image the loudest thing on the page, which is a step further from

@@ -515,11 +515,20 @@ structure where the service genuinely differs.
 
 ## 12a. The Work hub and case study pages
 
-Added 2026-11-20. `/projects` is a **hub of previews**, never a place a
-case study is read in full. Ten standalone pages sit under it at
-`/projects/<slug>`, from flat `work-<slug>.html` files.
+Added 2026-11-20, rewritten 2026-12-10 after the portfolio overhaul.
+`/projects` is a **hub of previews**, never a place a case study is read
+in full. Nine standalone pages sit under it at `/projects/<slug>`, from
+flat `work-<slug>.html` files.
 
-**Hub.** Four categories, in this order: Marketing leadership & growth,
+**Every case study page is generated.** The source of truth is
+`tools/gen/`, not the HTML: `build.py` builds seven, `flagship.py`
+builds `marketing-function-next-stage`, and `shell.py` lifts the nav and
+footer from `projects.html` so they cannot drift. A fix applied to the
+output is undone by the next build.
+
+### The hub
+
+Four categories, in this order: Marketing leadership & growth,
 Consulting & client work, Systems technology & AI, Independent &
 industry. A sticky tab bar (`.anchor-nav.pf-tabs`) filters them; the
 tabs are real anchor links to real `<section id>`s and the filter is a
@@ -531,30 +540,132 @@ Three preview weights, and they must stay unequal:
 
 | Class | For | Looks like |
 |---|---|---|
-| `.pf-feat` | the two case studies that lead | raised card, serif title at `--fs-intro`, eyebrow |
+| `.pf-feat` | the case studies that lead | raised card, serif title, eyebrow |
 | `.pf-rows` | anything with its own page | hairline row, whole row is the link, one optional figure |
 | `.more-list` | entries with no page | two-column labelled list, lightbox where there is art |
+
+Inside `.pf-feat` there is a further rank. The **first** card spans the
+full width (`grid-column: 1 / -1`) and takes `--fs-h2` on its
+`.pf-name`; the rest sit two-up beneath it at the card-title grade. The
+flagship is the only card on the hub that gets the h2 grade, and that is
+what makes it read as first among several rather than as one of
+several. Below 760px the grid is a single column and the hierarchy
+survives as order plus type size.
 
 A figure in a preview uses `.pf-fig` at `--fs-small`, not `.cm-fig`. On
 a hub the project name is the thing being chosen between, and a
 display-grade figure outweighs it.
 
-**Case study pages.** One template, `cst-*`, and **every block is
-optional except the head**. A case carries only the blocks its verified
-content fills; the pages are meant to differ in length and composition.
+When a page is retired into another, its anchor goes with it:
+`.pf-alias` carries the old `id` onto the entry the content moved to, so
+existing links still land somewhere. The URL itself 301s in
+`_redirects`.
 
-    breadcrumb → head (eyebrow, h1, intro, optional lead, meta dl)
-               → body blocks → optional reflection
-               → related work → CTA
+### The case study framework
+
+One template, `cst-*`, and **every block is optional except the head**.
+A case carries only the blocks its verified content fills; the pages are
+meant to differ in length and composition. Do not normalise them, and
+do not add a block to one page to complete the set.
+
+    head (eyebrow, h1, intro, optional lead, optional anonymity
+          note, details dl)
+      → optional outcome band
+      → body blocks
+      → optional reflection
+      → related work
+      → CTA
+
+The head carries its own nav clearance
+(`padding: calc(var(--nav-h) + 48px)`); there is no breadcrumb above it.
+The flagship uses the longer-form `.cst-hero` head with `.cst-back`,
+`.cst-read` and a chapter nav, because it is the only page long enough
+to need one.
+
+The brief's nine-part arc maps onto these blocks. Not every case has
+every part, and a part with no verified content is left out rather than
+filled:
+
+| The arc | The block |
+|---|---|
+| Hero | `.cst-head` / `.cst-hero` |
+| Snapshot | `.cst-meta` — the details `<dl>` in the aside |
+| Key results | `.cst-band` (outcome band) or `.cst-results-list` |
+| Business context | `.cst-sec` — "The business context" |
+| Strategic approach | `.cst-sec` — "Where I started" |
+| Execution | `.cst-calls` — "What I built" |
+| Evidence and visuals | `.art-cta` button into the lightbox |
+| Business impact | `.cst-sec` — "What changed", plus `.case-metrics` |
+| Related work + CTA | `.cst-related`, then `.cta-band` |
 
 Body blocks available: `.cst-sec` (h2 + prose), `.cst-calls` (numbered
-leadership decisions, serif numerals on hairlines, never cards),
-`.cst-figure` with `.cst-disclosure` for anything illustrative, and the
-existing `.case-metrics`, `.quote-card` and `.art-link` components.
-Nothing in the template re-implements an existing component.
+workstreams or leadership decisions — serif numerals on hairlines,
+never cards), `.cst-results-list` (figure, what, period), `.cst-ba`
+(before-and-after rows), `.cst-duo`, `.cst-insight`, and the existing
+`.case-metrics`, `.quote-card` and `.cta-band` components. Nothing in
+the template re-implements an existing component.
+
+**Headings.** The section headings are plain and in her voice — "The
+business context", "Where I started", "What I built", "What changed".
+They are not stage names and not a branded framework. A page may rename
+one where the work genuinely differs; the business intelligence page
+closes on "Ownership and what is shown here" because that is what the
+section does.
+
+### Evidence: the button, not the thumbnail
+
+Decided 2026-12-10. **Work opens in the lightbox from a button. It does
+not sit inline on the page.** An inline thumbnail with a small link
+under it read as decoration and the link was missed; one clear CTA reads
+as an invitation.
+
+    <p class="art-cta"><a class="btn btn-outline art-open"
+       href="/full-asset.webp" data-caption="…"
+       data-more="…" data-poster="…">See the work <span
+       class="art-cta-n">2</span></a></p>
+
+- The label says what the thing **is** — "See the work", "See the
+  website", "See the print work", "See the application" — not how many
+  pieces there are. `.art-cta-n` carries the count, and only when there
+  is more than one.
+- The trigger is always a real `<a href>` to the asset, so a click still
+  works with JavaScript off. The lightbox is the enhancement.
+- The same button opens a recording. `main.js` swaps between the
+  `<img>` and the `<video>` in `.lb-stage` on the href's extension; the
+  video is `preload="none"` with a poster, so the page costs nothing
+  until the button is pressed.
+- The video is styled to match the image on that stage — same radius,
+  same shadow, `var(--bg-raised)` behind it. **Not `#000`.** A single
+  black fill there makes the AI-tell detector read every page in the
+  site as having a dark surface and re-report every coral glow and pink
+  halo in the sheet; the count went 77 → 125 on that one declaration.
+- `.cst-figure`, `.cst-figure-tall` and `.cst-disclosure` are still in
+  the sheet and still correct for an inline illustrative figure, but
+  nothing uses them now. Reach for them only where something genuinely
+  has to be read on the page rather than opened. `.art-link`, the old
+  text link, is superseded — use `.art-cta`.
+
+### Confidentiality, in the layout
+
+These are design rules because they decide what a block may contain:
+
+- **A figure keeps its period label.** `.cst-res-when` and `.cm-when`
+  exist so that a number can never appear without one.
+- **Percentages may be published. Dollar amounts may not** — every
+  client, not just one. The $297 course price is the sole exception,
+  because it is her own product.
+- **An anonymized case names no employer**, in the copy, the title, the
+  meta description, the OG tags or the JSON-LD. `.cst-anon` carries the
+  one-line note that says so, in her voice.
+- **An illustrative mock-up says it is one, on the page**, not only in
+  the lightbox caption. The business intelligence page does this in
+  prose in its closing section.
+- `{{PLACEHOLDER}}` markers never ship. A block with no verified content
+  is left out instead.
 
 **Namespaces.** `cs-` belongs to the course and consulting pages. The
-case study template is `cst-`, the hub is `pf-`.
+case study template is `cst-`, the hub is `pf-`, the evidence button is
+`art-`.
 
 ---
 

@@ -9501,3 +9501,118 @@ published already. One testimonial is trimmed to the sentence before
 its figure; nothing in it is reworded.
 
 Detector 121 to 80 across the two changes.
+
+---
+
+# The evidence button, and the case study system written down (2026-12-10)
+
+Two instructions, one shape: *"any images on the case studies should be
+a button that opens a pop up that shows the graphics. maybe it's
+labeled see the work or something"*, and then, against a screenshot of
+the business intelligence page, *"again to me that should be a button
+CTA that has this pop up"*.
+
+## What was wrong with the inline figure
+
+The pattern was a thumbnail at about half the reading column with a
+small coral text link under it (`.art-link`, "See the full campaign").
+On its own terms it was fine. In use it failed twice over. The
+thumbnail read as decoration, so nobody understood there was more
+behind it; and the link under it was the quietest element in the
+section, under the quietest thing on the page. The work was there and
+nobody opened it.
+
+The button inverts that. `.art-cta` is a real outline button in the
+flow of the section, labelled for what the thing **is** — "See the
+work", "See the website", "See the print work", "See the application" —
+with `.art-cta-n` carrying a count only where there is more than one
+piece. The label never says "View 2 images"; the count is a pill, not
+the promise.
+
+The trigger stays a real `<a href>` to the asset. That was deliberate
+and it is the constraint that keeps the pattern honest: with JavaScript
+off the button is a link to the full-size file, and the lightbox is the
+enhancement on top. Nothing is behind a click handler alone.
+
+## The video, which was the second half of the ask
+
+The business intelligence page had an inline `<video controls>` sitting
+in the column. Same objection, and worse: a player at reference scale
+is neither watchable nor ignorable. It is gone, and "See the
+application" opens the recording in the same lightbox the images use.
+
+`main.js` now holds a `<video>` beside the `<img>` on `.lb-stage` and
+swaps between them on the href's extension. The video is
+`preload="none"` with a poster, so the page costs nothing until the
+button is pressed, and `vid.pause()` runs on every change of slide so
+audio cannot outlive the frame it belongs to.
+
+## The one-line regression that cost 48 detector hits
+
+The video first carried `background: #000` as a letterbox fill. That
+single declaration made Impeccable read every page in the site as
+having a dark surface, and it re-reported every coral glow and every
+pink radial halo in the sheet as a tell. 77 → 125 with no other change,
+on twenty-four pages, none of which had been touched.
+
+The fix was to stop inventing a treatment: the video now uses
+`var(--bg-raised)` and the same radius and shadow as `.lb-stage img`,
+because it is the same object on the same stage. Back to 77.
+
+**The lesson is the one the dollar figures taught in a different key.**
+The detector's floor is not zero and the number alone says nothing; the
+delta is the signal, and a delta of +48 across pages you did not edit
+means a shared file changed, not that forty-eight tells appeared.
+
+## The three rewrites that went with it
+
+Scan-Optics (222 → 414 words) and StormwaterONE (239 → 446) were stubs
+with an opportunity and a list. Both now run the arc — the business
+context, where I started, what I built, what changed — and both close
+on what the figures can and cannot be credited to. Scan-Optics says it
+plainly: the repositioning, the infrastructure and the programs all
+landed in the same window, so the figures belong to the whole of it.
+
+Business intelligence was titled "An application that makes the numbers
+easier to read", which described a convenience. It is now "Building the
+reporting the business plans from", which is what it was for.
+
+## The hub's missing rank
+
+`.pf-feat` held three equal cards. Three equals is not a hierarchy, it
+is a row. The first card now spans the full width and takes `--fs-h2`
+on its name; the other two sit two-up beneath it at the card grade.
+The flagship is the only card on the hub at the h2 grade, which is what
+makes it read as first among several rather than one of several.
+
+## And the system is written down now
+
+§12a of DIGITAL-SYSTEM.md was a paragraph that still said "ten
+standalone pages" and still pointed at `.art-link`. It is now the
+normative spec: the generators as source of truth, the hub's three
+preview weights plus the rank inside `.pf-feat`, the block order, a
+table mapping the brief's nine-part arc onto the actual classes, the
+evidence button with its markup, and — the part that is a design rule
+rather than a style — the confidentiality constraints that decide what
+a block may contain. Period labels are not optional. Percentages may be
+published and dollar amounts may not. An anonymized case names no
+employer anywhere, metadata and JSON-LD included. An illustrative
+mock-up declares itself on the page, not only in the lightbox caption.
+
+`.cst-figure`, `.cst-figure-tall` and `.cst-disclosure` stay in the
+sheet, marked unused. They are still right for something that has to be
+read on the page rather than opened, and `.cst-disclosure` is the
+mechanism behind a confidentiality rule, not decoration. `.art-link` is
+marked superseded. The retired generator helpers — `artlink()`,
+`image()`, `video()` — say so at their definitions, because the
+generators are what the next person reads.
+
+## Verified
+
+Crawl clean: 0 broken links, 0 broken anchors. The site sweep over
+twenty-four pages at five widths: 0 overflow, 0 axe violations. A
+separate pass with the lightbox **open** on all four pages at 1440 and
+390 — it opens, focus lands on the close button, Escape closes it, the
+video swaps in and the image swaps out, 0 axe violations. The video
+measures 1160×653 at 1440 and 367×206 at 390, centred, no overflow.
+Both generators reproduce every page they own.

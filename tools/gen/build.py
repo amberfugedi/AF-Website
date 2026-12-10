@@ -62,12 +62,19 @@ def quote(text, mono, name, role, tint='q-lavender'):
             '      </figure>' % (tint, text, mono, name, role))
 
 
+# RETIRED 2026-12-10. The text link under a thumbnail was missed; Amber
+# wanted one button instead. Use artbutton(). Kept only so the shape of
+# what it produced is on the record.
 def artlink(label, href, caption, more=''):
     more_a = ' data-more="%s"' % more if more else ''
     return ('      <p class="art-link reveal"><a class="art-open" href="%s" '
             'data-caption="%s"%s>%s</a></p>' % (href, caption, more_a, label))
 
 
+# The evidence CTA. One button, labelled for what the thing IS, opening
+# the lightbox. href is a real asset so a click works with JS off; a
+# poster means main.js treats it as a recording. count fills the pill,
+# and only when there is more than one piece.
 def artbutton(label, href, caption, more='', count=1, poster=''):
     more_a = ' data-more="%s"' % more if more else ''
     more_a += ' data-poster="%s"' % poster if poster else ''
@@ -76,6 +83,10 @@ def artbutton(label, href, caption, more='', count=1, poster=''):
             'data-caption="%s"%s>%s%s</a></p>' % (href, caption, more_a, label, n))
 
 
+# RETIRED 2026-12-10, with video() below it. Nothing is shown inline on
+# a case study any more; the work opens from an artbutton(). These two
+# are still correct for a figure that genuinely has to be read on the
+# page rather than opened, which no case currently has.
 def image(src, alt, w, h, caption, cls=''):
     c = ' ' + cls if cls else ''
     return ('      <figure class="cst-figure reveal%s">\n' % c +
