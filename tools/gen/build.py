@@ -560,11 +560,16 @@ def render(c, nav, foot):
                         '<span class="cm-what">%s</span>%s</li>'
                         % (f, w, ('<span class="cm-when">%s</span>' % wh) if wh else '')
                         for f, w, wh in rows)
+        # A contained panel, like related work. It used to be a
+        # full-bleed white wash with a hairline top and bottom, which cut
+        # the page gradient in two (Amber, 2026-12-10).
         band = ('\n    <section class="cst-band" aria-labelledby="band-title">\n'
                 '      <div class="wrap">\n'
-                '        <h2 class="cst-band-head reveal" id="band-title">Selected outcomes</h2>\n'
-                '        <ul class="case-metrics reveal">\n%s\n        </ul>\n'
-                '        <p class="cm-note reveal">%s</p>\n'
+                '        <div class="cst-band-panel reveal">\n'
+                '          <h2 class="cst-band-head" id="band-title">Selected outcomes</h2>\n'
+                '          <ul class="case-metrics">\n%s\n          </ul>\n'
+                '          <p class="cm-note">%s</p>\n'
+                '        </div>\n'
                 '      </div>\n    </section>\n' % (lis, note))
     related = '\n'.join(REL % r for r in c['related'])
     return PAGE.format(head=head, cat=c['eyebrow'], h1=c['h1'], intro=c['intro'],

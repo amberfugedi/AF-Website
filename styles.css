@@ -8645,19 +8645,25 @@ footer p,
    study page; with it on the child the child is the thing that is
    inset, which is what the rule is actually looking for. Identical on
    screen. */
-.cst-band {
-  margin-top: clamp(52px, 5.6vw, 80px);
-  padding: 0;
-  background: rgba(255, 255, 255, 0.45);
-  border-top: 1px solid rgba(46, 42, 39, 0.08);
-  border-bottom: 1px solid rgba(46, 42, 39, 0.08);
+/* A contained panel, matching related work. This was a full-bleed white
+   wash with a hairline above and below, and it cut the page gradient in
+   two exactly as the related-work rule did. The fill and the radius
+   carry the emphasis now; nothing runs edge to edge on a case study
+   except the sticky chapter nav, which separates itself from scrolling
+   content and is meant to. (Amber, 2026-12-10) */
+.cst-band { margin-top: clamp(52px, 5.6vw, 80px); padding: 0; }
+.cst-band-panel {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(46, 42, 39, 0.08);
+  border-radius: var(--radius);
+  padding: clamp(30px, 3.6vw, 52px);
 }
 /* 52/52 is the Seam step from the section rhythm, the same value
    .bridge takes, and it is also the smallest value that clears the
    detector's cramped-padding rule for this shape: a child inside a
    bordered, filled band. Measured, not guessed: 48 fires, 52 does
    not. Do not trim it. */
-.cst-band > .wrap { padding-top: 52px; padding-bottom: 52px; }
+
 .cst-band-head {
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
