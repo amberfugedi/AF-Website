@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Case study component kit &#8212; adapted from the Stitch export</title>
+<title>Case study component kit &#8212; adapted from both references</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -207,6 +207,138 @@ main section { padding: 0; }
   .kit-stream-head { align-items: flex-start; }
 }
 
+/* ==================================================================
+   THE SECOND REFERENCE, 2026-12-10. Amber: "i think there are better
+   elements in here." She is right about four of them. Each is rebuilt
+   below on our tokens; the reference's own palette (#a83d57 plum,
+   #3b3030 near-black, #f0ebe4), its Arial/Georgia stack, its
+   6/12/14/24/30px radii and its px type scale are all left behind.
+   ================================================================== */
+
+/* ----- kit-res: all four figures in one panel, note inside -----
+   Better than four loose cards for one reason: the caveat about the
+   whole team is bound to the figures instead of floating under them,
+   and the four read as one object. */
+.kit-res { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(22px, 2.4vw, 32px); }
+.kit-res-head { display: flex; justify-content: space-between; gap: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.kit-res-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 22px; }
+.kit-res-grid > div { padding: 0 clamp(14px, 1.6vw, 24px); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px; }
+.kit-res-grid > div:first-child { border-left: 0; padding-left: 0; }
+.kit-res-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.kit-res-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.kit-res-when { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.kit-res-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 22px 0 0; }
+
+/* ----- kit-sum: engagement meta on a rule, not in a card ----- */
+.kit-sum { border-left: 1px solid var(--line); padding-left: clamp(20px, 2vw, 28px); }
+.kit-sum > div { margin-top: 16px; }
+.kit-sum dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.kit-sum dd { font-size: var(--fs-small); font-weight: 500; line-height: 1.45; color: var(--ink);
+  margin: 4px 0 0; }
+
+/* ----- kit-rail: the progression across the page, not down it -----
+   Three stops is exactly the number that reads better left to right.
+   The vertical rail left half the width empty. */
+.kit-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px);
+  border-top: 1px solid var(--line); margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0;
+  list-style: none; }
+.kit-rail li { position: relative; padding-top: 30px; }
+.kit-rail li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px;
+  height: 9px; border-radius: 50%; background: var(--lavender-mark);
+  box-shadow: 0 0 0 4px var(--kit-ladder-ring, var(--bg)); }
+.kit-rail-when { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-rail-role { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--fs-h4); line-height: 1.26; color: var(--ink); margin-top: 6px; }
+.kit-rail-what { display: block; font-size: var(--fs-small); line-height: 1.55;
+  color: var(--body); margin-top: 8px; }
+
+/* ----- kit-cmp: the comparison as one panel with labelled columns -----
+   The best of the three attempts. Rows span both columns, so a pair
+   physically cannot drift; the header keeps both sides labelled; and
+   it is one object instead of two cards. */
+.kit-cmp { background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 4px clamp(20px, 2.4vw, 32px); }
+.kit-cmp-head, .kit-cmp-row { display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.kit-cmp-row:last-child { border-bottom: 0; }
+.kit-cmp-head span { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-cmp-row > span { font-size: var(--fs-body); line-height: 1.5; }
+.kit-cmp-row > span:first-child { color: var(--muted); }
+.kit-cmp-row > span:last-child { color: var(--ink); font-weight: 600; display: flex; gap: 12px; }
+.kit-cmp-row i { color: var(--coral-deep); font-style: normal; flex: none; }
+
+/* ----- kit-grid: the five areas on an asymmetric editorial grid -----
+   Two wide, three narrow. Varied without being five identical rows,
+   and it uses two rows where mine used three stacked blocks. The
+   spans are assigned by evidence, not by order: the two areas that
+   carry proof get the width and the tint. */
+.kit-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(28px, 3.2vw, 42px); }
+.kit-wc { grid-column: span 2; display: flex; flex-direction: column; min-width: 0;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); overflow: hidden; }
+.kit-wc-wide { grid-column: span 3; }
+.kit-wc-lav { background: var(--lavender); border-color: rgba(133, 121, 201, 0.26); }
+.kit-wc-sage { background: var(--sage); border-color: rgba(46, 117, 41, 0.22); }
+.kit-wc-top { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 18px; }
+.kit-wc-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep); }
+.kit-wc-tag { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-wc h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+.kit-wc-main { flex: 1; }
+.kit-wc-main p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+.kit-wc-main p + p { margin-top: 12px; }
+.kit-wc-main strong { color: var(--ink); font-weight: 600; }
+.kit-wc-link { display: inline-block; font-size: var(--fs-small); font-weight: 600;
+  color: var(--coral-deep); margin-top: 16px; text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.kit-wc-link:hover { text-decoration-color: var(--coral-deep); }
+.kit-wc-out { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 15px;
+  font-size: var(--fs-small); font-weight: 600; line-height: 1.5; color: var(--ink); }
+.kit-wc-lav .kit-wc-out, .kit-wc-sage .kit-wc-out { border-top-color: rgba(46, 42, 39, 0.16); }
+.kit-wc-out span { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 7px; }
+.kit-wc-out b { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: var(--fs-h3); line-height: 1;
+  letter-spacing: -0.02em; display: block; margin-bottom: 5px; }
+.kit-wc .kit-app { margin-top: 18px; }
+
+@media (max-width: 1000px) {
+  .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit-wc, .kit-wc-wide { grid-column: span 1; }
+  .kit-res-grid { grid-template-columns: 1fr 1fr; gap: 26px 0; }
+  .kit-res-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 860px) {
+  .kit-sum { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .kit-rail { grid-template-columns: 1fr; border-top: 0; gap: 20px; }
+  .kit-rail li { padding: 0 0 0 28px; border-left: 1px solid var(--line); }
+  .kit-rail li::before { top: 4px; left: -5px; }
+  .kit-cmp-head, .kit-cmp-row { grid-template-columns: 1fr; gap: 6px; }
+  .kit-cmp-head span:first-child { display: none; }
+  .kit-cmp-row > span:first-child { text-decoration: line-through;
+    text-decoration-color: rgba(82, 75, 67, 0.4); }
+}
+@media (max-width: 620px) {
+  .kit-grid { grid-template-columns: 1fr; }
+  .kit-res-grid { grid-template-columns: 1fr; gap: 24px; }
+  .kit-res-grid > div { border-left: 0; padding-left: 0; }
+  .kit-res-head { flex-direction: column; gap: 6px; }
+}
+
 /* ===== the spec sheet's own furniture (prototype only) ===== */
 .ks-item { padding: clamp(40px, 4.6vw, 72px) 0; border-top: 1px solid var(--line); }
 .ks-spec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
@@ -247,7 +379,7 @@ main section { padding: 0; }
 </head>
 <body class="">
 <a class="skip-link" href="#main">Skip to content</a>
-<p class="cx-flag"><strong>Component kit</strong> Ten components adapted from Amber&#8217;s Stitch export onto the real design system. Nothing here is live.</p>
+<p class="cx-flag"><strong>Component kit</strong> Fourteen components adapted from Amber&#8217;s two design references onto the real design system. Nothing here is live.</p>
   <div class="aura" aria-hidden="true">
     <span class="aura-blob aura-blob-1"></span>
     <span class="aura-blob aura-blob-2"></span>
@@ -640,6 +772,195 @@ main section { padding: 0; }
             <li>A marketing plan written from the business plan, and shorter for it</li>
             <li>An investment case in the same language as every other commercial one</li>
           </ul>
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">11 &#183; Second reference — better than mine</p>
+        <h2>Results panel</h2>
+        <p>All four figures in one container, divided by hairlines, with the caveat about the whole team <strong>inside</strong> the panel rather than floating under it. The four read as one object, and the qualification travels with the numbers it qualifies.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-res</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-res</code></dd></div>
+          <div><dt>Export</dt><dd>Second reference — better than mine</dd></div>
+          <div><dt>Changed</dt><dd>Warm card on a hairline rather than the reference’s white-on-white, figures in Newsreader, labels on <code>--ink</code> and <code>--muted</code>. Two columns at 1000px, one at 620px. <strong>The trade:</strong> this replaces the pastel cards, so if the pastels go back in they go on the panel, not on four separate tiles.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-res">
+        <div class="kit-res-head">
+          <span class="kit-eyebrow">Selected outcomes</span>
+          <span class="kit-eyebrow">Dec 2023 &#8211; present</span>
+        </div>
+        <div class="kit-res-grid">
+          <div>
+            <span class="kit-res-n">421%</span>
+            <span class="kit-res-w">year-over-year growth in marketing-sourced new customer bookings</span>
+            <span class="kit-res-when">through October 15, 2026, against the equivalent 2025 period</span>
+          </div>
+          <div>
+            <span class="kit-res-n">2.6x</span>
+            <span class="kit-res-w">median marketing-sourced new customer booking value</span>
+            <span class="kit-res-when">2025 to 2026</span>
+          </div>
+          <div>
+            <span class="kit-res-n">119%</span>
+            <span class="kit-res-w">more organic MQLs</span>
+            <span class="kit-res-when">2025</span>
+          </div>
+          <div>
+            <span class="kit-res-n">30%</span>
+            <span class="kit-res-w">forecast year-over-year reduction in professional services spending</span>
+            <span class="kit-res-when">2026 forecast</span>
+          </div>
+        </div>
+        <p class="kit-res-note">Selected marketing performance and investment outcomes. The results came from the whole team and the wider business working toward the same targets.</p>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">12 &#183; Second reference — better than mine</p>
+        <h2>Progression rail</h2>
+        <p>The same three titles, across the page instead of down it. Three stops is exactly the number that reads better left to right, and the vertical version left half the width empty beside it.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-rail</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-rail</code></dd></div>
+          <div><dt>Export</dt><dd>Second reference — better than mine</dd></div>
+          <div><dt>Changed</dt><dd>Dots sit on the rule in <code>--lavender-mark</code>, ringed in the panel colour. Flips back to a vertical left rail below 860px, where across-the-page stops working.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-band kit-band-lav" style="--kit-ladder-ring: #F1EEFB">
+        <ul class="kit-rail">
+          <li>
+            <span class="kit-rail-when">Dec 2023</span>
+            <span class="kit-rail-role">Director of Demand Generation</span>
+            <span class="kit-rail-what">Acquisition strategy, pipeline generation and marketing performance.</span>
+          </li>
+          <li>
+            <span class="kit-rail-when">2025</span>
+            <span class="kit-rail-role">Director of Growth Marketing &amp; Enablement</span>
+            <span class="kit-rail-what">The brief widens from demand generation to the function around it.</span>
+          </li>
+          <li>
+            <span class="kit-rail-when">2026</span>
+            <span class="kit-rail-role">Vice President, Growth Marketing &amp; Enablement</span>
+            <span class="kit-rail-what">Ownership of the whole function, and a seat on the Executive Leadership Team.</span>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">13 &#183; Second reference — best of three attempts</p>
+        <h2>Comparison panel</h2>
+        <p>One panel, both columns labelled once at the top, and each pair on a row that spans the full width. A pair cannot drift because a pair is a row.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-cmp</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-cmp</code></dd></div>
+          <div><dt>Export</dt><dd>Second reference — best of three attempts</dd></div>
+          <div><dt>Changed</dt><dd><strong>This beats both earlier versions.</strong> My merged grid guaranteed alignment but lost the column labels; the Stitch two-card version kept the labels and the tint but needed five forced equal rows to hold alignment. This needs neither. On mobile the columns stack and the old state takes a strikethrough, so the direction of travel survives the collapse.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-cmp">
+        <div class="kit-cmp-head">
+          <span>The starting point</span>
+          <span>The capability established</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>Roles drawn for an earlier size of company</span>
+          <span><i aria-hidden="true">&rarr;</i>Roles drawn for the stage the business is heading into</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>Operating knowledge living in individual heads</span>
+          <span><i aria-hidden="true">&rarr;</i>One operating model the team helped shape and can hand on</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>A record of spend and return sitting in several places</span>
+          <span><i aria-hidden="true">&rarr;</i>Performance in one place, with the age of every figure visible</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>A marketing plan written first</span>
+          <span><i aria-hidden="true">&rarr;</i>A marketing plan written from the business plan, and shorter for it</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>Investment argued case by case</span>
+          <span><i aria-hidden="true">&rarr;</i>An investment case in the same language as every other commercial one</span>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="kit-wrap ks-item">
+      <div class="ks-spec">
+        <p class="kit-eyebrow">14 &#183; Second reference — adapted</p>
+        <h2>Workstream grid</h2>
+        <p>Five areas on a six-column grid: two spanning three, three spanning two. Varied without being five identical rows, and it fits in two rows where my cards-plus-panels took three stacked blocks.</p>
+        <dl class="ks-meta">
+          <div><dt>Prototype</dt><dd><code>.kit-grid / kit-wc</code></dd></div>
+          <div><dt>Ships as</dt><dd><code>.cst-areas (alternative)</code></dd></div>
+          <div><dt>Export</dt><dd>Second reference — adapted</dd></div>
+          <div><dt>Changed</dt><dd><strong>The spans are reassigned.</strong> The reference gives the width to 01 and 02, by position. Here it goes to 02 and 05 — the two areas that carry evidence — so the grid says the same thing the tint says, and a visitor can tell which claims have proof behind them without reading. The reference tints three of five with no rule behind which three; that would be decoration, and it would spend the colour cap for nothing.</dd></div>
+        </dl>
+      </div>
+      <div class="ks-stage">
+      <div class="kit-grid">
+        <article class="kit-wc kit-wc-wide kit-wc-lav" id="area-02">
+          <div class="kit-wc-top"><span class="kit-wc-n">02</span><span class="kit-wc-tag">Built, not commissioned</span></div>
+          <h3>Marketing intelligence and application development</h3>
+          <div class="kit-wc-main">
+            <p>One place to read performance, with the age of every figure visible, so a quarter can be set against the same quarter two years back.</p>
+            <p>I started from the decisions rather than from the data, then <strong>designed and built the application myself, a feature at a time.</strong> It supports historical benchmarking, attribution analysis and investment decisions.</p>
+          </div>
+        <figure class="kit-app">
+          <a class="art-open" href="/business-intelligence-demo.mp4" data-caption="An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented." data-poster="/business-intelligence-poster.webp">
+            <img src="/business-intelligence-poster.webp" alt="A view of the marketing intelligence application."
+                 width="1280" height="800" loading="lazy" decoding="async">
+            <span class="kit-app-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See the
+              application</span>
+          </a>
+          <figcaption>An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented.</figcaption>
+        </figure>
+          <a class="kit-wc-link" href="/projects/business-intelligence">Read the case study on the application</a>
+        </article>
+        <article class="kit-wc kit-wc-wide kit-wc-sage" id="area-05">
+          <div class="kit-wc-top"><span class="kit-wc-n">05</span><span class="kit-wc-tag">Commercial outcome</span></div>
+          <h3>Commercial strategy and execution</h3>
+          <div class="kit-wc-main">
+            <p>Full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it.</p>
+            <p>With Sales, <strong>targeted account-based campaigns and outbound sequences</strong> aimed at new customer acquisition and at cross-sell and upsell into the existing base. Those three motions start from different places and close on different timelines, and running them as one program is how marketing reports a healthy number Sales does not recognize.</p>
+          </div>
+          <a class="kit-wc-link" href="/projects/demand-generation-to-revenue">Read the case study on connecting demand generation to revenue</a>
+          <p class="kit-wc-out"><span>2026 to date</span><b>80%</b>of new customers sourced by marketing, with paid search conversions up 80% at half the cost per conversion</p>
+        </article>
+        <article class="kit-wc" id="area-01">
+          <div class="kit-wc-top"><span class="kit-wc-n">01</span></div>
+          <h3>Business strategy and investment planning</h3>
+          <div class="kit-wc-main">
+            <p><strong>Start from the business plan, not the marketing plan.</strong> The first question was where the company intended to be, and what it would need from marketing to get there.</p>
+            <p>I direct the annual marketing budget: resource allocation, forecasting and scenario-based financial planning, argued in the same language as every other commercial case.</p>
+          </div>
+        </article>
+        <article class="kit-wc" id="area-03">
+          <div class="kit-wc-top"><span class="kit-wc-n">03</span></div>
+          <h3>Organizational design and people development</h3>
+          <div class="kit-wc-main">
+            <p>I drew the roles the function would need at the next stage, then worked out which of them existed, which could be grown into, and which had to be brought in.</p>
+            <p>The function was rebuilt that way, designing the roles and developing the talent inside the budget that already existed rather than against a case for a bigger one.</p>
+          </div>
+        </article>
+        <article class="kit-wc" id="area-04">
+          <div class="kit-wc-top"><span class="kit-wc-n">04</span></div>
+          <h3>Marketing operations and infrastructure</h3>
+          <div class="kit-wc-main">
+            <p>How the work actually moves: who decides, what gets written down, and what the team can hand on without a meeting.</p>
+            <p><strong>A function that only runs when a particular person is in the room has a ceiling.</strong> The operating model is what takes that ceiling off.</p>
+          </div>
         </article>
       </div>
       </div>

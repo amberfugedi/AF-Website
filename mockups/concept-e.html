@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept E &#8212; the flagship, second reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.cx-flag { background: var(--ink); color: var(--bg); margin: 0;
+  font-family: var(--font-body); font-size: 13px; line-height: 1.5; padding: 10px 20px; text-align: center; }
+.cx-flag a { color: var(--butter, #FCE4C4); }
+.cx-flag strong { letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; }
+main { padding-bottom: 60px; }
+/* styles.css carries a global `section { padding: 104px 0 }`. Each
+   concept owns its own vertical rhythm, so it is reset here rather than
+   fought with in three places. */
+main section { padding: 0; }
+
+/* ===== shared ===== */
+.kit-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.kit-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  margin: 0; }
+.kit-eyebrow-coral { color: var(--coral-deep); }
+
+/* ===== 1. kit-lede — results-led hero ===== */
+.kit-lede { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(28px, 4vw, 64px);
+  align-items: start; padding: clamp(40px, 5vw, 76px) 0 clamp(28px, 3.4vw, 48px); }
+.kit-lede-h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1);
+  line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); margin: 14px 0 0;
+  text-wrap: balance; }
+.kit-lede-deck { font-size: var(--fs-intro); line-height: 1.55; color: var(--body);
+  margin: 20px 0 0; max-width: 34em; }
+.kit-lede-card { background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(24px, 2.6vw, 34px); }
+.kit-lede-n { font-family: var(--font-display); font-weight: 500; font-variant-numeric: tabular-nums;
+  font-size: clamp(3.25rem, 2.4rem + 3.6vw, 5.5rem); line-height: 0.96; letter-spacing: -0.03em;
+  color: var(--ink); margin: 0; }
+.kit-lede-w { font-size: var(--fs-h4); line-height: 1.4; color: var(--ink); margin: 12px 0 0; }
+.kit-lede-when { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
+.kit-lede-dl { margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--line);
+  display: grid; gap: 12px; }
+.kit-lede-dl > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 14px;
+  align-items: baseline; }
+.kit-lede-dl dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.kit-lede-dl dd { font-size: var(--fs-small); line-height: 1.5; color: var(--body); margin: 0; }
+
+/* ===== 2. kit-figs — pastel performance metric cards ===== */
+.kit-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+.kit-fig { border-radius: 16px; padding: clamp(20px, 2vw, 28px); display: flex;
+  flex-direction: column; justify-content: space-between; gap: 18px; }
+.kit-fig-peach  { background: var(--peach); }
+.kit-fig-blush  { background: var(--blush); }
+.kit-fig-sage   { background: var(--sage); }
+.kit-fig-n { font-family: var(--font-display); font-weight: 500; font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0; }
+.kit-fig-w { font-size: var(--fs-body); line-height: 1.45; color: var(--ink); margin: 10px 0 0; }
+.kit-fig-when { font-size: var(--fs-small); color: var(--muted); margin: 0; }
+.kit-figs-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 16px 0 0; max-width: 62em; }
+
+/* ===== 3. kit-ladder — leadership progression timeline ===== */
+.kit-ladder { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative;
+  display: grid; gap: clamp(22px, 2.4vw, 34px); }
+.kit-ladder::before { content: ""; position: absolute; left: 4px; top: 7px; bottom: 7px;
+  width: 1px; background: var(--line); }
+.kit-ladder li { position: relative; }
+.kit-ladder li::before { content: ""; position: absolute; left: -30px; top: 5px; width: 9px;
+  height: 9px; border-radius: 50%; background: var(--lavender-mark);
+  box-shadow: 0 0 0 4px var(--kit-ladder-ring, var(--bg)); }
+.kit-ladder-when { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-ladder-role { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--fs-h4); line-height: 1.3; color: var(--ink); margin-top: 4px; }
+.kit-ladder-what { display: block; font-size: var(--fs-small); line-height: 1.55;
+  color: var(--body); margin-top: 6px; max-width: 42em; }
+
+/* ===== 4. kit-split — editorial split section ===== */
+.kit-split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 64px);
+  align-items: start; }
+.kit-split-h { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2);
+  line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin: 10px 0 0;
+  text-wrap: balance; }
+.kit-split-h em { font-style: italic; }
+.kit-split-body > p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); margin: 0; }
+.kit-split-body > p + p { margin-top: 18px; }
+.kit-split-body strong { color: var(--ink); font-weight: 600; }
+
+/* ===== 5. kit-pillars / kit-feat — strategic workstreams ===== */
+.kit-stream-head { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap; }
+.kit-jump { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.kit-jump a { display: inline-block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  color: var(--muted); text-decoration: none; padding: 5px 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6); border: 1px solid var(--line);
+  transition: color 150ms var(--ease), border-color 150ms var(--ease); }
+.kit-jump a:hover, .kit-jump a:focus-visible { color: var(--coral-deep);
+  border-color: rgba(184, 53, 74, 0.34); }
+
+.kit-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 24px);
+  margin-top: clamp(26px, 3vw, 40px); }
+.kit-pillar { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); }
+.kit-pillar-top { display: flex; align-items: baseline; gap: 12px; }
+.kit-pillar-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.08em; color: var(--coral-deep); }
+.kit-pillar-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.26; color: var(--ink); margin: 0; }
+.kit-pillar p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 14px 0 0; }
+.kit-pillar strong { color: var(--ink); font-weight: 600; }
+
+.kit-feat { border-radius: var(--radius); padding: clamp(26px, 3vw, 44px);
+  margin-top: clamp(16px, 1.8vw, 24px); display: grid;
+  grid-template-columns: 1fr 1fr; gap: clamp(26px, 3.4vw, 52px); align-items: center; }
+.kit-feat-lav { background: var(--lavender); }
+.kit-feat-sage { background: var(--sage); }
+.kit-feat-kicker { display: flex; align-items: baseline; gap: 12px; }
+.kit-feat-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.22; color: var(--ink); margin: 12px 0 0; text-wrap: balance; }
+.kit-feat p { font-size: var(--fs-body); line-height: 1.66; color: var(--body); margin: 16px 0 0; }
+.kit-feat strong { color: var(--ink); font-weight: 600; }
+.kit-feat-link { display: inline-block; margin-top: 18px; font-size: var(--fs-small);
+  font-weight: 600; color: var(--coral-deep); text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.kit-feat-link:hover { text-decoration-color: var(--coral-deep); }
+.kit-feat-actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 18px; }
+.kit-feat-actions .btn { margin: 0; }
+
+/* ===== 6/7. kit-app — application preview, still as trigger ===== */
+.kit-app { margin: 0; }
+.kit-app a.art-open { display: block; position: relative; padding: 0; border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden; background: var(--bg-raised); line-height: 0;
+  box-shadow: var(--shadow-soft); }
+.kit-app a.art-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+  object-fit: cover; object-position: top left; }
+.kit-app-play { position: absolute; left: 14px; bottom: 14px; display: inline-flex;
+  align-items: center; gap: 8px; background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: 14px; padding: 8px 14px; font-family: var(--font-body);
+  font-size: var(--fs-small); font-weight: 600; color: var(--ink); line-height: 1.2; }
+.kit-app-play svg { width: 14px; height: 14px; flex: none; }
+.kit-app figcaption { font-size: var(--fs-small); line-height: 1.55; color: var(--muted);
+  margin-top: 12px; }
+
+/* ===== kit-pair — figures beside a narrative ===== */
+.kit-pair { display: grid; gap: 0; background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--line); border-radius: 16px; }
+.kit-pair > div { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 18px;
+  align-items: baseline; padding: clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 26px); }
+.kit-pair > div + div { border-top: 1px solid var(--line); }
+.kit-pair-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.kit-pair-w { font-size: var(--fs-small); line-height: 1.5; color: var(--body); }
+.kit-pair-w span { display: block; color: var(--muted); margin-top: 3px; }
+
+/* ===== 8. kit-ba — before and after ===== */
+.kit-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.8vw, 24px);
+  align-items: stretch; }
+.kit-ba-card { border-radius: var(--radius); padding: clamp(22px, 2.2vw, 30px);
+  display: flex; flex-direction: column; }
+.kit-ba-was { background: var(--bg-raised); border: 1px solid var(--line); }
+.kit-ba-now { background: var(--lavender); }
+.kit-ba-card h3 { margin: 0 0 4px; }
+.kit-ba-rows { list-style: none; margin: 0; padding: 0; flex: 1; display: grid;
+  grid-auto-rows: 1fr; }
+.kit-ba-rows li { display: flex; align-items: center; font-size: var(--fs-body);
+  line-height: 1.5; padding: 14px 0; border-top: 1px solid var(--line); }
+.kit-ba-was .kit-ba-rows li { color: var(--body); }
+.kit-ba-now .kit-ba-rows li { color: var(--ink); border-top-color: rgba(46, 42, 39, 0.14); }
+
+/* ===== contained bands ===== */
+/* DIGITAL-SYSTEM.md 12a: "Nothing on a case study runs edge to edge
+   except .cst-nav". The Stitch export bands its leadership section full
+   bleed; here the band is a contained panel so the rule holds and the
+   aura stays visible down both margins. */
+.kit-band { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(28px, 3.4vw, 54px); }
+.kit-band-lav { background: rgba(218, 212, 245, 0.42); border-color: rgba(133, 121, 201, 0.2); }
+
+.kit-sec { padding: clamp(44px, 5.2vw, 84px) 0 0; }
+.kit-sec-tight { padding-top: clamp(28px, 3.2vw, 46px); }
+.kit-quote { max-width: 640px; margin: clamp(32px, 4vw, 56px) auto 0; }
+
+/* ===== responsive ===== */
+@media (max-width: 1000px) {
+  .kit-lede { grid-template-columns: 1fr; gap: 32px; }
+  .kit-feat { grid-template-columns: 1fr; gap: 28px; }
+  .kit-pillars { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .kit-split { grid-template-columns: 1fr; gap: 20px; }
+  .kit-figs { grid-template-columns: 1fr; }
+  .kit-ba { grid-template-columns: 1fr; }
+  .kit-ba-rows { grid-auto-rows: auto; }
+}
+@media (max-width: 620px) {
+  .kit-pillars { grid-template-columns: 1fr; }
+  .kit-lede-dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .kit-stream-head { align-items: flex-start; }
+}
+
+/* ==================================================================
+   THE SECOND REFERENCE, 2026-12-10. Amber: "i think there are better
+   elements in here." She is right about four of them. Each is rebuilt
+   below on our tokens; the reference's own palette (#a83d57 plum,
+   #3b3030 near-black, #f0ebe4), its Arial/Georgia stack, its
+   6/12/14/24/30px radii and its px type scale are all left behind.
+   ================================================================== */
+
+/* ----- kit-res: all four figures in one panel, note inside -----
+   Better than four loose cards for one reason: the caveat about the
+   whole team is bound to the figures instead of floating under them,
+   and the four read as one object. */
+.kit-res { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(22px, 2.4vw, 32px); }
+.kit-res-head { display: flex; justify-content: space-between; gap: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.kit-res-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 22px; }
+.kit-res-grid > div { padding: 0 clamp(14px, 1.6vw, 24px); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px; }
+.kit-res-grid > div:first-child { border-left: 0; padding-left: 0; }
+.kit-res-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.kit-res-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.kit-res-when { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.kit-res-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 22px 0 0; }
+
+/* ----- kit-sum: engagement meta on a rule, not in a card ----- */
+.kit-sum { border-left: 1px solid var(--line); padding-left: clamp(20px, 2vw, 28px); }
+.kit-sum > div { margin-top: 16px; }
+.kit-sum dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.kit-sum dd { font-size: var(--fs-small); font-weight: 500; line-height: 1.45; color: var(--ink);
+  margin: 4px 0 0; }
+
+/* ----- kit-rail: the progression across the page, not down it -----
+   Three stops is exactly the number that reads better left to right.
+   The vertical rail left half the width empty. */
+.kit-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px);
+  border-top: 1px solid var(--line); margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0;
+  list-style: none; }
+.kit-rail li { position: relative; padding-top: 30px; }
+.kit-rail li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px;
+  height: 9px; border-radius: 50%; background: var(--lavender-mark);
+  box-shadow: 0 0 0 4px var(--kit-ladder-ring, var(--bg)); }
+.kit-rail-when { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-rail-role { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--fs-h4); line-height: 1.26; color: var(--ink); margin-top: 6px; }
+.kit-rail-what { display: block; font-size: var(--fs-small); line-height: 1.55;
+  color: var(--body); margin-top: 8px; }
+
+/* ----- kit-cmp: the comparison as one panel with labelled columns -----
+   The best of the three attempts. Rows span both columns, so a pair
+   physically cannot drift; the header keeps both sides labelled; and
+   it is one object instead of two cards. */
+.kit-cmp { background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 4px clamp(20px, 2.4vw, 32px); }
+.kit-cmp-head, .kit-cmp-row { display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.kit-cmp-row:last-child { border-bottom: 0; }
+.kit-cmp-head span { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-cmp-row > span { font-size: var(--fs-body); line-height: 1.5; }
+.kit-cmp-row > span:first-child { color: var(--muted); }
+.kit-cmp-row > span:last-child { color: var(--ink); font-weight: 600; display: flex; gap: 12px; }
+.kit-cmp-row i { color: var(--coral-deep); font-style: normal; flex: none; }
+
+/* ----- kit-grid: the five areas on an asymmetric editorial grid -----
+   Two wide, three narrow. Varied without being five identical rows,
+   and it uses two rows where mine used three stacked blocks. The
+   spans are assigned by evidence, not by order: the two areas that
+   carry proof get the width and the tint. */
+.kit-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(28px, 3.2vw, 42px); }
+.kit-wc { grid-column: span 2; display: flex; flex-direction: column; min-width: 0;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); overflow: hidden; }
+.kit-wc-wide { grid-column: span 3; }
+.kit-wc-lav { background: var(--lavender); border-color: rgba(133, 121, 201, 0.26); }
+.kit-wc-sage { background: var(--sage); border-color: rgba(46, 117, 41, 0.22); }
+.kit-wc-top { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 18px; }
+.kit-wc-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep); }
+.kit-wc-tag { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-wc h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+.kit-wc-main { flex: 1; }
+.kit-wc-main p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+.kit-wc-main p + p { margin-top: 12px; }
+.kit-wc-main strong { color: var(--ink); font-weight: 600; }
+.kit-wc-link { display: inline-block; font-size: var(--fs-small); font-weight: 600;
+  color: var(--coral-deep); margin-top: 16px; text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.kit-wc-link:hover { text-decoration-color: var(--coral-deep); }
+.kit-wc-out { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 15px;
+  font-size: var(--fs-small); font-weight: 600; line-height: 1.5; color: var(--ink); }
+.kit-wc-lav .kit-wc-out, .kit-wc-sage .kit-wc-out { border-top-color: rgba(46, 42, 39, 0.16); }
+.kit-wc-out span { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 7px; }
+.kit-wc-out b { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: var(--fs-h3); line-height: 1;
+  letter-spacing: -0.02em; display: block; margin-bottom: 5px; }
+.kit-wc .kit-app { margin-top: 18px; }
+
+@media (max-width: 1000px) {
+  .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit-wc, .kit-wc-wide { grid-column: span 1; }
+  .kit-res-grid { grid-template-columns: 1fr 1fr; gap: 26px 0; }
+  .kit-res-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 860px) {
+  .kit-sum { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .kit-rail { grid-template-columns: 1fr; border-top: 0; gap: 20px; }
+  .kit-rail li { padding: 0 0 0 28px; border-left: 1px solid var(--line); }
+  .kit-rail li::before { top: 4px; left: -5px; }
+  .kit-cmp-head, .kit-cmp-row { grid-template-columns: 1fr; gap: 6px; }
+  .kit-cmp-head span:first-child { display: none; }
+  .kit-cmp-row > span:first-child { text-decoration: line-through;
+    text-decoration-color: rgba(82, 75, 67, 0.4); }
+}
+@media (max-width: 620px) {
+  .kit-grid { grid-template-columns: 1fr; }
+  .kit-res-grid { grid-template-columns: 1fr; gap: 24px; }
+  .kit-res-grid > div { border-left: 0; padding-left: 0; }
+  .kit-res-head { flex-direction: column; gap: 6px; }
+}
+
+/* ===== the spec sheet's own furniture (prototype only) ===== */
+.ks-item { padding: clamp(40px, 4.6vw, 72px) 0; border-top: 1px solid var(--line); }
+.ks-spec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
+  margin: 0 0 clamp(26px, 3vw, 40px); }
+.ks-spec h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.2; color: var(--ink); margin: 6px 0 0; grid-column: 1; }
+.ks-spec .ks-meta { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 10px;
+  align-content: start; padding-top: 4px; }
+.ks-spec .ks-meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; }
+.ks-spec .ks-meta dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ks-spec .ks-meta dd { font-size: var(--fs-small); line-height: 1.5; color: var(--body);
+  margin: 0; font-family: var(--font-body); }
+.ks-spec .ks-meta code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em; }
+.ks-spec > p { grid-column: 1; font-size: var(--fs-body); line-height: 1.62; color: var(--body);
+  margin: 12px 0 0; max-width: 40em; }
+.ks-stage { background: var(--bg); border: 1px dashed rgba(46, 42, 39, 0.18);
+  border-radius: var(--radius); padding: clamp(22px, 2.6vw, 40px); }
+.ks-stage-plain { background: none; border: none; padding: 0; }
+.ks-intro { padding: clamp(44px, 5vw, 80px) 0 clamp(8px, 1vw, 16px); }
+.ks-intro h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1);
+  line-height: 1.12; color: var(--ink); margin: 14px 0 0; text-wrap: balance; }
+.ks-intro p { font-size: var(--fs-intro); line-height: 1.55; color: var(--body);
+  margin: 20px 0 0; max-width: 40em; }
+.ks-flag { background: rgba(252, 228, 196, 0.5); border: 1px solid rgba(215, 179, 107, 0.5);
+  border-radius: 16px; padding: 18px 22px; margin: 26px 0 0; }
+.ks-flag p { font-size: var(--fs-small); line-height: 1.6; color: var(--body); margin: 0;
+  max-width: none; }
+.ks-flag p + p { margin-top: 10px; }
+.ks-flag strong { color: var(--ink); }
+@media (max-width: 860px) {
+  .ks-spec { grid-template-columns: 1fr; }
+  .ks-spec .ks-meta { grid-column: 1; grid-row: auto; padding-top: 14px; }
+}
+
+</style>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="cx-flag"><strong>Concept E</strong> The four elements Amber picked out of the second reference, rebuilt on our tokens. Compare against <a href="/mockups/concept-d.html">Concept D</a>. Same words and same figures as <a href="/projects/marketing-function-next-stage">the real case study</a>.</p>
+  <div class="aura" aria-hidden="true">
+    <span class="aura-blob aura-blob-1"></span>
+    <span class="aura-blob aura-blob-2"></span>
+    <span class="aura-blob aura-blob-3"></span>
+    <span class="aura-blob aura-blob-4"></span>
+  </div>
+  <!-- ============ SHARED NAV — keep in sync across all pages ============
+       Only the aria-current="page" attribute changes per page. -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/expertise">Expertise</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/projects" aria-current="true">Work</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="work-menu" aria-label="Show work categories"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Work</span>
+          <ul class="nav-drop-menu" id="work-menu">
+            <li><a href="/projects#in-house">Marketing leadership &amp; growth</a></li>
+            <li><a href="/projects#client-work">Consulting &amp; client work</a></li>
+            <li><a href="/projects#builds">Systems, technology &amp; AI</a></li>
+            <li><a href="/projects#independent">Independent &amp; industry</a></li>
+          </ul>
+        </li>
+        <li><a href="/my-approach">My Approach</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Services</span>
+          <ul class="nav-drop-menu" id="services-menu">
+            <li><a href="/services/consulting">Consulting</a></li>
+            <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+            <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+            <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+          </ul>
+        </li>
+        <li class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="shop-menu">Shop<span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Shop</span>
+          <ul class="nav-drop-menu" id="shop-menu">
+            <li><a href="/courses">Courses</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+        <!-- Student login pulled 2026-08-22: learn.amberfugedi.com returns 502. Restore per TODO.md. -->
+        <li class="nav-note" aria-hidden="true"><span>Have something in mind?</span></li>
+        <li><a class="nav-cta" href="/about#contact">Let's talk</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- ============ /SHARED NAV ============ -->
+<main id="main">
+    <section class="kit-wrap">
+      <div class="kit-lede">
+        <div>
+          <a class="cst-back" href="/projects">All case studies</a>
+          <p class="kit-eyebrow kit-eyebrow-coral">Marketing leadership &amp; growth</p>
+          <h1 class="kit-lede-h1">Building a marketing function for its next stage of growth</h1>
+          <p class="kit-lede-deck">A marketing team can be good at its work and still be built for the size the business used to be. This is the part underneath the campaigns: the roles, the operating model, the way performance is read, and the investment behind all of it.</p>
+        </div>
+        <dl class="kit-sum">
+          <span class="kit-eyebrow">The engagement</span>
+          <div><dt>Context</dt><dd>Senior in-house marketing leadership</dd></div>
+          <div><dt>Scope</dt><dd>The whole marketing function</dd></div>
+          <div><dt>Period</dt><dd>December 2023 to present</dd></div>
+          <div><dt>Focus</dt><dd>Organizational design, operating model, marketing intelligence, investment planning</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="kit-wrap" style="padding-bottom: clamp(8px, 1vw, 16px)">
+      <div class="kit-res">
+        <div class="kit-res-head">
+          <span class="kit-eyebrow">Selected outcomes</span>
+          <span class="kit-eyebrow">Dec 2023 &#8211; present</span>
+        </div>
+        <div class="kit-res-grid">
+          <div>
+            <span class="kit-res-n">421%</span>
+            <span class="kit-res-w">year-over-year growth in marketing-sourced new customer bookings</span>
+            <span class="kit-res-when">through October 15, 2026, against the equivalent 2025 period</span>
+          </div>
+          <div>
+            <span class="kit-res-n">2.6x</span>
+            <span class="kit-res-w">median marketing-sourced new customer booking value</span>
+            <span class="kit-res-when">2025 to 2026</span>
+          </div>
+          <div>
+            <span class="kit-res-n">119%</span>
+            <span class="kit-res-w">more organic MQLs</span>
+            <span class="kit-res-when">2025</span>
+          </div>
+          <div>
+            <span class="kit-res-n">30%</span>
+            <span class="kit-res-w">forecast year-over-year reduction in professional services spending</span>
+            <span class="kit-res-when">2026 forecast</span>
+          </div>
+        </div>
+        <p class="kit-res-note">Selected marketing performance and investment outcomes. The results came from the whole team and the wider business working toward the same targets.</p>
+      </div>
+    </section>
+
+    <nav class="cst-nav" aria-label="Case study sections">
+      <div class="wrap">
+        <ul>
+          <li><a href="#context">The context</a></li>
+          <li><a href="#role">Leadership</a></li>
+          <li><a href="#built">What I built</a></li>
+          <li><a href="#changed">What changed</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="kit-wrap kit-sec" id="context">
+      <div class="kit-split">
+        <div>
+          <p class="kit-eyebrow">The context</p>
+          <h2 class="kit-split-h">A growing business outgrows the shape its marketing was built for, and it usually happens while the campaigns are <em>still working.</em></h2>
+        </div>
+        <div class="kit-split-body">
+          <p>What lags is the structure underneath: roles drawn for an earlier size of company, operating knowledge living in individual heads, and a record of what has been spent and what it returned sitting in several places at once.</p>
+          <p>None of that is a failure. It is what happens when a function keeps delivering while the business around it changes shape. <strong>The question is never how to fix marketing.</strong> It is what marketing needs to become so the next stage of growth does not have to wait for it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-wrap kit-sec" id="role">
+      <div class="kit-band kit-band-lav" style="--kit-ladder-ring: #F1EEFB">
+        <div class="kit-split">
+          <div>
+            <p class="kit-eyebrow">Leadership</p>
+            <h2 class="kit-split-h">Evolving the marketing function</h2>
+          </div>
+          <div class="kit-split-body">
+            <p>I joined in December 2023 as Director of Demand Generation, initially focused on acquisition strategy, pipeline generation and marketing performance.</p>
+            <p>As the organization evolved, my responsibilities expanded to encompass the broader marketing function. This required reevaluating how the team was structured, how resources were allocated, how performance was measured and how marketing supported the company&#8217;s commercial objectives.</p>
+            <p><strong>The challenge was not simply to produce more marketing. It was to build a function capable of supporting the business through changing priorities and resource constraints.</strong></p>
+          </div>
+        </div>
+        <ul class="kit-rail">
+          <li>
+            <span class="kit-rail-when">Dec 2023</span>
+            <span class="kit-rail-role">Director of Demand Generation</span>
+            <span class="kit-rail-what">Acquisition strategy, pipeline generation and marketing performance.</span>
+          </li>
+          <li>
+            <span class="kit-rail-when">2025</span>
+            <span class="kit-rail-role">Director of Growth Marketing &amp; Enablement</span>
+            <span class="kit-rail-what">The brief widens from demand generation to the function around it.</span>
+          </li>
+          <li>
+            <span class="kit-rail-when">2026</span>
+            <span class="kit-rail-role">Vice President, Growth Marketing &amp; Enablement</span>
+            <span class="kit-rail-what">Ownership of the whole function, and a seat on the Executive Leadership Team.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="kit-wrap kit-sec" id="built">
+      <div class="kit-stream-head">
+        <div>
+          <p class="kit-eyebrow">What I built</p>
+          <h2 class="kit-split-h">Building the function</h2>
+        </div>
+        <ul class="kit-jump">
+          <li><a href="#area-01">01</a></li>
+          <li><a href="#area-02">02</a></li>
+          <li><a href="#area-03">03</a></li>
+          <li><a href="#area-04">04</a></li>
+          <li><a href="#area-05">05</a></li>
+        </ul>
+      </div>
+      <div class="kit-grid">
+        <article class="kit-wc kit-wc-wide kit-wc-lav" id="area-02">
+          <div class="kit-wc-top"><span class="kit-wc-n">02</span><span class="kit-wc-tag">Built, not commissioned</span></div>
+          <h3>Marketing intelligence and application development</h3>
+          <div class="kit-wc-main">
+            <p>One place to read performance, with the age of every figure visible, so a quarter can be set against the same quarter two years back.</p>
+            <p>I started from the decisions rather than from the data, then <strong>designed and built the application myself, a feature at a time.</strong> It supports historical benchmarking, attribution analysis and investment decisions.</p>
+          </div>
+        <figure class="kit-app">
+          <a class="art-open" href="/business-intelligence-demo.mp4" data-caption="An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented." data-poster="/business-intelligence-poster.webp">
+            <img src="/business-intelligence-poster.webp" alt="A view of the marketing intelligence application."
+                 width="1280" height="800" loading="lazy" decoding="async">
+            <span class="kit-app-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See the
+              application</span>
+          </a>
+          <figcaption>An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented.</figcaption>
+        </figure>
+          <a class="kit-wc-link" href="/projects/business-intelligence">Read the case study on the application</a>
+        </article>
+        <article class="kit-wc kit-wc-wide kit-wc-sage" id="area-05">
+          <div class="kit-wc-top"><span class="kit-wc-n">05</span><span class="kit-wc-tag">Commercial outcome</span></div>
+          <h3>Commercial strategy and execution</h3>
+          <div class="kit-wc-main">
+            <p>Full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it.</p>
+            <p>With Sales, <strong>targeted account-based campaigns and outbound sequences</strong> aimed at new customer acquisition and at cross-sell and upsell into the existing base. Those three motions start from different places and close on different timelines, and running them as one program is how marketing reports a healthy number Sales does not recognize.</p>
+          </div>
+          <a class="kit-wc-link" href="/projects/demand-generation-to-revenue">Read the case study on connecting demand generation to revenue</a>
+          <p class="kit-wc-out"><span>2026 to date</span><b>80%</b>of new customers sourced by marketing, with paid search conversions up 80% at half the cost per conversion</p>
+        </article>
+        <article class="kit-wc" id="area-01">
+          <div class="kit-wc-top"><span class="kit-wc-n">01</span></div>
+          <h3>Business strategy and investment planning</h3>
+          <div class="kit-wc-main">
+            <p><strong>Start from the business plan, not the marketing plan.</strong> The first question was where the company intended to be, and what it would need from marketing to get there.</p>
+            <p>I direct the annual marketing budget: resource allocation, forecasting and scenario-based financial planning, argued in the same language as every other commercial case.</p>
+          </div>
+        </article>
+        <article class="kit-wc" id="area-03">
+          <div class="kit-wc-top"><span class="kit-wc-n">03</span></div>
+          <h3>Organizational design and people development</h3>
+          <div class="kit-wc-main">
+            <p>I drew the roles the function would need at the next stage, then worked out which of them existed, which could be grown into, and which had to be brought in.</p>
+            <p>The function was rebuilt that way, designing the roles and developing the talent inside the budget that already existed rather than against a case for a bigger one.</p>
+          </div>
+        </article>
+        <article class="kit-wc" id="area-04">
+          <div class="kit-wc-top"><span class="kit-wc-n">04</span></div>
+          <h3>Marketing operations and infrastructure</h3>
+          <div class="kit-wc-main">
+            <p>How the work actually moves: who decides, what gets written down, and what the team can hand on without a meeting.</p>
+            <p><strong>A function that only runs when a particular person is in the room has a ceiling.</strong> The operating model is what takes that ceiling off.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="kit-wrap kit-sec" id="changed">
+      <div class="kit-split">
+        <div>
+          <p class="kit-eyebrow">What changed</p>
+          <h2 class="kit-split-h">The starting point, and the capabilities established</h2>
+        </div>
+        <div class="kit-split-body">
+          <p>Those commercial gains only stuck because the function underneath changed shape. <strong>Instead of relying on individual heroics,</strong> the team moved to one shared operating model, one source of performance truth, and a budget argued in the same language as every other commercial case.</p>
+        </div>
+      </div>
+      <div style="margin-top: clamp(26px, 3vw, 40px)">
+      <div class="kit-cmp">
+        <div class="kit-cmp-head">
+          <span>The starting point</span>
+          <span>The capability established</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>Roles drawn for an earlier size of company</span>
+          <span><i aria-hidden="true">&rarr;</i>Roles drawn for the stage the business is heading into</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>Operating knowledge living in individual heads</span>
+          <span><i aria-hidden="true">&rarr;</i>One operating model the team helped shape and can hand on</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>A record of spend and return sitting in several places</span>
+          <span><i aria-hidden="true">&rarr;</i>Performance in one place, with the age of every figure visible</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>A marketing plan written first</span>
+          <span><i aria-hidden="true">&rarr;</i>A marketing plan written from the business plan, and shorter for it</span>
+        </div>
+        <div class="kit-cmp-row">
+          <span>Investment argued case by case</span>
+          <span><i aria-hidden="true">&rarr;</i>An investment case in the same language as every other commercial one</span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="kit-wrap kit-sec">
+      <figure class="quote-card cst-reflect kit-quote">
+        <blockquote><p>I used to measure a year by what marketing produced. I measure it now by what the function can carry without me in the room.</p></blockquote>
+      </figure>
+    </section>
+
+    <section class="cst-related" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="cst-rel-panel reveal">
+          <p class="cst-rel-eyebrow">Related work</p>
+          <h2 class="cst-rel-h" id="rel-title">Explore more case studies.</h2>
+          <ul class="cst-rel-grid">
+            <li><a href="/projects/demand-generation-to-revenue"><span class="cst-rel-tag">Marketing leadership &amp; growth</span><span class="cst-rel-name">Connecting demand generation to revenue</span><span class="cst-rel-what">The commercial half of the same job: marketing and sales working to one outcome.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+            <li><a href="/projects/business-intelligence"><span class="cst-rel-tag">Systems, technology &amp; AI</span><span class="cst-rel-name">Building the reporting the business plans from</span><span class="cst-rel-what">The reporting the planning work runs on, and the application behind it.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+          </ul>
+          <p class="cst-rel-all"><a href="/projects">View all case studies<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pre-footer CTA ============ -->
+    <section class="cta-band-wrap" aria-label="Get in touch">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>Let&#8217;s figure out what <span class="tab-em tab-butter">comes next.</span></h2>
+          <p>Share what you&#8217;re trying to accomplish, what feels unclear, or where you need support.</p>
+          <a class="btn btn-arrow" href="/about#contact">Let&#8217;s talk</a>
+        </div>
+      </div>
+    </section>
+
+
+</main>
+  <!-- ============ SHARED FOOTER — keep in sync across all pages ============
+       Brand block, three labelled link columns, then a bottom bar.
+       404.html carries this same markup with a leading slash on every
+       internal href; everything else is relative. -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+          <p>Marketing strategy, fractional leadership, workflow and AI, and practical courses. Based in Connecticut.</p>
+        </div>
+
+        <div class="footer-cols">
+          <nav class="footer-col" aria-labelledby="ft-work">
+            <p class="footer-head" id="ft-work">What I do</p>
+            <ul>
+              <li><a href="/expertise">Expertise</a></li>
+              <li><a href="/projects">Work</a></li>
+              <li><a href="/my-approach">My Approach</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-svc">
+            <p class="footer-head" id="ft-svc">Services</p>
+            <ul>
+              <li><a href="/services/consulting">Consulting</a></li>
+              <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+              <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+              <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+              <li><a href="/services">All services</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-shop">
+            <p class="footer-head" id="ft-shop">Shop</p>
+            <ul>
+              <li><a href="/courses">Courses</a></li>
+              <!-- Student login pulled 2026-08-22: subdomain returns 502. Restore per TODO.md. -->
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-talk">
+            <p class="footer-head" id="ft-talk">Get in touch</p>
+            <ul>
+              <li><a href="/about">About Amber</a></li>
+              <li><a href="/about#contact">Start a conversation</a></li>
+              <li><a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/amberfugedi" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>© <span id="year">2026</span> Amber Fugedi · Connecticut, USA</p>
+        <p class="footer-legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============ /SHARED FOOTER ============ -->
+<script src="/main.js" defer></script>
+</body>
+</html>

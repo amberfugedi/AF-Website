@@ -115,6 +115,53 @@ links.** The site has no Terms page.
 
 ---
 
+## The second reference
+
+Later the same day Amber supplied a stylesheet for an alternative
+design of the same page, with: *"i think there are better elements in
+here."* She is right about four of them. Each is rebuilt on our tokens
+in `mockups/concept-e.html`; `concept-d.html` is kept unchanged beside
+it so the two systems can be compared rather than merged on a hunch.
+
+**1. All four figures in one panel, with the note inside it.** The
+caveat that the results came from the whole team currently floats
+underneath four separate tiles. In the reference it sits inside the
+container holding the figures, so the qualification travels with the
+numbers it qualifies, and the four read as one object. **Better.** The
+cost is the pastels: if they go back in, they go on the panel rather
+than on four tiles.
+
+**2. The progression across the page, not down it.** Three stops is
+exactly the number that reads better left to right, and the vertical
+rail left half the width empty beside it. Flips back to a vertical rail
+below 860px. **Better.**
+
+**3. The comparison as one panel with labelled columns.** Both columns
+labelled once at the top, each pair on a row spanning the full width.
+A pair cannot drift because a pair *is* a row. This beats both earlier
+attempts: my merged grid held alignment but lost the labels, and the
+Stitch two-card version kept labels and tint but needed five forced
+equal rows to hold alignment. This needs neither. **Best of three.**
+
+**4. The five areas on an asymmetric grid.** Two cards spanning three
+columns, three spanning two — varied without being five identical rows,
+and it fits in two rows where cards-plus-panels took three stacked
+blocks. **Adopted with one change:** the reference gives the width to
+01 and 02 by position; here it goes to 02 and 05, the two areas that
+carry evidence, so the grid says the same thing the tint says. The
+reference tints three of five with no rule behind which three — that is
+decoration, and it would spend the colour cap for nothing.
+
+Rejected from the second reference: its palette (`#a83d57` plum,
+`#3b3030`, `#f0ebe4`), the Arial/Georgia stack, px type throughout, the
+6/12/14/24/30px radii, `backdrop-filter: blur(12px)` on the jump bar,
+and the responsive rules that *hide* nav items at 900px and 620px
+rather than collapsing them into a menu. Also its dark band behind the
+closing quote: we already have one dark band, the pre-footer CTA, and
+two on a page would make the end of it very heavy.
+
+---
+
 ## Two things to decide
 
 **The job title in the hero.** The export puts "Vice President, Growth

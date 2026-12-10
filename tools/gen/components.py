@@ -327,6 +327,138 @@ CSS = '''
   .kit-stream-head { align-items: flex-start; }
 }
 
+/* ==================================================================
+   THE SECOND REFERENCE, 2026-12-10. Amber: "i think there are better
+   elements in here." She is right about four of them. Each is rebuilt
+   below on our tokens; the reference's own palette (#a83d57 plum,
+   #3b3030 near-black, #f0ebe4), its Arial/Georgia stack, its
+   6/12/14/24/30px radii and its px type scale are all left behind.
+   ================================================================== */
+
+/* ----- kit-res: all four figures in one panel, note inside -----
+   Better than four loose cards for one reason: the caveat about the
+   whole team is bound to the figures instead of floating under them,
+   and the four read as one object. */
+.kit-res { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(22px, 2.4vw, 32px); }
+.kit-res-head { display: flex; justify-content: space-between; gap: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.kit-res-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 22px; }
+.kit-res-grid > div { padding: 0 clamp(14px, 1.6vw, 24px); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px; }
+.kit-res-grid > div:first-child { border-left: 0; padding-left: 0; }
+.kit-res-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.kit-res-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.kit-res-when { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.kit-res-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 22px 0 0; }
+
+/* ----- kit-sum: engagement meta on a rule, not in a card ----- */
+.kit-sum { border-left: 1px solid var(--line); padding-left: clamp(20px, 2vw, 28px); }
+.kit-sum > div { margin-top: 16px; }
+.kit-sum dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.kit-sum dd { font-size: var(--fs-small); font-weight: 500; line-height: 1.45; color: var(--ink);
+  margin: 4px 0 0; }
+
+/* ----- kit-rail: the progression across the page, not down it -----
+   Three stops is exactly the number that reads better left to right.
+   The vertical rail left half the width empty. */
+.kit-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px);
+  border-top: 1px solid var(--line); margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0;
+  list-style: none; }
+.kit-rail li { position: relative; padding-top: 30px; }
+.kit-rail li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px;
+  height: 9px; border-radius: 50%; background: var(--lavender-mark);
+  box-shadow: 0 0 0 4px var(--kit-ladder-ring, var(--bg)); }
+.kit-rail-when { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-rail-role { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--fs-h4); line-height: 1.26; color: var(--ink); margin-top: 6px; }
+.kit-rail-what { display: block; font-size: var(--fs-small); line-height: 1.55;
+  color: var(--body); margin-top: 8px; }
+
+/* ----- kit-cmp: the comparison as one panel with labelled columns -----
+   The best of the three attempts. Rows span both columns, so a pair
+   physically cannot drift; the header keeps both sides labelled; and
+   it is one object instead of two cards. */
+.kit-cmp { background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 4px clamp(20px, 2.4vw, 32px); }
+.kit-cmp-head, .kit-cmp-row { display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.kit-cmp-row:last-child { border-bottom: 0; }
+.kit-cmp-head span { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-cmp-row > span { font-size: var(--fs-body); line-height: 1.5; }
+.kit-cmp-row > span:first-child { color: var(--muted); }
+.kit-cmp-row > span:last-child { color: var(--ink); font-weight: 600; display: flex; gap: 12px; }
+.kit-cmp-row i { color: var(--coral-deep); font-style: normal; flex: none; }
+
+/* ----- kit-grid: the five areas on an asymmetric editorial grid -----
+   Two wide, three narrow. Varied without being five identical rows,
+   and it uses two rows where mine used three stacked blocks. The
+   spans are assigned by evidence, not by order: the two areas that
+   carry proof get the width and the tint. */
+.kit-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(28px, 3.2vw, 42px); }
+.kit-wc { grid-column: span 2; display: flex; flex-direction: column; min-width: 0;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); overflow: hidden; }
+.kit-wc-wide { grid-column: span 3; }
+.kit-wc-lav { background: var(--lavender); border-color: rgba(133, 121, 201, 0.26); }
+.kit-wc-sage { background: var(--sage); border-color: rgba(46, 117, 41, 0.22); }
+.kit-wc-top { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 18px; }
+.kit-wc-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep); }
+.kit-wc-tag { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.kit-wc h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+.kit-wc-main { flex: 1; }
+.kit-wc-main p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+.kit-wc-main p + p { margin-top: 12px; }
+.kit-wc-main strong { color: var(--ink); font-weight: 600; }
+.kit-wc-link { display: inline-block; font-size: var(--fs-small); font-weight: 600;
+  color: var(--coral-deep); margin-top: 16px; text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.kit-wc-link:hover { text-decoration-color: var(--coral-deep); }
+.kit-wc-out { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 15px;
+  font-size: var(--fs-small); font-weight: 600; line-height: 1.5; color: var(--ink); }
+.kit-wc-lav .kit-wc-out, .kit-wc-sage .kit-wc-out { border-top-color: rgba(46, 42, 39, 0.16); }
+.kit-wc-out span { display: block; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 7px; }
+.kit-wc-out b { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: var(--fs-h3); line-height: 1;
+  letter-spacing: -0.02em; display: block; margin-bottom: 5px; }
+.kit-wc .kit-app { margin-top: 18px; }
+
+@media (max-width: 1000px) {
+  .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit-wc, .kit-wc-wide { grid-column: span 1; }
+  .kit-res-grid { grid-template-columns: 1fr 1fr; gap: 26px 0; }
+  .kit-res-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 860px) {
+  .kit-sum { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .kit-rail { grid-template-columns: 1fr; border-top: 0; gap: 20px; }
+  .kit-rail li { padding: 0 0 0 28px; border-left: 1px solid var(--line); }
+  .kit-rail li::before { top: 4px; left: -5px; }
+  .kit-cmp-head, .kit-cmp-row { grid-template-columns: 1fr; gap: 6px; }
+  .kit-cmp-head span:first-child { display: none; }
+  .kit-cmp-row > span:first-child { text-decoration: line-through;
+    text-decoration-color: rgba(82, 75, 67, 0.4); }
+}
+@media (max-width: 620px) {
+  .kit-grid { grid-template-columns: 1fr; }
+  .kit-res-grid { grid-template-columns: 1fr; gap: 24px; }
+  .kit-res-grid > div { border-left: 0; padding-left: 0; }
+  .kit-res-head { flex-direction: column; gap: 6px; }
+}
+
 /* ===== the spec sheet's own furniture (prototype only) ===== */
 .ks-item { padding: clamp(40px, 4.6vw, 72px) 0; border-top: 1px solid var(--line); }
 .ks-spec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
@@ -525,6 +657,113 @@ def before_after():
       </div>''' % (was, now)
 
 
+# ---------------------------------------------- the second reference
+# Amber: "i think there are better elements in here." These four are
+# the ones that beat what I had.
+
+def results_panel():
+    """All four figures in one panel, with the caveat bound to them."""
+    allfour = [LEDE_FIG] + [(n, w, when) for n, w, when, _ in FIGS]
+    cells = '\n'.join('''          <div>
+            <span class="kit-res-n">%s</span>
+            <span class="kit-res-w">%s</span>
+            <span class="kit-res-when">%s</span>
+          </div>''' % (n, w, when) for n, w, when in allfour)
+    return '''      <div class="kit-res">
+        <div class="kit-res-head">
+          <span class="kit-eyebrow">Selected outcomes</span>
+          <span class="kit-eyebrow">Dec 2023 &#8211; present</span>
+        </div>
+        <div class="kit-res-grid">
+%s
+        </div>
+        <p class="kit-res-note">%s</p>
+      </div>''' % (cells, RESULTS_NOTE)
+
+
+def summary_rule():
+    """Engagement meta on a rule rather than inside a card."""
+    rows = '\n'.join('          <div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in LEDE_META)
+    return '''        <dl class="kit-sum">
+          <span class="kit-eyebrow">The engagement</span>
+%s
+        </dl>''' % rows
+
+
+def rail():
+    """The progression across the page rather than down it."""
+    items = '\n'.join('''          <li>
+            <span class="kit-rail-when">%s</span>
+            <span class="kit-rail-role">%s</span>
+            <span class="kit-rail-what">%s</span>
+          </li>''' % (when, role, what) for when, role, what in LADDER)
+    return '        <ul class="kit-rail">\n%s\n        </ul>' % items
+
+
+def compare_panel():
+    """One panel, labelled columns, rows that cannot drift."""
+    rows = '\n'.join('''        <div class="kit-cmp-row">
+          <span>%s</span>
+          <span><i aria-hidden="true">&rarr;</i>%s</span>
+        </div>''' % (a, b) for a, b in BA)
+    return '''      <div class="kit-cmp">
+        <div class="kit-cmp-head">
+          <span>The starting point</span>
+          <span>The capability established</span>
+        </div>
+%s
+      </div>''' % rows
+
+
+# Two wide, three narrow. The spans go to the areas that carry
+# evidence, so the grid says the same thing the tint does.
+GRID_AREAS = [
+    dict(n='02', tag='Built, not commissioned', wide=True, tint='lav',
+         h='Marketing intelligence and application development', body=APP_BODY,
+         link=('/projects/business-intelligence', 'Read the case study on the application'),
+         art=True),
+    dict(n='05', tag='Commercial outcome', wide=True, tint='sage',
+         h='Commercial strategy and execution', body=COMM_BODY,
+         link=('/projects/demand-generation-to-revenue',
+               'Read the case study on connecting demand generation to revenue'),
+         out=('2026 to date', '80%', 'of new customers sourced by marketing, with paid search '
+              'conversions up 80% at half the cost per conversion')),
+    dict(n='01', tag='', wide=False, tint='', h=PILLARS[0][1], body=[PILLARS[0][2], PILLARS[0][3]]),
+    dict(n='03', tag='', wide=False, tint='', h=PILLARS[1][1], body=[PILLARS[1][2], PILLARS[1][3]]),
+    dict(n='04', tag='', wide=False, tint='', h=PILLARS[2][1], body=[PILLARS[2][2], PILLARS[2][3]]),
+]
+
+
+def work_grid():
+    cards = []
+    for a in GRID_AREAS:
+        cls = 'kit-wc'
+        if a['wide']:
+            cls += ' kit-wc-wide'
+        if a['tint']:
+            cls += ' kit-wc-' + a['tint']
+        tag = ('<span class="kit-wc-tag">%s</span>' % a['tag']) if a['tag'] else ''
+        inner = paras(a['body'], indent=12)
+        extra = ''
+        if a.get('art'):
+            extra += '\n' + app_preview()
+        if a.get('link'):
+            extra += '\n          <a class="kit-wc-link" href="%s">%s</a>' % a['link']
+        out = ''
+        if a.get('out'):
+            when, n, w = a['out']
+            out = ('\n          <p class="kit-wc-out"><span>%s</span><b>%s</b>%s</p>'
+                   % (when, n, w))
+        cards.append('''        <article class="%s" id="area-%s">
+          <div class="kit-wc-top"><span class="kit-wc-n">%s</span>%s</div>
+          <h3>%s</h3>
+          <div class="kit-wc-main">
+%s
+          </div>%s%s
+        </article>''' % (cls, a['n'], a['n'], tag, a['h'], inner, extra, out))
+    return '      <div class="kit-grid">\n%s\n      </div>' % '\n'.join(cards)
+
+
 def quote():
     return '''      <figure class="quote-card cst-reflect kit-quote">
         <blockquote><p>%s</p></blockquote>
@@ -655,6 +894,52 @@ SPEC = [
              'cannot drift even when one side wraps to two lines. Adopted as-is, on our radius '
              'and our lavender. Rows unlock and stack at 860px.',
         body=lambda: before_after()),
+    dict(
+        n='11', name='Results panel', cls='kit-res',
+        prod='cst-res', stitch='Second reference — better than mine',
+        why='All four figures in one container, divided by hairlines, with the caveat about the '
+            'whole team <strong>inside</strong> the panel rather than floating under it. The four '
+            'read as one object, and the qualification travels with the numbers it qualifies.',
+        mods='Warm card on a hairline rather than the reference’s white-on-white, figures in '
+             'Newsreader, labels on <code>--ink</code> and <code>--muted</code>. Two columns at '
+             '1000px, one at 620px. <strong>The trade:</strong> this replaces the pastel cards, '
+             'so if the pastels go back in they go on the panel, not on four separate tiles.',
+        body=lambda: results_panel()),
+    dict(
+        n='12', name='Progression rail', cls='kit-rail',
+        prod='cst-rail', stitch='Second reference — better than mine',
+        why='The same three titles, across the page instead of down it. Three stops is exactly '
+            'the number that reads better left to right, and the vertical version left half the '
+            'width empty beside it.',
+        mods='Dots sit on the rule in <code>--lavender-mark</code>, ringed in the panel colour. '
+             'Flips back to a vertical left rail below 860px, where across-the-page stops '
+             'working.',
+        body=lambda: '      <div class="kit-band kit-band-lav" '
+                     'style="--kit-ladder-ring: #F1EEFB">\n' + rail() + '\n      </div>'),
+    dict(
+        n='13', name='Comparison panel', cls='kit-cmp',
+        prod='cst-cmp', stitch='Second reference — best of three attempts',
+        why='One panel, both columns labelled once at the top, and each pair on a row that spans '
+            'the full width. A pair cannot drift because a pair is a row.',
+        mods='<strong>This beats both earlier versions.</strong> My merged grid guaranteed '
+             'alignment but lost the column labels; the Stitch two-card version kept the labels '
+             'and the tint but needed five forced equal rows to hold alignment. This needs '
+             'neither. On mobile the columns stack and the old state takes a strikethrough, so '
+             'the direction of travel survives the collapse.',
+        body=lambda: compare_panel()),
+    dict(
+        n='14', name='Workstream grid', cls='kit-grid / kit-wc',
+        prod='cst-areas (alternative)', stitch='Second reference — adapted',
+        why='Five areas on a six-column grid: two spanning three, three spanning two. Varied '
+            'without being five identical rows, and it fits in two rows where my cards-plus-'
+            'panels took three stacked blocks.',
+        mods='<strong>The spans are reassigned.</strong> The reference gives the width to 01 and '
+             '02, by position. Here it goes to 02 and 05 — the two areas that carry evidence '
+             '— so the grid says the same thing the tint says, and a visitor can tell which '
+             'claims have proof behind them without reading. The reference tints three of five '
+             'with no rule behind which three; that would be decoration, and it would spend the '
+             'colour cap for nothing.',
+        body=lambda: work_grid()),
     dict(
         n='09', name='Related work', cls='cst-rel-panel',
         prod='cst-rel-panel', stitch='Already shipped — convergence',
@@ -808,13 +1093,99 @@ def nav_bar():
     </nav>''' % items
 
 
+def concept_e():
+    """The second reference's system: meta on a rule, all four figures
+    in one panel, the progression across the page, the five areas on an
+    asymmetric grid, and the comparison as one labelled panel."""
+    body = '''    <section class="kit-wrap">
+      <div class="kit-lede">
+        <div>
+          <a class="cst-back" href="/projects">All case studies</a>
+          <p class="kit-eyebrow kit-eyebrow-coral">%s</p>
+          <h1 class="kit-lede-h1">%s</h1>
+          <p class="kit-lede-deck">%s</p>
+        </div>
+%s
+      </div>
+    </section>
+
+    <section class="kit-wrap" style="padding-bottom: clamp(8px, 1vw, 16px)">
+%s
+    </section>
+
+%s
+
+    <section class="kit-wrap kit-sec" id="context">
+%s
+    </section>
+
+    <section class="kit-wrap kit-sec" id="role">
+      <div class="kit-band kit-band-lav" style="--kit-ladder-ring: #F1EEFB">
+        <div class="kit-split">
+          <div>
+            <p class="kit-eyebrow">Leadership</p>
+            <h2 class="kit-split-h">Evolving the marketing function</h2>
+          </div>
+          <div class="kit-split-body">
+%s
+          </div>
+        </div>
+%s
+      </div>
+    </section>
+
+    <section class="kit-wrap kit-sec" id="built">
+      <div class="kit-stream-head">
+        <div>
+          <p class="kit-eyebrow">What I built</p>
+          <h2 class="kit-split-h">Building the function</h2>
+        </div>
+%s
+      </div>
+%s
+    </section>
+
+    <section class="kit-wrap kit-sec" id="changed">
+%s
+      <div style="margin-top: clamp(26px, 3vw, 40px)">
+%s
+      </div>
+    </section>
+
+    <section class="kit-wrap kit-sec">
+%s
+    </section>
+
+%s
+%s
+''' % (EYEBROW, H1, DECK, summary_rule(),
+       results_panel(),
+       nav_bar(),
+       split('The context', INSIGHT, INSIGHT_BODY),
+       paras(ROLE_BODY, indent=12), rail(),
+       jump_nav(), work_grid(),
+       split('What changed', 'The starting point, and the capabilities established',
+             [CHANGED_LEAD]),
+       compare_panel(),
+       quote(),
+       concepts.shell_related(), concepts.CTA_BLOCK)
+    render('concept-e', 'Concept E &#8212; the flagship, second reference',
+           'Concept E',
+           'The four elements Amber picked out of the second reference, rebuilt on our tokens. '
+           'Compare against <a href="/mockups/concept-d.html">Concept D</a>. Same words and same '
+           'figures as <a href="/projects/marketing-function-next-stage">the real case '
+           'study</a>.',
+           body)
+
+
 def main():
-    render('components', 'Case study component kit &#8212; adapted from the Stitch export',
+    render('components', 'Case study component kit &#8212; adapted from both references',
            'Component kit',
-           'Ten components adapted from Amber&#8217;s Stitch export onto the real design '
-           'system. Nothing here is live.',
+           'Fourteen components adapted from Amber&#8217;s two design references onto the real '
+           'design system. Nothing here is live.',
            spec_sheet())
     concept_d()
+    concept_e()
 
 
 if __name__ == '__main__':
