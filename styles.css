@@ -438,7 +438,13 @@ body.page-sub .aura { --aura-base: 0.45; }
 }
 .nav-links a.nav-cta {
   color: var(--coral-deep);
-  border: 1.5px solid var(--coral);
+  /* #EE5247, not --coral. The button's boundary is the only thing that
+     says it is a button, which makes it a non-text contrast under WCAG
+     1.4.11: 3:1 against the page. --coral measures 2.60 on the cream
+     background and fails. This is the lightest step off coral that
+     clears it, at 3.38, and it is not tellable apart at 1.5px.
+     (UX audit, 2026-12-10, the one claim in it that held up.) */
+  border: 1.5px solid #EE5247;
   padding: 6px 16px;
   border-radius: 24px;
   background-image: none;
