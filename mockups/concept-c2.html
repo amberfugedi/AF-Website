@@ -117,61 +117,56 @@ main section { padding: 0; }
   color: var(--ink); margin: 5px 0 7px; }
 .ec-spine p { font-size: var(--fs-small); line-height: 1.55; color: var(--body); margin: 0; }
 
-/* ---- "Building the function": five areas, stated once each ----
-   The diagram and the five-card grid and the five-item hairline list
-   were three presentations of one list (Amber, 2026-12-10). This is the
-   one. Each area is a two-column editorial block; the right column
-   carries evidence where evidence exists and is simply absent where it
-   does not, which is what makes the rhythm alternate without anything
-   being invented to fill it. */
-.bf { list-style: none; margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0; }
-.bf > li { padding: clamp(32px, 3.6vw, 52px) 0; border-top: 1px solid var(--line); }
+/* ---- "Building the function" ----
+   Back to the hairline list, which was the part that worked. The pass
+   before this one threw it away for a sparse alternating layout and
+   Amber was right: a stat is 150px tall beside 400px of text, so every
+   other block opened a void, and the two areas with no evidence became
+   long unbroken text runs. (She: "it was so close.")
+   So: tight rows, numeral in the margin, heading in its own column,
+   and the evidence lives INSIDE the row under the copy rather than in
+   a column of its own. Where there is no evidence the row is simply
+   shorter, which is the variation, and it costs nothing. */
+.bf { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; counter-reset: bf; }
+.bf > li { counter-increment: bf; display: grid;
+  grid-template-columns: 3.2rem minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 0 clamp(16px, 2.4vw, 40px); padding: clamp(24px, 2.6vw, 34px) 0;
+  border-top: 1px solid var(--line); align-items: start; }
 .bf > li:last-child { border-bottom: 1px solid var(--line); }
-.bf-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(26px, 4vw, 66px); align-items: start; }
-/* No evidence, no second column: the block runs at the reading measure
-   and the page breathes differently for a beat. */
-.bf-solo .bf-grid { grid-template-columns: minmax(0, 1fr); max-width: 74ch; }
-.bf-n { font-family: var(--font-display); font-size: var(--fs-small); color: var(--coral-deep);
-  line-height: 1.4; letter-spacing: 0.04em; }
+.bf > li::before { content: counter(bf, decimal-leading-zero);
+  font-family: var(--font-display); font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1.3; }
 .bf-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2;
-  letter-spacing: -0.014em; margin: 6px 0 clamp(14px, 1.6vw, 18px); max-width: 24ch; }
-.bf-body p { font-size: var(--fs-body); line-height: 1.66; color: var(--body); max-width: 62ch; }
-.bf-body p + p { margin-top: 1em; }
+  letter-spacing: -0.014em; margin: 0; max-width: 18ch; }
+.bf-body p { font-size: var(--fs-body); line-height: 1.64; color: var(--body); }
+.bf-body p + p { margin-top: 0.9em; }
 .bf-body p strong { color: var(--ink); font-weight: 600; }
-/* Reverse every second block that has a right column, so the evidence
-   does not stack down one edge of the page. */
-.bf-flip .bf-grid > :first-child { order: 2; }
-.bf-flip .bf-grid > :last-child { order: 1; }
 
-/* A figure that belongs to the area, at a quieter grade than the three
-   at the top of the page: this is support for a paragraph, not a
-   headline. */
-.bf-stat { border-left: 2px solid var(--peach); padding-left: clamp(16px, 1.8vw, 22px); }
-.bf-stat + .bf-stat { margin-top: clamp(18px, 2vw, 26px); border-left-color: var(--lavender); }
-.bf-stat b { display: block; font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(32px, 3.4vw, 46px); line-height: 0.95; letter-spacing: -0.035em; color: var(--ink); }
-.bf-stat span { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.45;
-  color: var(--ink); max-width: 26ch; }
-.bf-stat em { display: block; margin-top: 6px; font-size: var(--fs-eyebrow); line-height: 1.45;
-  color: var(--muted); font-style: normal; }
+/* Evidence, inside the row. A stat reads on one line here rather than
+   as a slab, because at this scale it is supporting a paragraph. */
+.bf-ev { margin: clamp(16px, 1.8vw, 22px) 0 0; display: grid; gap: 10px; }
+.bf-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px;
+  align-items: baseline; padding-left: 14px; border-left: 2px solid var(--peach); }
+.bf-stat + .bf-stat { border-left-color: var(--lavender); }
+.bf-stat b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3);
+  line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.bf-stat span { font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
+.bf-stat em { grid-column: 2; font-size: var(--fs-eyebrow); line-height: 1.45; color: var(--muted);
+  font-style: normal; }
 
-/* The one real artifact on this page. */
-.bf-art { margin: 0; }
+/* The one real artifact. Held to the reading column, not blown up. */
+.bf-art { margin: clamp(16px, 1.8vw, 22px) 0 0; max-width: 460px; }
 .bf-art a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
   background: var(--bg-raised); transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
 .bf-art a:hover { transform: translateY(-2px); border-color: rgba(46, 42, 39, 0.22); }
 .bf-art img { display: block; width: 100%; height: auto; }
-.bf-art figcaption { margin-top: 12px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
-.bf-link { margin: clamp(16px, 1.8vw, 22px) 0 0; }
+.bf-art figcaption { margin-top: 10px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
+.bf-link { margin: clamp(14px, 1.6vw, 18px) 0 0; }
 .bf-link a { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
   color: var(--coral-deep); text-decoration: none;
   background-image: linear-gradient(var(--coral-deep), var(--coral-deep));
   background-repeat: no-repeat; background-size: 100% 1px; background-position: 0 100%;
   transition: background-size 0.2s var(--ease); }
 .bf-link a:hover { background-size: 100% 2px; }
-/* the arrow is in the markup, not a CSS escape: inside a Python
-   literal "\2192" is read as octal and came out as rubbish. */
 
 /* ---- before and after, as two labelled columns ---- */
 .ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 18px);
@@ -197,8 +192,8 @@ main section { padding: 0; }
 }
 @media (max-width: 860px) {
   .ec-slabs, .ec-ba { grid-template-columns: 1fr; }
-  .bf-grid { grid-template-columns: 1fr; gap: 24px; }
-  .bf-flip .bf-grid > :first-child, .bf-flip .bf-grid > :last-child { order: 0; }
+  .bf > li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .bf-body { grid-column: 2; margin-top: 10px; }
 }
 
 </style>
@@ -346,86 +341,57 @@ main section { padding: 0; }
       <p class="ec-kicker">What I built</p>
       <h2 class="ec-h2">Building the function</h2>
       <ol class="bf">
-        <li class="bf-item bf-flip">
-          <div class="bf-grid">
-            <div>
-              <p class="bf-n">01</p>
-              <h3 class="bf-h">Business strategy and investment planning</h3>
-              <div class="bf-body">
-                <p><strong>Start from the business plan, not the marketing plan.</strong> The first question was where the company intended to be, and what it would need from marketing to get there. The marketing plan came second, and it was shorter for it.</p>
-                <p>I direct the annual marketing budget, including resource allocation, forecasting and scenario-based financial planning. The budget is argued in the same language as every other commercial case, which matters more than it sounds: <strong>marketing budgets get cut when nobody outside marketing can explain them.</strong></p>
-              </div>
+        <li>
+          <h3 class="bf-h">Business strategy and investment planning</h3>
+          <div class="bf-body">
+            <p><strong>Start from the business plan, not the marketing plan.</strong> The first question was where the company intended to be, and what it would need from marketing to get there. The marketing plan came second, and it was shorter for it.</p>
+            <p>I direct the annual marketing budget, including resource allocation, forecasting and scenario-based financial planning. The budget is argued in the same language as every other commercial case, which matters more than it sounds: <strong>marketing budgets get cut when nobody outside marketing can explain them.</strong></p>
+            <div class="bf-ev">
+            <div class="bf-stat"><b>30%</b><span>forecast year-over-year reduction in professional services spending</span><em>2026 forecast</em></div>
             </div>
-        <div>
-          <div class="bf-stat"><b>30%</b><span>forecast year-over-year reduction in professional services spending</span><em>2026 forecast</em></div>
-        </div>
           </div>
         </li>
-        <li class="bf-item">
-          <div class="bf-grid">
-            <div>
-              <p class="bf-n">02</p>
-              <h3 class="bf-h">Marketing intelligence and application development</h3>
-              <div class="bf-body">
-                <p>One place to read performance, with the age of every figure visible, so a quarter can be set against the same quarter two years back.</p>
-                <p>I started from the decisions rather than from the data, then <strong>designed and built the application myself, a feature at a time.</strong> It supports historical benchmarking, attribution analysis and investment decisions.</p>
-              </div>
-            </div>
-        <div>
-          <figure class="bf-art">
-            <a class="art-open" href="/business-intelligence-demo.mp4"
-               data-caption="An illustrative mock-up of the marketing intelligence application. The company, the screens and the figures in it are invented, and no part of it reproduces the original, which was built inside an employer and is owned by them." data-poster="/business-intelligence-poster.webp">
-              <img src="/business-intelligence-poster.webp"
-                   alt="A screen from the marketing intelligence application."
-                   width="1280" height="720" loading="lazy" decoding="async">
-            </a>
-            <figcaption>An illustrative mock-up of the marketing intelligence application. The company, the screens and the figures in it are invented, and no part of it reproduces the original, which was built inside an employer and is owned by them.</figcaption>
-          </figure>
-          <p class="bf-link"><a href="/projects/business-intelligence">Read the case study on the application<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
-        </div>
+        <li>
+          <h3 class="bf-h">Marketing intelligence and application development</h3>
+          <div class="bf-body">
+            <p>One place to read performance, with the age of every figure visible, so a quarter can be set against the same quarter two years back.</p>
+            <p>I started from the decisions rather than from the data, then <strong>designed and built the application myself, a feature at a time.</strong> It supports historical benchmarking, attribution analysis and investment decisions.</p>
+            <figure class="bf-art">
+              <a class="art-open" href="/business-intelligence-demo.mp4"
+                 data-caption="An illustrative mock-up of the marketing intelligence application. The company, the screens and the figures in it are invented, and no part of it reproduces the original, which was built inside an employer and is owned by them." data-poster="/business-intelligence-poster.webp">
+                <img src="/business-intelligence-poster.webp"
+                     alt="A screen from the marketing intelligence application."
+                     width="1280" height="720" loading="lazy" decoding="async">
+              </a>
+              <figcaption>An illustrative mock-up of the marketing intelligence application. The company, the screens and the figures in it are invented, and no part of it reproduces the original, which was built inside an employer and is owned by them.</figcaption>
+            </figure>
+            <p class="bf-link"><a href="/projects/business-intelligence">Read the case study on the application<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
           </div>
         </li>
-        <li class="bf-item bf-solo">
-          <div class="bf-grid">
-            <div>
-              <p class="bf-n">03</p>
-              <h3 class="bf-h">Organizational design and people development</h3>
-              <div class="bf-body">
-                <p>I drew the roles the function would need at the next stage, then worked out which of them existed, which could be grown into, and which had to be brought in. <strong>It is tempting to hire for the work in front of you instead.</strong></p>
-                <p>The function was rebuilt that way, designing the roles and developing the talent inside the budget that already existed rather than against a case for a bigger one.</p>
-              </div>
-            </div>
-
+        <li>
+          <h3 class="bf-h">Organizational design and people development</h3>
+          <div class="bf-body">
+            <p>I drew the roles the function would need at the next stage, then worked out which of them existed, which could be grown into, and which had to be brought in. <strong>It is tempting to hire for the work in front of you instead.</strong></p>
+            <p>The function was rebuilt that way, designing the roles and developing the talent inside the budget that already existed rather than against a case for a bigger one.</p>
           </div>
         </li>
-        <li class="bf-item bf-solo">
-          <div class="bf-grid">
-            <div>
-              <p class="bf-n">04</p>
-              <h3 class="bf-h">Marketing operations and infrastructure</h3>
-              <div class="bf-body">
-                <p>How the work actually moves: who decides, what gets written down, and what the team can hand on without a meeting.</p>
-                <p><strong>A function that only runs when a particular person is in the room has a ceiling.</strong> The operating model is what takes that ceiling off, and it is the piece a team has to help shape or it does not survive contact with a busy quarter.</p>
-              </div>
-            </div>
-
+        <li>
+          <h3 class="bf-h">Marketing operations and infrastructure</h3>
+          <div class="bf-body">
+            <p>How the work actually moves: who decides, what gets written down, and what the team can hand on without a meeting.</p>
+            <p><strong>A function that only runs when a particular person is in the room has a ceiling.</strong> The operating model is what takes that ceiling off, and it is the piece a team has to help shape or it does not survive contact with a busy quarter.</p>
           </div>
         </li>
-        <li class="bf-item bf-flip">
-          <div class="bf-grid">
-            <div>
-              <p class="bf-n">05</p>
-              <h3 class="bf-h">Commercial strategy and execution</h3>
-              <div class="bf-body">
-                <p>Full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it.</p>
-                <p>With Sales, <strong>targeted account-based campaigns and outbound sequences</strong>, aimed at new customer acquisition and at cross-sell and upsell into the existing base. Those three motions start from different places and close on different timelines, and running them as one program is how marketing reports a healthy number Sales does not recognize.</p>
-              </div>
+        <li>
+          <h3 class="bf-h">Commercial strategy and execution</h3>
+          <div class="bf-body">
+            <p>Full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it.</p>
+            <p>With Sales, <strong>targeted account-based campaigns and outbound sequences</strong>, aimed at new customer acquisition and at cross-sell and upsell into the existing base. Those three motions start from different places and close on different timelines, and running them as one program is how marketing reports a healthy number Sales does not recognize.</p>
+            <div class="bf-ev">
+            <div class="bf-stat"><b>80%</b><span>of new customers sourced by marketing</span><em>2026 to date</em></div>
+            <div class="bf-stat"><b>80% / 50%</b><span>more paid search conversions, at half the cost per conversion</span><em></em></div>
             </div>
-        <div>
-          <div class="bf-stat"><b>80%</b><span>of new customers sourced by marketing</span><em>2026 to date</em></div>
-          <div class="bf-stat"><b>80% / 50%</b><span>more paid search conversions, at half the cost per conversion</span><em></em></div>
-          <p class="bf-link"><a href="/projects/demand-generation-to-revenue">Read the case study on connecting demand generation to revenue<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
-        </div>
+            <p class="bf-link"><a href="/projects/demand-generation-to-revenue">Read the case study on connecting demand generation to revenue<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
           </div>
         </li>
       </ol>

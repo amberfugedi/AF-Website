@@ -1022,61 +1022,56 @@ C2_CSS = '''
 '''
 
 C2_CSS += '''
-/* ---- "Building the function": five areas, stated once each ----
-   The diagram and the five-card grid and the five-item hairline list
-   were three presentations of one list (Amber, 2026-12-10). This is the
-   one. Each area is a two-column editorial block; the right column
-   carries evidence where evidence exists and is simply absent where it
-   does not, which is what makes the rhythm alternate without anything
-   being invented to fill it. */
-.bf { list-style: none; margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0; }
-.bf > li { padding: clamp(32px, 3.6vw, 52px) 0; border-top: 1px solid var(--line); }
+/* ---- "Building the function" ----
+   Back to the hairline list, which was the part that worked. The pass
+   before this one threw it away for a sparse alternating layout and
+   Amber was right: a stat is 150px tall beside 400px of text, so every
+   other block opened a void, and the two areas with no evidence became
+   long unbroken text runs. (She: "it was so close.")
+   So: tight rows, numeral in the margin, heading in its own column,
+   and the evidence lives INSIDE the row under the copy rather than in
+   a column of its own. Where there is no evidence the row is simply
+   shorter, which is the variation, and it costs nothing. */
+.bf { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; counter-reset: bf; }
+.bf > li { counter-increment: bf; display: grid;
+  grid-template-columns: 3.2rem minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 0 clamp(16px, 2.4vw, 40px); padding: clamp(24px, 2.6vw, 34px) 0;
+  border-top: 1px solid var(--line); align-items: start; }
 .bf > li:last-child { border-bottom: 1px solid var(--line); }
-.bf-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(26px, 4vw, 66px); align-items: start; }
-/* No evidence, no second column: the block runs at the reading measure
-   and the page breathes differently for a beat. */
-.bf-solo .bf-grid { grid-template-columns: minmax(0, 1fr); max-width: 74ch; }
-.bf-n { font-family: var(--font-display); font-size: var(--fs-small); color: var(--coral-deep);
-  line-height: 1.4; letter-spacing: 0.04em; }
+.bf > li::before { content: counter(bf, decimal-leading-zero);
+  font-family: var(--font-display); font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1.3; }
 .bf-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2;
-  letter-spacing: -0.014em; margin: 6px 0 clamp(14px, 1.6vw, 18px); max-width: 24ch; }
-.bf-body p { font-size: var(--fs-body); line-height: 1.66; color: var(--body); max-width: 62ch; }
-.bf-body p + p { margin-top: 1em; }
+  letter-spacing: -0.014em; margin: 0; max-width: 18ch; }
+.bf-body p { font-size: var(--fs-body); line-height: 1.64; color: var(--body); }
+.bf-body p + p { margin-top: 0.9em; }
 .bf-body p strong { color: var(--ink); font-weight: 600; }
-/* Reverse every second block that has a right column, so the evidence
-   does not stack down one edge of the page. */
-.bf-flip .bf-grid > :first-child { order: 2; }
-.bf-flip .bf-grid > :last-child { order: 1; }
 
-/* A figure that belongs to the area, at a quieter grade than the three
-   at the top of the page: this is support for a paragraph, not a
-   headline. */
-.bf-stat { border-left: 2px solid var(--peach); padding-left: clamp(16px, 1.8vw, 22px); }
-.bf-stat + .bf-stat { margin-top: clamp(18px, 2vw, 26px); border-left-color: var(--lavender); }
-.bf-stat b { display: block; font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(32px, 3.4vw, 46px); line-height: 0.95; letter-spacing: -0.035em; color: var(--ink); }
-.bf-stat span { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.45;
-  color: var(--ink); max-width: 26ch; }
-.bf-stat em { display: block; margin-top: 6px; font-size: var(--fs-eyebrow); line-height: 1.45;
-  color: var(--muted); font-style: normal; }
+/* Evidence, inside the row. A stat reads on one line here rather than
+   as a slab, because at this scale it is supporting a paragraph. */
+.bf-ev { margin: clamp(16px, 1.8vw, 22px) 0 0; display: grid; gap: 10px; }
+.bf-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px;
+  align-items: baseline; padding-left: 14px; border-left: 2px solid var(--peach); }
+.bf-stat + .bf-stat { border-left-color: var(--lavender); }
+.bf-stat b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3);
+  line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.bf-stat span { font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
+.bf-stat em { grid-column: 2; font-size: var(--fs-eyebrow); line-height: 1.45; color: var(--muted);
+  font-style: normal; }
 
-/* The one real artifact on this page. */
-.bf-art { margin: 0; }
+/* The one real artifact. Held to the reading column, not blown up. */
+.bf-art { margin: clamp(16px, 1.8vw, 22px) 0 0; max-width: 460px; }
 .bf-art a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
   background: var(--bg-raised); transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
 .bf-art a:hover { transform: translateY(-2px); border-color: rgba(46, 42, 39, 0.22); }
 .bf-art img { display: block; width: 100%; height: auto; }
-.bf-art figcaption { margin-top: 12px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
-.bf-link { margin: clamp(16px, 1.8vw, 22px) 0 0; }
+.bf-art figcaption { margin-top: 10px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
+.bf-link { margin: clamp(14px, 1.6vw, 18px) 0 0; }
 .bf-link a { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
   color: var(--coral-deep); text-decoration: none;
   background-image: linear-gradient(var(--coral-deep), var(--coral-deep));
   background-repeat: no-repeat; background-size: 100% 1px; background-position: 0 100%;
   transition: background-size 0.2s var(--ease); }
 .bf-link a:hover { background-size: 100% 2px; }
-/* the arrow is in the markup, not a CSS escape: inside a Python
-   literal "\\2192" is read as octal and came out as rubbish. */
 
 /* ---- before and after, as two labelled columns ---- */
 .ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 18px);
@@ -1102,8 +1097,8 @@ C2_CSS += '''
 }
 @media (max-width: 860px) {
   .ec-slabs, .ec-ba { grid-template-columns: 1fr; }
-  .bf-grid { grid-template-columns: 1fr; gap: 24px; }
-  .bf-flip .bf-grid > :first-child, .bf-flip .bf-grid > :last-child { order: 0; }
+  .bf > li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .bf-body { grid-column: 2; margin-top: 10px; }
 }
 '''
 
@@ -1137,35 +1132,42 @@ C2_NAV = [('outcomes', 'Outcomes'), ('context', 'The context'), ('role', 'Leader
           ('model', 'The operating model'), ('changed', 'What changed')]
 
 
-ART = '          <figure class="bf-art">\n            <a class="art-open" href="/business-intelligence-demo.mp4"\n               data-caption="%s" data-poster="/business-intelligence-poster.webp">\n              <img src="/business-intelligence-poster.webp"\n                   alt="A screen from the marketing intelligence application."\n                   width="1280" height="720" loading="lazy" decoding="async">\n            </a>\n            <figcaption>%s</figcaption>\n          </figure>'
+ART = '            <figure class="bf-art">\n              <a class="art-open" href="/business-intelligence-demo.mp4"\n                 data-caption="%s" data-poster="/business-intelligence-poster.webp">\n                <img src="/business-intelligence-poster.webp"\n                     alt="A screen from the marketing intelligence application."\n                     width="1280" height="720" loading="lazy" decoding="async">\n              </a>\n              <figcaption>%s</figcaption>\n            </figure>'
 
-ITEM = '        <li class="bf-item%s%s">\n          <div class="bf-grid">\n            <div>\n              <p class="bf-n">%s</p>\n              <h3 class="bf-h">%s</h3>\n              <div class="bf-body">\n%s\n              </div>\n            </div>\n%s\n          </div>\n        </li>'
+ITEM = ('        <li>\n'
+        '          <h3 class="bf-h">%s</h3>\n'
+        '          <div class="bf-body">\n'
+        '%s\n'
+        '%s'
+        '          </div>\n'
+        '        </li>')
 
 
 def build_item(a, i):
     """One area of "Building the function".
 
-    The right column exists only when there is something true to put in
-    it. Three of the five have evidence; two do not, and they say so by
-    being a single wide column rather than by being padded out with a
-    graphic. That asymmetry IS the alternating rhythm.
+    Evidence sits inside the row, under the copy, so a short stat does
+    not open a void beside a long paragraph. Where an area has none the
+    row is just shorter.
     """
-    body = '\n'.join('                <p>%s</p>' % p for p in a['body'])
+    body = '\n'.join('            <p>%s</p>' % p for p in a['body'])
     ev = ''
     if a.get('art'):
         ev = ART % (ART_CAPTION, ART_CAPTION)
     elif a.get('stat'):
-        ev = '          <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % a['stat']
+        ev = '            <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % a['stat']
     elif a.get('pair'):
         ev = '\n'.join(
-            '          <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % row
+            '            <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % row
             for row in a['pair'])
+    if ev and not a.get('art'):
+        ev = '            <div class="bf-ev">\n%s\n            </div>\n' % ev
+    elif ev:
+        ev = ev + '\n'
     if a.get('link'):
-        ev += ('\n          <p class="bf-link"><a href="%s">%s<span aria-hidden="true">&nbsp;&rarr;</span></a></p>' % a['link'])
-    solo = '' if ev else ' bf-solo'
-    flip = ' bf-flip' if ev and i % 2 == 0 else ''
-    right = ('        <div>\n%s\n        </div>' % ev) if ev else ''
-    return ITEM % (solo, flip, a['n'], a['h'], body, right)
+        ev += ('            <p class="bf-link"><a href="%s">%s'
+               '<span aria-hidden="true">&nbsp;&rarr;</span></a></p>\n' % a['link'])
+    return ITEM % (a['h'], body, ev)
 
 
 def direction_c2():
