@@ -4661,8 +4661,12 @@ section[aria-labelledby="chapters-title"] { padding-top: clamp(72px, 8vw, 104px)
   .lb-close { top: 14px; right: 14px; }
 }
 /* the trigger is a real link: it reads as one, and it opens the asset
-   with JS off */
-.art-open { display: block; border-radius: 4px; }
+   with JS off. These two rules are for a trigger WRAPPING A THUMBNAIL,
+   which is why they block it out and square the corners. They used to
+   apply to every .art-open, which caught the button as well and stretched
+   it to the full column at a 4px radius — the shape in Amber's
+   screenshot, 2026-12-10. Scoped to a trigger with an image in it now. */
+.art-open:has(img) { display: block; border-radius: 4px; }
 .art-open:hover img { border-color: rgba(46, 42, 39, 0.3); }
 /* The case offers its work as a named link rather than a strip of
    previews (Amber, July 2026). The label says what the thing IS —

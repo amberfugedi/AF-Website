@@ -9616,3 +9616,106 @@ separate pass with the lightbox **open** on all four pages at 1440 and
 video swaps in and the image swaps out, 0 axe violations. The video
 measures 1160×653 at 1440 and 367×206 at 390, centred, no overflow.
 Both generators reproduce every page they own.
+
+---
+
+# MembersFirst: the agency is the story (2026-12-10)
+
+Amber's brief corrected something the site had been getting wrong for
+as long as the page has existed. **MembersFirst is a strategic
+marketing leadership engagement with an external agency carrying the
+specialist execution.** The site had been describing it as though she
+personally ran the paid media, the SEO and the creative production.
+
+Her words: *"I lead the marketing strategy in partnership with an
+external agency that supports execution."* And: *"The agency
+partnership is a strength, not something to minimize. It demonstrates
+my ability to lead marketing without requiring every specialized
+capability to exist internally."*
+
+## The claim that came down
+
+The live case study ended on *"Eight years on, across in-house and
+fractional, with better ad performance and loan conversion rates."*
+The brief says to remove or qualify that unless it can be verified, and
+it cannot: some of the campaign rates in the client's workbook appear
+to have been summed rather than recalculated. It is gone.
+
+Nothing replaced it with another number. **The page now carries no
+client performance figures at all**, and says so in her voice: "I have
+not put performance figures on this page. The reporting belongs to the
+credit union, and numbers go up here only once they are theirs to
+publish and mine to stand behind."
+
+That sentence is doing more work than a figure would. For the recruiter
+audience it is evidence of judgment about client data. For the client
+audience it is evidence of how she would handle theirs.
+
+## Three kinds of credit, kept apart
+
+The brief draws the line and the copy holds it:
+
+| | Who |
+|---|---|
+| Strategic leadership | What she directs, prioritizes, evaluates and coordinates |
+| Collaborative execution | Developed or delivered with the agency |
+| Direct implementation | What she personally built |
+
+So: "Setting the acquisition priorities across the lending products and
+the channels that reach them, **then working with the agency** on how
+the campaigns run and where the money goes." And on measurement: "**The
+credit union maintains the reporting.** My part is reading it against
+the plan." The one thing claimed outright is the content engine, which
+is hers, and it is linked rather than described, because the naming
+canon keeps the client's name off that row.
+
+## The section that makes the case
+
+"Senior marketing direction, supported by specialist execution" is the
+differentiator stated plainly, once, in prose. No diagram. The brief
+asked for that explicitly, and it is right: a partnership model drawn
+as boxes and arrows reads as an agency pitch deck.
+
+The argument it makes is that an agency *should not* be deciding what
+the business prioritizes, and that the gap this fills is accountability
+for direction. The closing line is the one both audiences buy: "What
+the credit union avoids is marketing as a set of disconnected channel
+projects, each one going well on its own terms and none of it adding
+up."
+
+## What was superseded
+
+`mockups/membersfirst-case-study.html`, the 2026-11-20 draft, was built
+around the 329% HELOC figure, the 239 signed loans and the product share
+bars. It never shipped because the data was never approved and parts of
+it do not reconcile. It is now a second MembersFirst case study that
+contradicts the live one: it never mentions the agency. **It stays
+404'd and it does not go live.** Every held-back figure and its specific
+reconciliation problem is in TODO.md.
+
+## One page, two audiences, one story
+
+The brief forbade separate recruiter and client sections, and it was
+right to. Continuity, commercial judgment, partner management and
+performance review are the same evidence read two ways. The small
+business reads "she can lead our marketing and work with the people we
+already have". The recruiter reads "she can direct execution through
+partners without needing to run every tactic herself."
+
+## Pages touched
+
+Case study (`tools/gen/build.py`), the hub preview, the homepage card,
+Fractional Leadership, and a fourth entry on Expertise's evidence band,
+which had no example of leading through a partner. About is unchanged:
+it already says the consulting practice started in 2017 and added
+MembersFirst the year after, which is the continuity claim and needs no
+help. Each mention says a different thing at a different length.
+
+## And a bug she caught in the same breath
+
+The screenshot she sent showed the new "See the print work" button
+stretched across the full column at a 4px radius. `.art-open` carried
+`display: block; border-radius: 4px` from the thumbnail era, when the
+trigger wrapped an image, and it was beating `.btn`. Scoped to
+`.art-open:has(img)` now. 242px wide, 24px radius, as the button was
+drawn.

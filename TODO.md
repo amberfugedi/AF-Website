@@ -461,7 +461,74 @@ which is why it was the one cut. Two options, both Amber's call:
 
 ---
 
-## MembersFirst case study, awaiting approval (2026-11-20)
+## MembersFirst: the mockup is SUPERSEDED (2026-12-10)
+
+The 2026-11-20 draft at `mockups/membersfirst-case-study.html` was built
+around the credit union's reported figures and has never been published,
+because the figures were never approved and parts of the reporting do
+not reconcile. Amber's 2026-12-10 brief changes the premise rather than
+the data: the case study is now about **strategic marketing leadership
+with an external agency carrying execution**, and it is explicit that
+"the final case study should not depend on questionable metrics to feel
+credible".
+
+So `/projects/membersfirst-credit-union` was rewritten from
+`tools/gen/build.py` with **no client performance figures at all**, and
+the mockup is now a second, contradicting MembersFirst case study. It
+describes the engagement as though she ran the paid media herself and it
+never mentions the agency. **Do not move it live.** Keep it only for the
+data analysis in it, or delete it once Amber has what she needs from it.
+
+- [ ] **Decide what happens to the mockup.** Keep as the data working
+      file, or delete.
+
+### Figures held back, pending validation and permission
+
+None of these is on the live site. Each needs a source, a definition, a
+reporting period, a comparison period, and Amber's permission before it
+can go up:
+
+- [ ] **329% HELOC application growth** (second half 2025 against the
+      first). The 2025 monthly rows total 148 while the year-to-date
+      column reports 142, and February is unreported.
+- [ ] **239 signed loans from Google and website sources** through
+      November 2026, across four products. Google and website
+      attribution are combined and cannot be separated; signed loans
+      cannot be matched to applications from the same period; the loans
+      are not verified as uniquely marketing-sourced.
+- [ ] **43 membership applications**, January and February 2026. Two
+      consecutive months is not a trend, and January is a quiet month.
+- [ ] **Product share of signed loans** (41 / 39 / 14 / 7). Depends on
+      the same combined attribution.
+- [ ] **Improved advertising performance and loan conversion rates.**
+      This claim WAS live on the case study and is now removed, per the
+      brief. Some campaign rates in the workbook appear to have been
+      summed rather than recalculated.
+- [ ] **Anything cost-based**: ad spend, budget, cost per acquisition,
+      ROI, funded-loan revenue. Budget records are incomplete across
+      periods, and dollar amounts do not publish for any client.
+- [ ] **SEO**: roughly 45 URLs in the strategy, plus keyword ranking
+      history. Worth validating as a scope figure rather than a result.
+
+### Still open on MembersFirst
+
+- [ ] **Confirm the eight-year date range.** About says the consulting
+      practice started in 2017 with Robert James Restoration and added
+      MembersFirst the year after, which makes 2018 to 2026. "Eight
+      years" is on five pages. It is self-consistent and already public,
+      so it stays, but it has never been confirmed.
+- [ ] **Confirm the agency may be described at all**, even unnamed. The
+      case study, the hub preview, the homepage card, Expertise and the
+      Fractional Leadership page now all refer to "an external agency".
+      The agency is not named anywhere, per the brief.
+- [ ] **The workbook itself is not in this repo.** `MembersFirst
+      Projects & Analytics.xlsx` was referenced in the brief but never
+      landed here, so the figures above are quoted from the brief and
+      from the 2026-11-20 draft, not read from the source.
+
+---
+
+## MembersFirst case study, awaiting approval (2026-11-20, superseded)
 
 The full case study is built at `mockups/membersfirst-case-study.html`.
 It is not deployed: `/mockups/*` is forced to 404 and disallowed in
