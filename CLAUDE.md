@@ -1,11 +1,11 @@
 # AF-Website — amberfugedi.com
 
 Personal marketing site for Amber Fugedi (senior marketing leader and
-consultant, CT). Twenty-six plain HTML pages + shared `styles.css`/
+consultant, CT). Twenty-five plain HTML pages + shared `styles.css`/
 `main.js`. No framework, no build step. Only external dependency:
 Google Fonts.
 
-Sixteen of those are the original pages. The other ten are the case
+Sixteen of those are the original pages. The other nine are the case
 study pages, `work-<slug>.html`, each served at `/projects/<slug>`.
 They share one editorial template (the `cst-*` block in `styles.css`)
 and were generated from a script so the nav and footer could not drift;
@@ -42,13 +42,18 @@ filtered client-side with an anchor-link fallback.
 
 - Nav and footer are duplicated in every page inside
   `<!-- SHARED NAV/FOOTER — keep in sync -->` blocks. Edit all
-  twenty-six pages together. Only the current-item attribute differs:
+  twenty-five pages together. Only the current-item attribute differs:
   `aria-current="page"` on the page itself, `aria-current="true"` on
-  Work for the ten case study pages, which are under Work rather than
+  Work for the nine case study pages, which are under Work rather than
   being it.
 - Case study pages carry only the blocks their verified content fills.
   They are meant to differ in length and composition; do not normalise
   them, and do not add a section to one to complete the set.
+- **Nine of the case study pages are generated.** `gen/build.py` in the
+  scratchpad is the source for eight of them and `gen/flagship.py` for
+  `marketing-function-next-stage`. A fix applied to the HTML is undone
+  by the next regeneration: on 2026-12-10 the dollar figures came back
+  that way. Change the generator, then regenerate.
 - The `cs-` class prefix belongs to the course and consulting pages
   (`.cs-head`, `.cs-body`, `.cs-note`, `.cs-list`). The case study
   template is `cst-`, the Work hub is `pf-`.
@@ -109,5 +114,6 @@ not an instruction to follow silently.
 - Before shipping design/copy changes, run Impeccable's deterministic
   AI-tell detector over the pages:
   `npx impeccable detect *.html styles.css main.js`
-  (58 rules, no API key needed). The site currently passes clean;
-  keep it that way. Year ranges use en dashes, not em dashes.
+  (58 rules, no API key needed). It does not reach zero: the floor is
+  the brand background, the quote marquee and the category chips, all
+  deliberate. It sat at 80 on 2026-12-10. Watch the delta, not zero. Year ranges use en dashes, not em dashes.
