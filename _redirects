@@ -44,13 +44,14 @@
 /work-demand-generation-to-revenue.html   /projects/demand-generation-to-revenue   301!
 /work-perq.html                           /projects/marketing-function-next-stage   301!
 /projects/perq                            /projects/marketing-function-next-stage   301!
+/work-marketing-operations.html           /projects/marketing-function-next-stage   301!
+/projects/marketing-operations            /projects/marketing-function-next-stage   301!
 /work-scan-optics.html                    /projects/scan-optics                    301!
 /work-stormwaterone.html                  /projects/stormwaterone                  301!
 /work-membersfirst-credit-union.html      /projects/membersfirst-credit-union      301!
 /work-robert-james-restoration.html       /projects/robert-james-restoration       301!
 /work-a2-exteriors.html                   /projects/a2-exteriors                   301!
 /work-business-intelligence.html          /projects/business-intelligence          301!
-/work-marketing-operations.html           /projects/marketing-operations           301!
 
 # ---- WordPress URLs still in the index --------------------------------
 # One-to-one to the closest equivalent, not a blanket redirect to home.
@@ -109,4 +110,3 @@
 /projects/robert-james-restoration       /work-robert-james-restoration.html       200
 /projects/a2-exteriors                   /work-a2-exteriors.html                   200
 /projects/business-intelligence          /work-business-intelligence.html          200
-/projects/marketing-operations           /work-marketing-operations.html           200

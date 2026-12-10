@@ -8,8 +8,11 @@ Google Fonts.
 Sixteen of those are the original pages. The other nine are the case
 study pages, `work-<slug>.html`, each served at `/projects/<slug>`.
 They share one editorial template (the `cst-*` block in `styles.css`)
-and were generated from a script so the nav and footer could not drift;
-the script is not in the repo and the HTML is the source of truth now.
+and are generated so the nav and footer cannot drift. **The generators
+are the source of truth, and they live in `tools/gen/`:** `build.py`
+builds seven of the pages, `flagship.py` builds
+`marketing-function-next-stage`, and `shell.py` lifts the nav and footer
+from `projects.html` at build time. Run them from `tools/gen/`.
 `/projects` is the portfolio hub: previews only, four categories,
 filtered client-side with an anchor-link fallback.
 
@@ -49,11 +52,11 @@ filtered client-side with an anchor-link fallback.
 - Case study pages carry only the blocks their verified content fills.
   They are meant to differ in length and composition; do not normalise
   them, and do not add a section to one to complete the set.
-- **Nine of the case study pages are generated.** `gen/build.py` in the
-  scratchpad is the source for eight of them and `gen/flagship.py` for
-  `marketing-function-next-stage`. A fix applied to the HTML is undone
-  by the next regeneration: on 2026-12-10 the dollar figures came back
-  that way. Change the generator, then regenerate.
+- **Every case study page is generated. Edit `tools/gen/`, not the
+  HTML.** A fix applied to the output is undone by the next build: on
+  2026-12-10 the dollar figures came back that way. After any change,
+  run both generators and check `git diff` on the pages you did not
+  mean to touch.
 - The `cs-` class prefix belongs to the course and consulting pages
   (`.cs-head`, `.cs-body`, `.cs-note`, `.cs-list`). The case study
   template is `cst-`, the Work hub is `pf-`.

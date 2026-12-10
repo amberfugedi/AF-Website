@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Generate the ten standalone case study pages.
+
+Run from anywhere:  python3 -I build.py
+Writes /home/user/AF-Website/work-<slug>.html
+
+Nothing in here invents content. Every sentence is either copy that was
+already published on /projects, or copy written for the two anonymized
+case studies from positioning Amber has already approved elsewhere on the
+site. Where a verified figure is missing the page carries a visible
+{{...}} marker, per CLAUDE.md.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell import HEAD, CTA, blocks, anonymize  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = ROOT
+
+
+# ---------- block helpers -------------------------------------------------
+
+def sec(h2, *paras, cls=''):
+    c = ' ' + cls if cls else ''
+    body = '\n'.join('        <p>%s</p>' % p for p in paras)
+    return ('      <section class="cst-sec reveal%s">\n'
+            '        <h2>%s</h2>\n%s\n      </section>' % (c, h2, body))
+
+
+def calls(h2, items):
+    lis = '\n'.join(
+        '          <li><strong>%s</strong><span>%s</span></li>' % (t, b) for t, b in items)
+    return ('      <section class="cst-sec reveal">\n'
+            '        <h2>%s</h2>\n'
+            '        <ol class="cst-calls">\n%s\n        </ol>\n'
+            '      </section>' % (h2, lis))
+
+
+def metrics(h2, rows, note):
+    lis = []
+    for fig, what, when in rows:
+        when_s = '<span class="cm-when">%s</span>' % when if when else ''
+        lis.append('            <li><span class="cm-fig">%s</span>'
+                   '<span class="cm-what">%s</span>%s</li>' % (fig, what, when_s))
+    return ('      <section class="cst-sec reveal">\n'
+            '        <h2>%s</h2>\n'
+            '        <ul class="case-metrics">\n%s\n        </ul>\n'
+            '        <p class="cm-note">%s</p>\n'
+            '      </section>' % (h2, '\n'.join(lis), note))
+
+
+def quote(text, mono, name, role, tint='q-lavender'):
+    return ('      <figure class="quote-card reveal %s">\n'
+            '        <blockquote>%s</blockquote>\n'
+            '        <figcaption class="quote-foot">\n'
+            '          <span class="monogram" aria-hidden="true">%s</span>\n'
+            '          <span><span class="who-name">%s</span><br>'
+            '<span class="who-role">%s</span></span>\n'
+            '        </figcaption>\n'
+            '      </figure>' % (tint, text, mono, name, role))
+
+
+def artlink(label, href, caption, more=''):
+    more_a = ' data-more="%s"' % more if more else ''
+    return ('      <p class="art-link reveal"><a class="art-open" href="%s" '
+            'data-caption="%s"%s>%s</a></p>' % (href, caption, more_a, label))
+
+
+def image(src, alt, w, h, caption, cls=''):
+    c = ' ' + cls if cls else ''
+    return ('      <figure class="cst-figure reveal%s">\n' % c +
+            '        <img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async">\n'
+            '        <figcaption>%s</figcaption>\n'
+            '      </figure>') % (src, alt, w, h, caption)
+
+
+def video(poster, src, alt, disclosure):
+    return ('      <figure class="cst-figure reveal">\n'
+            '        <video controls preload="none" width="1280" height="720" poster="%s">\n'
+            '          <source src="%s" type="video/mp4">\n'
+            '          %s\n'
+            '        </video>\n'
+            '        <p class="cst-disclosure">%s</p>\n'
+            '      </figure>' % (poster, src, alt, disclosure))
+
+
+def reflect(text, h2='A note on what it taught me'):
+    return ('      <aside class="cst-reflect reveal">\n'
+            '        <h2>%s</h2>\n'
+            '        <p>%s</p>\n'
+            '      </aside>' % (h2, text))
+
+
+def anon(note):
+    return '      <p class="cst-anon reveal">%s</p>' % note
+
+
+# One line, in her voice. The long version was four lines of disclaimer
+# in the hero, answering an objection before the reader had raised it.
+ANON_NOTE = (
+    'I&#8217;ve left out the organization, its market, its timeline and its numbers. What is here is the decisions.')
+
+
+# ---------- the cases -----------------------------------------------------
+
+LEAD_CAT = 'Marketing Leadership &amp; Growth'
+CLIENT_CAT = 'Consulting &amp; Client Work'
+SYS_CAT = 'Systems, Technology &amp; AI'
+
+CTA_HIRE = dict(
+    cta_h='Let&#8217;s figure out what <span class="tab-em tab-butter">comes next.</span>',
+    cta_p='Share what you&#8217;re trying to accomplish, what feels unclear, or where you need support.',
+    cta_href='/about#contact', cta_label='Let&#8217;s talk')
+
+CTA_CONSULT = dict(
+    cta_h='Working on something <span class="tab-em tab-butter">like this?</span>',
+    cta_p='Tell me where the business is heading and what is getting in the way. We can work out whether this is the kind of help you need.',
+    cta_href='/about#contact', cta_label='Start a conversation')
+
+CASES = []
+
+# ---- 1. REMOVED. marketing-function-next-stage is now hand-built in
+#        flagship.py on the new design system. Regenerating it from
+#        this template would overwrite that page with the old one.
+
+# ---- 2. Connecting demand generation to revenue --------------------------
+CASES.append(dict(
+    slug='demand-generation-to-revenue',
+    crumb='Connecting demand generation to revenue',
+    title='Connecting Demand Generation to Revenue | Amber Fugedi',
+    desc='How I connect B2B demand generation, pipeline performance and marketing investment to the revenue the business is actually carrying, working alongside Sales rather than beside it.',
+    eyebrow=LEAD_CAT,
+    h1='Connecting demand generation to revenue',
+    intro='Marketing can hit every number it sets for itself and still not be trusted by the people carrying the revenue target. This case study is about closing that gap: working with Sales toward one commercial outcome rather than two parallel ones.',
+    anon=ANON_NOTE,
+    meta=[('Context', 'Senior in-house marketing leadership'),
+          ('Role', 'Owner of demand generation and marketing investment'),
+          ('Focus', 'Demand generation, Sales partnership, pipeline performance, investment planning')],
+    blocks=[
+        sec('The business context',
+            'Marketing and sales usually measure different things. Marketing counts what it generates. Sales counts what it closes. Both sets of numbers are accurate, and neither one answers the question the business actually has, which is whether the money going into demand generation is turning into revenue.',
+            'The gap is structural rather than anyone&#8217;s fault: it is what you get when two functions are measured on their own outputs. It is also expensive, because it turns every investment conversation into an argument about whose numbers are real. Closing it is what this work is for.'),
+        sec('What I owned',
+            'Demand generation end to end, the marketing investment behind it, and the enablement work that sits between the two functions. The job was to make marketing answerable for commercial outcomes rather than for marketing outcomes, and then to build the demand programs that could actually carry that.'),
+        sec('Working with Sales',
+            'This is the part that does the most work, and the part that is hardest to shortcut. I work closely with Sales and the other business leaders to connect demand generation, pipeline performance and marketing investment to shared commercial goals. In practice that means a few things.',
+            'It means agreeing what counts before the quarter starts rather than arguing about it afterwards, so a lead, an opportunity and a sourced deal mean the same thing on both sides of the house. It means marketing looking at the same pipeline Sales looks at, in the same view, so a disagreement about performance is a disagreement about one set of figures instead of two. It means marketing being present for the conversations about what is actually closing and why, because the reasons deals stall are the best demand generation brief there is. And it means marketing carrying part of the commercial number, not a separate one that can be hit in a quarter the business misses.',
+            'What it does not mean is paperwork between the two teams. The useful version of this is a shared view and a shared goal, not a contract.'),
+        calls('The decisions that mattered', [
+            ('Measure marketing on sourced revenue, not on volume.',
+             'Lead counts reward the cheapest lead. Sourced bookings reward the right one. Changing what marketing is judged on changes what marketing builds long before any campaign does.'),
+            ('Agree the definitions once, in public.',
+             'Most of the friction between marketing and sales is two teams using the same five words to mean different things.'),
+            ('Follow the money through the whole path, not to the handoff.',
+             'A program that produces a lot of pipeline and very little revenue is a program that is working perfectly and should be stopped.'),
+            ('Spend where the evidence points, including away from marketing&#8217;s own favorites.',
+             'The investment analysis is only credible if it is allowed to recommend cutting something marketing likes.'),
+        ]),
+        sec('What it builds',
+            'When this works, the arguments change. Sales stops asking marketing for more leads and starts asking for a specific kind of conversation. Marketing stops defending its volume and starts defending its allocation. The investment case for next year is built on what the business already learned this year, in numbers both functions recognize.',
+            'The quieter outcome is that marketing stops having to justify itself every quarter. When the number it reports is a number the business already uses, the conversation moves on to what to do next.'),
+        reflect('The marketing was never the hard part. The hard part was getting two functions to agree on what good looks like, and then being willing to be measured against it. I would rather own a smaller number that the business believes than a larger one it argues with.',
+                h2='A note on working this way'),
+    ],
+    related=[('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
+              'The organizational half of the same job: roles, operating model and intelligence.'),
+             ('/projects/scan-optics', 'Scan-Optics',
+              'Demand generation rebuilt around a repositioned business.'),
+             ('/projects/stormwaterone', 'StormwaterONE',
+              'More qualified leads on a smaller paid media budget.')],
+    cta=CTA_HIRE,
+))
+
+# ---- 4. Scan-Optics ------------------------------------------------------
+CASES.append(dict(
+    slug='scan-optics',
+    crumb='Scan-Optics',
+    title='Scan-Optics | Rebuilding Demand Generation Around a New Direction',
+    desc='Marketing Director at Scan-Optics: rebuilding demand generation, CRM, ABM, paid media and events around a repositioning toward intelligent automation, with opportunity creation up 115%.',
+    eyebrow=LEAD_CAT,
+    h1='Rebuilding demand generation around a new direction',
+    intro='Scan-Optics was repositioning a decades-old document technology business toward intelligent automation. The marketing function was established and working. The opportunity was to bring it in line with where the company was going.',
+    meta=[('Organization', 'Scan-Optics'),
+          ('Industry', 'Document technology'),
+          ('Role', 'Marketing Director'),
+          ('Focus', 'Demand generation, CRM, ABM, paid media, events, partner marketing')],
+    lead='Opportunity creation grew 115%.',
+    band=([('115%', 'more opportunity creation', ''),
+           ('47%', 'more inbound leads', '')],
+          'Measured over 2021&ndash;2023.'),
+    blocks=[
+        sec('The opportunity',
+            'A decades-old document technology company repositioning toward intelligent automation, with an established marketing function and an opportunity to bring it in line with the new direction.'),
+        sec('What I built',
+            'Rebuilt marketing around the new positioning: defined the TAM and ICPs, implemented HubSpot CRM and automation, launched ABM, paid media, event, and outbound programs, and ran partner campaigns with Dropbox, UKG, and Xerox.'),
+    ],
+    related=[('/projects/stormwaterone', 'StormwaterONE',
+              'More qualified leads on a smaller paid media budget.'),
+             ('/projects/demand-generation-to-revenue', 'Connecting demand generation to revenue',
+              'How I tie demand generation and investment to a commercial number.'),
+             ('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
+              'The function rebuild this work sits inside.')],
+    cta=CTA_HIRE,
+))
+
+# ---- 5. StormwaterONE ----------------------------------------------------
+CASES.append(dict(
+    slug='stormwaterone',
+    crumb='StormwaterONE',
+    title='StormwaterONE | More Qualified Leads on a Smaller Paid Budget',
+    desc='Marketing Director at StormwaterONE: lead generation, nurture automation and a webinar program that became a top lead source, with 95% more qualified leads on roughly a third less paid media spend.',
+    eyebrow=LEAD_CAT,
+    h1='More qualified leads on a smaller paid budget',
+    intro='A niche eLearning company with an opportunity to bring brand and demand generation into one direction, and to get more out of its paid media investment.',
+    meta=[('Organization', 'StormwaterONE'),
+          ('Industry', 'eLearning'),
+          ('Role', 'Marketing Director'),
+          ('Focus', 'Lead generation, nurture automation, webinars, MarTech migration')],
+    lead='More qualified leads on roughly a third less paid media spend.',
+    band=([('95%', 'more qualified leads', ''),
+           ('~36%', 'less paid media spend', ''),
+           ('35%', 'higher impression share', '')],
+          'Measured over 2019&ndash;2021.'),
+    blocks=[
+        sec('The opportunity',
+            'A niche eLearning company with an opportunity to bring brand and demand generation into one direction, and to get more out of its paid media investment.'),
+        sec('What I built',
+            'Optimized lead generation with nurture automation and personalization, grew webinars into a top lead source with more registrants converting into paying students, and led a MarTech migration without breaking business continuity.'),
+        quote('&#8220;She has directly impacted the company&#8217;s sales and profit margin.&#8221;',
+              'AP', 'Alisa P.', 'Instructional Designer, StormwaterONE'),
+    ],
+    related=[('/projects/scan-optics', 'Scan-Optics',
+              'Demand generation rebuilt around a repositioned business.'),
+             ('/projects/demand-generation-to-revenue', 'Connecting demand generation to revenue',
+              'How I tie demand generation and investment to a commercial number.'),
+             ('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
+              'The function rebuild this work sits inside.')],
+    cta=CTA_HIRE,
+))
+
+# ---- 6. MembersFirst -----------------------------------------------------
+CASES.append(dict(
+    slug='membersfirst-credit-union',
+    crumb='MembersFirst CT Federal Credit Union',
+    title='MembersFirst CT Federal Credit Union | Eight Years of Marketing Leadership',
+    desc='Marketing for a community credit union competing against big-bank budgets: campaign strategy, member communications, Google and Meta advertising and a compliant monthly content process, first in-house and then fractional.',
+    eyebrow=CLIENT_CAT,
+    h1='Eight years of marketing for a community credit union',
+    intro='MembersFirst competes against big-bank budgets. I started inside the credit union leading marketing, and when I moved on they kept me on as a consultant.',
+    meta=[('Client', 'MembersFirst CT Federal Credit Union'),
+          ('Industry', 'Financial services'),
+          ('Role', 'Marketing lead, in-house and then fractional'),
+          ('Focus', 'Campaign strategy, member communications, paid media, websites, brand')],
+    blocks=[
+        sec('The engagement',
+            'A community credit union competing against big-bank budgets. I started inside MembersFirst leading marketing, and when I moved on they kept me on as a consultant: campaign strategy, member communications, Google and Meta advertising, and a monthly content process with NCUA compliance on every asset. Eight years on, across in-house and fractional, with better ad performance and loan conversion rates.'),
+        image('/full-mfcu-loan.webp', 'A MembersFirst CT personal loan campaign flyer.', 1179, 1494,
+              'A personal loan campaign flyer. Every asset went through NCUA compliance review.',
+              cls='cst-figure-tall'),
+        quote('&#8220;Amber is a true asset to the marketing industry. MembersFirst is lucky to have her as part of our Team.&#8221;',
+              'LM', 'Lily McAuliffe', 'Executive Vice President, MembersFirst CT FCU', tint='q-peach'),
+        artlink('See more of the work', '/full-mfcu-loan.webp',
+                'MembersFirst CT personal loan campaign flyer.',
+                '[[&quot;/full-mfcu-referral.webp&quot;,&quot;MembersFirst CT member referral card.&quot;],[&quot;/full-mfcu-join.webp&quot;,&quot;MembersFirst CT membership flyer with rates, locations and a member testimonial.&quot;]]'),
+    ],
+    related=[('/projects/robert-james-restoration', 'Robert James Restoration',
+              'Brand, website and ongoing marketing for a restoration business.'),
+             ('/projects/a2-exteriors', 'A2 Exteriors',
+              'A brand built from nothing and carried onto print and signage.'),
+             ('/projects/stormwaterone', 'StormwaterONE',
+              'More qualified leads on a smaller paid media budget.')],
+    cta=CTA_CONSULT,
+))
+
+# ---- 7. Robert James Restoration ----------------------------------------
+CASES.append(dict(
+    slug='robert-james-restoration',
+    crumb='Robert James Restoration',
+    title='Robert James Restoration | Building a Brand and a Presence From Nothing',
+    desc='The whole marketing presence for a restoration business: brand identity, website, business email, social media and review management, built from nothing and still running nine years on.',
+    eyebrow=CLIENT_CAT,
+    h1='Building a presence for a business that ran on referrals',
+    intro='Restoration work arrives by word of mouth. Robert James had the reputation and none of the things a reputation needs to point at, so we built the whole presence from the ground up.',
+    meta=[('Client', 'Robert James Restoration'),
+          ('Industry', 'Restoration services'),
+          ('Role', 'Consultant, and still the marketing partner'),
+          ('Focus', 'Brand identity, website, business email, social media, review management, AI systems consulting')],
+    lead='Nine years on, the business still runs its marketing on that foundation.',
+    blocks=[
+        sec('The engagement',
+            'A restoration business doing good work and ready to build a real presence around it. There was no brand, no website and nothing for a referral to look up afterwards, which in a trade where people check before they call is a gap between the reputation and the business it could bring in.'),
+        sec('What I built',
+            'The brand itself, from the ground up, and the website it lives on. Business email accounts, so correspondence came from the company rather than from a personal address. The social media presence and the content behind it. Review management, which in restoration is the closest thing there is to advertising.',
+            'The work did not stop at launch. Nine years on I am still the marketing partner, which lately has included consulting on where AI genuinely supports the business and where it does not.'),
+        image('/full-rjr-home.webp', 'The Robert James Restoration homepage.', 1179, 555,
+              'The homepage. The site also carries a projects page of before and after restoration work, and a services page.'),
+        artlink('See the rest of the website', '/full-rjr-home.webp',
+                'The Robert James Restoration homepage.',
+                '[[&quot;/full-rjr-projects.webp&quot;,&quot;The projects page, showing before and after restoration work.&quot;],[&quot;/full-rjr-services.webp&quot;,&quot;The services page.&quot;]]'),
+        sec('What changed',
+            'The business was, and still largely is, referral-driven. What the brand and the website added was a second way in. With a presence to be found and reviews actively managed, enquiries started arriving from search and from Google reviews on top of the referrals, from people who had never met anyone who had used them.',
+            'That is the quiet value of this kind of groundwork for a local service business. It does not replace word of mouth. It gives word of mouth somewhere to land, and it keeps working while nobody is tending it.'),
+    ],
+    related=[('/projects/a2-exteriors', 'A2 Exteriors',
+              'A brand built from nothing and carried onto print and signage.'),
+             ('/projects/membersfirst-credit-union', 'MembersFirst CT Federal Credit Union',
+              'Eight years of marketing for a community credit union.'),
+             ('/projects', 'All client work',
+              'Smaller engagements, websites and brand work.')],
+    cta=CTA_CONSULT,
+))
+
+# ---- 8. A2 Exteriors -----------------------------------------------------
+CASES.append(dict(
+    slug='a2-exteriors',
+    crumb='A2 Exteriors',
+    title='A2 Exteriors | A Brand Built From the Ground Up',
+    desc='Brand identity for a pressure washing company, built from nothing and carried onto the print that local service work actually runs on: yard signs, door hangers and flyers.',
+    eyebrow=CLIENT_CAT,
+    h1='A brand built from the ground up, carried onto every job site',
+    intro='A small pressure washing company doing quality work, ready for a brand to match it.',
+    meta=[('Client', 'A2 Exteriors'),
+          ('Industry', 'Pressure washing'),
+          ('Role', 'Consultant'),
+          ('Focus', 'Brand identity, print and signage, marketing planning')],
+    blocks=[
+        sec('The engagement',
+            'A small pressure washing company doing quality work, ready for a brand to match it. Built from the ground up and carried onto what local service work actually runs on: yard signs, door hangers, flyers, the whole print kit. A consistent look on every job site and doorstep in the service area.'),
+        image('/full-a2-sign.webp', 'An A2 Exteriors pressure washing yard sign on a lawn.', 1400, 1054,
+              'The yard sign. The same identity carries onto door hangers, flyers and the rest of the print kit.'),
+        quote('&#8220;I knew I needed to do more with marketing, but I was honestly overwhelmed and didn&#8217;t know where to start. Amber helped me make sense of it and gave me a plan that actually felt doable.&#8221;',
+              'AA', 'Anthony Aubrey', 'Owner, A2 Exteriors', tint='q-sage'),
+        artlink('See the print work', '/full-a2-sign.webp',
+                'An A2 Exteriors pressure washing yard sign on a lawn.',
+                '[[&quot;/full-a2-hanger.webp&quot;,&quot;A2 Exteriors fall clean-up door hangers: the seasonal offer on the front, an instant-quote checklist and contact form on the back.&quot;]]'),
+    ],
+    related=[('/projects/robert-james-restoration', 'Robert James Restoration',
+              'Brand, website and ongoing marketing for a restoration business.'),
+             ('/projects/membersfirst-credit-union', 'MembersFirst CT Federal Credit Union',
+              'Eight years of marketing for a community credit union.'),
+             ('/courses/build-your-marketing-foundation', 'Build Your Marketing Foundation',
+              'The same groundwork, as a course for service businesses.')],
+    cta=CTA_CONSULT,
+))
+
+# ---- 9. Business intelligence -------------------------------------------
+CASES.append(dict(
+    slug='business-intelligence',
+    crumb='Business intelligence and application development',
+    title='Business Intelligence and Application Development | Amber Fugedi',
+    desc='Designing and building an internal application that brings years of marketing reporting into one place, so every function can reach the same figures and see how current they are.',
+    eyebrow=SYS_CAT,
+    h1='An application that makes the numbers easier to read',
+    intro='Years of marketing data and reporting already existed. Bringing it into one place meant a quarter could be read against the same quarter two years back directly, and that history could inform the next decision.',
+    meta=[('Context', 'Built inside an employer and owned by them'),
+          ('Role', 'Designed and built it'),
+          ('Focus', 'Business intelligence, application design, marketing reporting'),
+          ('Built with', 'Claude, a feature at a time, on top of existing reporting')],
+    blocks=[
+        video('/business-intelligence-poster.webp', '/business-intelligence-demo.mp4',
+              'An illustrative mock-up of a marketing intelligence application. Your browser cannot play this video.',
+              '* An illustrative mock-up. The company, the screens and the figures are invented.'),
+        sec('The opportunity',
+            'The business already had years of marketing data and reporting behind it. Bringing it into one place meant a quarter could be read against the same quarter two years back directly, and that history could inform the next decision.'),
+        sec('What I built',
+            'I worked out what each role needed to decide with, then designed and built the application myself with Claude, a feature at a time, on top of the reporting already in place.'),
+        sec('What it enables',
+            'Every function can reach the same figures, and every page carries the date it was pulled, so the age of a number is never a question. Conversations start from the evidence rather than from assembling it.'),
+    ],
+    related=[('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
+              'Where the intelligence work sits inside a wider rebuild.'),
+             ('/projects/demand-generation-to-revenue', 'Connecting demand generation to revenue',
+              'The commercial question the reporting had to answer.'),
+             ('/services/workflow-ai', 'Workflow and AI',
+              'The same kind of work, as a service.')],
+    cta=CTA_HIRE,
+))
+
+
+
+# ---------- render -------------------------------------------------------
+# Reconstructed 2026-12-10 after a regex that removed the last case block
+# ran to end-of-file and took the renderer with it. Verified by rebuilding
+# every page and diffing against the committed HTML.
+
+PAGE = '''{head}  <main id="main">
+
+
+    <header class="cst-head">
+      <div class="wrap cst-head-grid">
+        <div class="cst-head-copy">
+          <p class="cst-eyebrow reveal">{cat}</p>
+          <h1 class="reveal">{h1}</h1>
+          <p class="cst-intro reveal">{intro}</p>{lead}{anon}
+        </div>
+        <aside class="cst-aside reveal" aria-label="Engagement details">
+          <dl class="cst-meta">
+{meta}
+          </dl>
+        </aside>
+      </div>
+    </header>
+{band}
+    <div class="wrap cst-body">
+{blocks}
+    </div>
+
+    <section class="cst-related" aria-labelledby="rel-title">
+      <div class="wrap">
+        <p class="cst-rel-title reveal" id="rel-title">Related work</p>
+        <ul class="cst-rel-list reveal">
+{related}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Pre-footer CTA ============ -->
+    <section class="cta-band-wrap" aria-label="Get in touch">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>{cta_h}</h2>
+          <p>{cta_p}</p>
+          <a class="btn btn-arrow" href="{cta_href}">{cta_label}</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+{foot}
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
+'''
+
+REL = ('            <li><a href="%s"><span class="cst-rel-name">%s</span>'
+       '<span class="cst-rel-what">%s</span>'
+       '<span class="cst-rel-go">Read<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>')
+
+
+def render(c, nav, foot):
+    head = HEAD.format(title=c['title'], desc=c['desc'], slug=c['slug'],
+                       crumb=c.get('crumb', c['h1']))
+    # An anonymized case study must not carry the employer in its
+    # structured data. See anonymize() in shell.py.
+    if c.get('anon'):
+        head = anonymize(head)
+    head = head.replace('{nav}', nav) if '{nav}' in head else head + nav + '\n\n'
+    lead = ('\n          <p class="cst-lead reveal">%s</p>' % c['lead']) if c.get('lead') else ''
+    anon_b = ''
+    meta = '\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % kv for kv in c['meta'])
+    band = ''
+    if c.get('band'):
+        rows, note = c['band']
+        lis = '\n'.join('            <li><span class="cm-fig">%s</span>'
+                        '<span class="cm-what">%s</span>%s</li>'
+                        % (f, w, ('<span class="cm-when">%s</span>' % wh) if wh else '')
+                        for f, w, wh in rows)
+        band = ('\n    <section class="cst-band" aria-labelledby="band-title">\n'
+                '      <div class="wrap">\n'
+                '        <h2 class="cst-band-head reveal" id="band-title">Selected outcomes</h2>\n'
+                '        <ul class="case-metrics reveal">\n%s\n        </ul>\n'
+                '        <p class="cm-note reveal">%s</p>\n'
+                '      </div>\n    </section>\n' % (lis, note))
+    related = '\n'.join(REL % r for r in c['related'])
+    return PAGE.format(head=head, cat=c['eyebrow'], h1=c['h1'], intro=c['intro'],
+                       lead=lead, anon=anon_b, meta=meta, band=band,
+                       blocks='\n\n'.join(c['blocks']), related=related,
+                       foot=foot, **c['cta'])
+
+
+def main():
+    nav, foot = blocks()
+    for c in CASES:
+        page = render(c, nav, foot)
+        path = os.path.join(OUT, 'work-%s.html' % c['slug'])
+        open(path, 'w').write(page)
+        print('wrote', path, len(page), 'chars')
+
+
+if __name__ == '__main__':
+    main()
