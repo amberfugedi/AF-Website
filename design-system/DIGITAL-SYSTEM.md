@@ -605,6 +605,22 @@ never cards), `.cst-results-list` (figure, what, period), `.cst-ba`
 `.case-metrics`, `.quote-card` and `.cta-band` components. Nothing in
 the template re-implements an existing component.
 
+**Width and rhythm.** Prose and `.cst-calls` run the full column; the
+calls carried a `72ch` cap that stopped them two thirds of the way
+across while the paragraphs above them ran on, and it is gone
+(2026-12-10). The quote card is the exception and keeps the site's
+640px measure, because at full column width a sentence in it reads as
+an empty slab. The gap between any two body blocks is one value,
+`.cst-body > * + *`; a block that wants more sets its own and the
+margins collapse to the larger.
+
+**The reflection**, the closing beat in her own voice, is a
+`.quote-card` with `.cst-reflect` on it for the extra space above. No
+label over it and no attribution foot: on her own case study there is
+nobody to attribute it to. It used to be display-face prose under an
+uppercase eyebrow, which read as a footnote (Amber, 2026-12-10: "this
+should be the quote block we've been using, remove a note header").
+
 **Headings.** The section headings are plain and in her voice — "The
 business context", "Where I started", "What I built", "What changed".
 They are not stage names and not a branded framework. A page may rename

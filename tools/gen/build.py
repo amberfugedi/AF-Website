@@ -105,11 +105,15 @@ def video(poster, src, alt, disclosure):
             '      </figure>' % (poster, src, alt, disclosure))
 
 
-def reflect(text, h2='A note on what it taught me'):
-    return ('      <aside class="cst-reflect reveal">\n'
-            '        <h2>%s</h2>\n'
-            '        <p>%s</p>\n'
-            '      </aside>' % (h2, text))
+# The closing beat in her own voice. It used to be an eyebrow label over
+# bare prose, which read as a footnote. Amber, 2026-12-10: "this should
+# be the quote block we've been using, remove a note header." So it is
+# the .quote-card, with no label and no attribution foot: there is
+# nobody to attribute it to on her own case study.
+def reflect(text):
+    return ('      <figure class="quote-card cst-reflect reveal q-lavender">\n'
+            '        <blockquote>%s</blockquote>\n'
+            '      </figure>' % text)
 
 
 def anon(note):
@@ -180,8 +184,7 @@ CASES.append(dict(
         sec('What it builds',
             'When this works, the arguments change. Sales stops asking marketing for more leads and starts asking for a specific kind of conversation. Marketing stops defending its volume and starts defending its allocation. The investment case for next year is built on what the business already learned this year, in numbers both functions recognize.',
             'The quieter outcome is that marketing stops having to justify itself every quarter. When the number it reports is a number the business already uses, the conversation moves on to what to do next.'),
-        reflect('The marketing was never the hard part. The hard part was getting two functions to agree on what good looks like, and then being willing to be measured against it. I would rather own a smaller number that the business believes than a larger one it argues with.',
-                h2='A note on working this way'),
+        reflect('The marketing was never the hard part. The hard part was getting two functions to agree on what good looks like, and then being willing to be measured against it. I would rather own a smaller number that the business believes than a larger one it argues with.'),
     ],
     related=[('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
               'The organizational half of the same job: roles, operating model and intelligence.'),

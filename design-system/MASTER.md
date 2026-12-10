@@ -9719,3 +9719,80 @@ stretched across the full column at a 4px radius. `.art-open` carried
 trigger wrapped an image, and it was beating `.btn`. Scoped to
 `.art-open:has(img)` now. 242px wide, 24px radius, as the button was
 drawn.
+
+---
+
+# Three things Amber saw in one sitting (2026-12-10)
+
+All three were in the case study template, all three had been there a
+while, and none of them showed up in a size audit or a detector run.
+
+## 1. The reflection was a footnote
+
+*"this should be the quote block we've been using, remove a note
+header."*
+
+The closing beat was display-face prose under an uppercase eyebrow
+reading A NOTE ON WORKING THIS WAY. The label was doing the work a
+container should do, and the result read as a disclaimer rather than as
+the person speaking. It is the `.quote-card` now, with `.cst-reflect`
+left on it as a spacing modifier and nothing else.
+
+No attribution foot. The quote cards elsewhere carry a monogram, a name
+and a role because they are clients talking. On her own case study
+there is nobody to attribute it to, and signing it "Amber Fugedi" on
+amberfugedi.com would be absurd.
+
+One thing to note for later: `.quote-card blockquote` declares
+`font-size: 0.98rem`, but a later rule overrides it to `var(--fs-body)`,
+so the card lands at 18px and matches the prose around it. The hard
+value is dead and should come out the next time that block is touched.
+
+## 2. "these are not full width"
+
+`.cst-calls li { max-width: 72ch }`. The numbered workstreams stopped
+at 790px while the paragraph directly above them ran the full 1240px
+column. Nobody had put a `.cst-calls` block next to long prose at
+desktop width until the MembersFirst rewrite, so the mismatch had never
+been visible. Cap removed.
+
+## 3. "these on the case study pages look terrible"
+
+The quote card was landing **flush against the paragraph above it**,
+with zero gap, and running the full 1240px column with one sentence in
+it. Two separate faults with one cause.
+
+The spacing rule was `.cst-body > * + .cst-sec`, which pays for the
+space *before a section* and for nothing else. A quote card, a button
+or a figure following a paragraph got no margin at all. The comment
+above it even explained that a quote card can sit between two sections,
+which is the case it then failed to handle. It is `> * + *` now, and
+since adjacent sibling margins collapse, the blocks that want more
+still get it: the reflection keeps its 64px, the evidence button its
+36px, and the flagship's chapters their 101px, unchanged.
+
+The width is `640px`, the same measure `.case-body` and `.hw-people`
+already give the component.
+
+## And two silent CSS faults found while fixing them
+
+**A duplicate `.cst-body` rule** 660 lines further down the sheet was
+beating the real one and dropping whatever bottom padding it set. That
+is why the first attempt at clearance did nothing. Removed.
+
+**`.cst-body` had no bottom padding at all**, so the last block's bottom
+edge sat exactly on the related section's rule. Invisible for years
+because every page ended in text, and obvious the moment one ended in a
+bordered card. It also meant the last child's bottom margin collapsed
+straight through the parent.
+
+## The pattern in all five
+
+Every one of these was a rule written correctly for the content that
+existed when it was written, and wrong for content that arrived later.
+A `72ch` cap is right until prose runs wider. `> * + .cst-sec` is right
+until something that is not a section ends a page. No bottom padding is
+right until a block has a border. **The size audit and the detector
+cannot catch any of this**, because nothing is the wrong size and
+nothing is an AI tell. It needs eyes on a rendered page, which is what
+CLAUDE.md's pattern audit is for and what it missed.
