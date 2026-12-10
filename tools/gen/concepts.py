@@ -890,10 +890,414 @@ def direction_c():
          'Concept C &middot; Executive personal brand', C_CSS, body)
 
 
+
+
+# ====================================================== DIRECTION C, iter 2
+# Amber, 2026-12-10: "This design direction is significantly stronger. Use
+# it as the foundation for the next iteration rather than starting over."
+# Preserved: the gradient hero (the real aura), the prominent 421%, the
+# three pastel metric cards, the editorial type, the warm ground, the
+# asymmetric two-column layouts.
+
+# What the function does day to day. ALL VERIFIED FROM THE RESUME: "Lead
+# full-funnel demand generation, brand positioning, product launches,
+# website strategy, and CRM initiatives", "Develop targeted ABM campaigns
+# and outbound sales sequences, partnering with Sales", core expertise
+# "Go-to-Market Strategy", and the title itself, Growth Marketing AND
+# ENABLEMENT. Nothing here is invented, which is what lets the diagram
+# answer Amber's note that demand generation, go-to-market and sales
+# enablement must stay represented.
+FUNCTION_AREAS = ['Go-to-market strategy', 'Demand generation', 'Brand and positioning',
+                  'Product launches', 'Website and conversion', 'CRM and lifecycle',
+                  'Sales enablement']
+
+HERO_ROLE = 'Vice President, Growth Marketing &amp; Enablement'
+HERO_META = [('Context', 'Senior in-house marketing leadership'),
+             ('Scope', 'The whole marketing function'),
+             ('Period', 'December 2023 to present'),
+             ('Focus', 'Organizational design, operating model, marketing intelligence, investment planning')]
+
+EVIDENCE_NOTE = ('The model above is the anonymized version of the one I work from. It names no '
+                 'company, carries no client data and reproduces no internal document. What it '
+                 'shows is the shape of the argument: the function on top, and the five things '
+                 'underneath that decide whether it holds.')
+
+C2_CSS = '''
+.ec-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+/* ---- hero. Shorter, and the title carries. ---- */
+.ec-hero { padding: clamp(30px, 3.4vw, 54px) 0 clamp(34px, 4vw, 64px); }
+.ec-back { display: inline-block; font-family: var(--font-body); font-size: var(--fs-eyebrow);
+  font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  text-decoration: none; padding: 12px 0; margin-top: -12px; }
+.ec-back:hover { color: var(--coral-deep); }
+.ec-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(30px, 4.4vw, 76px); align-items: center; margin-top: 10px; }
+.ec-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ec-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 4.8vw, 70px);
+  line-height: 1.02; letter-spacing: -0.032em; margin: 14px 0 0; max-width: 16ch; }
+/* The title line, which is what a recruiter is looking for and which the
+   last pass buried in a details card. */
+.ec-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  margin: clamp(18px, 2vw, 24px) 0 0; padding-top: clamp(16px, 1.8vw, 22px);
+  border-top: 1px solid var(--line); }
+.ec-role strong { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.25; color: var(--ink); }
+.ec-role span { font-size: var(--fs-small); color: var(--muted); line-height: 1.5; }
+.ec-deck { font-size: var(--fs-body); line-height: 1.6; color: var(--body); max-width: 50ch;
+  margin: 18px 0 0; }
+
+.ec-proof { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: clamp(26px, 3vw, 40px); }
+.ec-proof-n { display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(58px, 7.6vw, 112px); line-height: 0.86; letter-spacing: -0.045em; color: var(--ink); }
+.ec-proof-w { display: block; margin-top: 16px; font-size: var(--fs-h4); line-height: 1.32;
+  color: var(--ink); max-width: 22ch; }
+.ec-proof-when { display: block; margin-top: 9px; font-size: var(--fs-small); line-height: 1.5;
+  color: var(--body); }
+/* Project metadata, where the miniature timeline used to be. The timeline
+   belongs beside the leadership narrative, not twice on one page. */
+.ec-pmeta { margin: clamp(20px, 2.2vw, 28px) 0 0; padding-top: clamp(18px, 2vw, 24px);
+  border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.ec-pmeta div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 14px;
+  align-items: baseline; }
+.ec-pmeta dt { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ec-pmeta dd { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
+
+/* ---- the three supporting figures ---- */
+.ec-slabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px); }
+.ec-slab { border-radius: var(--radius); border: 1px solid var(--line);
+  padding: clamp(22px, 2.6vw, 36px); }
+.ec-slab:nth-child(1) { background: rgba(252, 228, 196, 0.5); }
+.ec-slab:nth-child(2) { background: rgba(251, 213, 228, 0.46); }
+.ec-slab:nth-child(3) { background: rgba(217, 239, 211, 0.5); }
+.ec-n { display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(38px, 4.2vw, 58px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
+.ec-w { display: block; margin-top: 14px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink);
+  max-width: 26ch; }
+.ec-when { display: block; margin-top: 9px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--body); }
+.ec-note { margin: clamp(14px, 1.6vw, 20px) 0 0; font-size: var(--fs-small); color: var(--muted);
+  line-height: 1.55; max-width: 76ch; }
+
+/* ---- sections ---- */
+.ec-sec { padding: clamp(50px, 6vw, 88px) 0 0; }
+.ec-kicker { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ec-h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(27px, 3.3vw, 44px);
+  line-height: 1.12; letter-spacing: -0.022em; margin: 10px 0 clamp(18px, 2vw, 26px); max-width: 24ch; }
+.ec-split { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(24px, 4vw, 68px); align-items: start; }
+.ec-split .ec-h2 { margin-bottom: 0; }
+.ec-read { max-width: 62ch; }
+.ec-read p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); }
+.ec-read p + p { margin-top: 1.05em; }
+.ec-read p strong { color: var(--ink); font-weight: 600; }
+/* A pull line inside the narrative, which is where the closing quote
+   belongs now rather than in a card of its own at the end. */
+.ec-pull { margin: clamp(26px, 3vw, 38px) 0 0; padding-left: clamp(18px, 2vw, 26px);
+  border-left: 2px solid var(--lavender); }
+.ec-pull p { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h3);
+  line-height: 1.35; letter-spacing: -0.012em; color: var(--ink); margin: 0; max-width: 34ch; }
+
+/* ---- leadership: narrative and the climb, side by side ---- */
+.ec-lead { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(26px, 4vw, 64px); align-items: start; margin-top: clamp(20px, 2.4vw, 30px); }
+.ec-spine { list-style: none; margin: 0; padding: 0 0 0 clamp(24px, 2.6vw, 32px); position: relative; }
+.ec-spine::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px;
+  background: var(--line); border-radius: 2px; }
+.ec-spine li { position: relative; padding: 0 0 clamp(22px, 2.6vw, 32px); }
+.ec-spine li:last-child { padding-bottom: 0; }
+.ec-spine li::before { content: ""; position: absolute; left: calc(-1 * clamp(24px, 2.6vw, 32px) + 1px);
+  top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg);
+  border: 3px solid var(--lavender-mark, #8579C9); }
+.ec-spine li:last-child::before { background: var(--lavender-mark, #8579C9); }
+.ec-sp-when { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ec-sp-t { display: block; font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.25;
+  color: var(--ink); margin: 5px 0 7px; }
+.ec-spine p { font-size: var(--fs-small); line-height: 1.55; color: var(--body); margin: 0; }
+'''
+
+C2_CSS += '''
+/* ---- the operating model. The page's one real diagram. ----
+   Amber: "explore a more creative visual representation showing how the
+   five workstreams connect to the broader marketing operating model",
+   and separately, no fabricated dashboards. So this is a FRAMEWORK, not
+   a chart: the function on top as it runs day to day, and underneath it
+   the five things that decide whether it holds. The page's own sentence
+   is "what lags is the structure underneath", and this is that sentence
+   drawn. Every label in the top row is verified from her resume, which
+   is what keeps demand generation, go-to-market and sales enablement
+   represented without inventing a sixth workstream. */
+.om { margin: clamp(26px, 3vw, 40px) 0 0; }
+.om-fn { background: rgba(218, 212, 245, 0.38); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(22px, 2.6vw, 34px); }
+.om-lab { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  margin: 0 0 clamp(14px, 1.6vw, 18px); }
+.om-pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.om-pills li { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 16px; font-family: var(--font-body); font-size: var(--fs-small);
+  font-weight: 500; color: var(--ink); line-height: 1.5; }
+/* The join: five hairlines dropping out of the function into the five
+   things holding it up. No arrows, no boxes. */
+.om-join { position: relative; height: clamp(34px, 4vw, 54px); }
+.om-join::after { content: ""; position: absolute; left: 10%; right: 10%;
+  top: calc(50% - 1px); height: 1px; background: var(--line); }
+.om-join span { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.om-join span:nth-child(1) { left: 10%; }
+.om-join span:nth-child(2) { left: 30%; }
+.om-join span:nth-child(3) { left: 50%; }
+.om-join span:nth-child(4) { left: 70%; }
+.om-join span:nth-child(5) { left: 90%; }
+.om-base { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); counter-reset: om; }
+.om-base li { counter-increment: om; padding-top: clamp(14px, 1.6vw, 20px);
+  border-top: 2px solid var(--lavender); }
+.om-base li::before { content: counter(om, decimal-leading-zero); display: block;
+  font-family: var(--font-display); font-size: var(--fs-small); color: var(--coral-deep);
+  line-height: 1.4; margin-bottom: 6px; }
+.om-base span { display: block; font-family: var(--font-display); font-size: var(--fs-h4);
+  line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
+.om-cap { margin: clamp(22px, 2.6vw, 32px) 0 0; font-size: var(--fs-small); color: var(--muted);
+  line-height: 1.6; max-width: 72ch; }
+
+/* The editorial descriptions follow the diagram. A hairline list, not
+   five cards: the card grid was the thing Amber called generic, and §8
+   of the system says a list of short facts is not a card. */
+.ec-ws { list-style: none; margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0; counter-reset: wc; }
+.ec-ws li { counter-increment: wc; display: grid;
+  grid-template-columns: 3.2rem minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0 clamp(16px, 2.4vw, 40px); padding: clamp(22px, 2.4vw, 30px) 0;
+  border-top: 1px solid var(--line); align-items: start; }
+.ec-ws li:last-child { border-bottom: 1px solid var(--line); }
+.ec-ws li::before { content: counter(wc, decimal-leading-zero); font-family: var(--font-display);
+  font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1.3; }
+.ec-ws h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.22; letter-spacing: -0.012em; margin: 0; }
+.ec-ws p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+
+/* ---- before and after, as two labelled columns ---- */
+.ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 18px);
+  margin: clamp(26px, 3vw, 40px) 0 0; }
+.ec-col { border-radius: var(--radius); border: 1px solid var(--line);
+  padding: clamp(22px, 2.6vw, 34px); }
+.ec-col-was { background: rgba(255, 255, 255, 0.52); }
+.ec-col-now { background: rgba(218, 212, 245, 0.38); }
+.ec-col-h { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.5;
+  margin: 0 0 clamp(16px, 1.8vw, 22px); color: var(--muted); }
+.ec-col-now .ec-col-h { color: var(--ink); }
+.ec-col ul { list-style: none; margin: 0; padding: 0; }
+.ec-col li { padding: clamp(13px, 1.5vw, 17px) 0; border-top: 1px solid var(--line);
+  font-size: var(--fs-body); line-height: 1.5; }
+.ec-col li:first-child { border-top: 0; padding-top: 0; }
+.ec-col-was li { color: var(--muted); }
+.ec-col-now li { color: var(--ink); }
+
+@media (max-width: 980px) {
+  .ec-hero-grid, .ec-lead { grid-template-columns: 1fr; gap: 30px; }
+  .ec-split { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 860px) {
+  .ec-slabs, .ec-ba { grid-template-columns: 1fr; }
+  .om-base { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .om-join { display: none; }
+  .om-base { margin-top: 18px; }
+  .ec-ws li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .ec-ws p { grid-column: 2; margin-top: 8px; }
+}
+@media (max-width: 560px) { .om-base { grid-template-columns: 1fr; } }
+'''
+
+
+def shell_related():
+    """The related-work panel, lifted from the live flagship.
+
+    Amber asked to "restore the Related Work section within a softly
+    colored rounded container". That component shipped this morning, so
+    it is taken rather than rebuilt: the same markup, the same two cards
+    chosen on complementary competency, the same "View all case
+    studies" link.
+    """
+    src = open(os.path.join(ROOT, 'work-marketing-function-next-stage.html')).read()
+    i = src.index('    <section class="cst-related"')
+    j = src.index('</section>', src.index('cst-rel-all')) + len('</section>')
+    return src[i:j]
+
+
+# The real pre-footer CTA, same as every case study carries.
+CTA_BLOCK = shell.CTA.format(
+    cta_h='Let&#8217;s figure out what <span class="tab-em tab-butter">comes next.</span>',
+    cta_p='Share what you&#8217;re trying to accomplish, what feels unclear, or where you need support.',
+    cta_href='/about#contact', cta_label='Let&#8217;s talk')
+
+
+OM_LABELS = ['Strategy and alignment', 'Organizational design', 'Operating model',
+             'Marketing intelligence', 'Investment planning']
+
+C2_NAV = [('outcomes', 'Outcomes'), ('context', 'The context'), ('role', 'Leadership'),
+          ('model', 'The operating model'), ('changed', 'What changed')]
+
+
+def direction_c2():
+    slabs = '\n'.join(
+        '        <div class="ec-slab"><span class="ec-n">%s</span><span class="ec-w">%s</span>'
+        '<span class="ec-when">%s</span></div>' % r for r in RESULTS[1:])
+    lead = RESULTS[0]
+    pmeta = '\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % kv for kv in HERO_META)
+    nav = '\n'.join('          <li><a href="#%s">%s</a></li>' % n for n in C2_NAV)
+    pills = '\n'.join('            <li>%s</li>' % a for a in FUNCTION_AREAS)
+    # Explicit short labels. Deriving them from the headings produced a
+    # lowercase "operating model", because the split ran before the
+    # strip. Five labels is not worth a string trick.
+    base = '\n'.join('          <li><span>%s</span></li>' % lab for lab in OM_LABELS)
+    ws = '\n'.join('        <li><h3>%s</h3><p>%s</p></li>' % (h, b) for h, b in WORK)
+    was = '\n'.join('            <li>%s</li>' % r[0] for r in BA)
+    now = '\n'.join('            <li>%s</li>' % r[1] for r in BA)
+    spine = '\n'.join('          <li><span class="ec-sp-when">%s</span><span class="ec-sp-t">%s</span>'
+                      '<p>%s</p></li>' % r for r in LADDER)
+    role = '\n'.join('          <p>%s</p>' % p for p in ROLE_BODY)
+    insight = '\n'.join('          <p>%s</p>' % p for p in INSIGHT_BODY)
+    rel = shell_related()
+    cta = CTA_BLOCK
+
+    body = '''
+  <header class="ec-hero">
+    <div class="ec-wrap">
+      <a class="ec-back" href="/projects">&#8592;&nbsp; All case studies</a>
+      <div class="ec-hero-grid">
+        <div>
+          <p class="ec-eyebrow">%(eyebrow)s</p>
+          <h1 class="ec-h1">%(h1)s</h1>
+          <p class="ec-role"><strong>%(role_title)s</strong><span>Senior in-house marketing leadership</span></p>
+          <p class="ec-deck">%(deck)s</p>
+        </div>
+        <div class="ec-proof">
+          <span class="ec-proof-n">%(ln)s</span>
+          <span class="ec-proof-w">%(lw)s</span>
+          <span class="ec-proof-when">%(lwhen)s</span>
+          <dl class="ec-pmeta">
+%(pmeta)s
+          </dl>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cst-nav" aria-label="Sections of this case study">
+    <div class="wrap">
+      <ul>
+%(nav)s
+      </ul>
+    </div>
+  </nav>
+
+  <div class="ec-wrap">
+
+    <section id="outcomes" style="padding-top:clamp(30px,3.4vw,48px)" aria-labelledby="ec-r">
+      <h2 id="ec-r" class="visually-hidden">Selected outcomes</h2>
+      <div class="ec-slabs">
+%(slabs)s
+      </div>
+      <p class="ec-note">%(note)s</p>
+    </section>
+
+    <section class="ec-sec" id="context">
+      <div class="ec-split">
+        <div>
+          <p class="ec-kicker">The context</p>
+          <h2 class="ec-h2">%(insight)s</h2>
+        </div>
+        <div class="ec-read">
+%(insight_body)s
+        </div>
+      </div>
+    </section>
+
+    <section class="ec-sec" id="role">
+      <p class="ec-kicker">Leadership</p>
+      <h2 class="ec-h2">Evolving the marketing function</h2>
+      <div class="ec-lead">
+        <div class="ec-read">
+%(role)s
+        </div>
+        <ol class="ec-spine">
+%(spine)s
+        </ol>
+      </div>
+    </section>
+
+    <section class="ec-sec" id="model">
+      <p class="ec-kicker">The operating model</p>
+      <h2 class="ec-h2">The function on top, and what holds it up</h2>
+      <figure class="om">
+        <div class="om-fn">
+          <p class="om-lab">The function, day to day</p>
+          <ul class="om-pills">
+%(pills)s
+          </ul>
+        </div>
+        <div class="om-join" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <ol class="om-base">
+%(base)s
+        </ol>
+        <figcaption class="om-cap">%(evnote)s</figcaption>
+      </figure>
+
+      <ol class="ec-ws">
+%(ws)s
+      </ol>
+    </section>
+
+    <section class="ec-sec" id="changed">
+      <div class="ec-split">
+        <div>
+          <p class="ec-kicker">What changed</p>
+          <h2 class="ec-h2">The starting point, and the capabilities established</h2>
+        </div>
+        <div class="ec-read">
+          <p>%(extra)s</p>
+          <div class="ec-pull"><p>&#8220;%(close)s&#8221;</p></div>
+        </div>
+      </div>
+      <div class="ec-ba">
+        <div class="ec-col ec-col-was">
+          <p class="ec-col-h">The starting point</p>
+          <ul>
+%(was)s
+          </ul>
+        </div>
+        <div class="ec-col ec-col-now">
+          <p class="ec-col-h">The capabilities established</p>
+          <ul>
+%(now)s
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+%(rel)s
+%(cta)s
+''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, role_title=HERO_ROLE, pmeta=pmeta, nav=nav,
+           ln=lead[0], lw=lead[1], lwhen=lead[2], slabs=slabs, note=RESULTS_NOTE,
+           insight=INSIGHT, insight_body=insight, role=role, spine=spine, pills=pills,
+           base=base, evnote=EVIDENCE_NOTE, ws=ws, extra=EXTRA, close=CLOSE,
+           was=was, now=now, rel=rel, cta=cta)
+    page('concept-c2', 'Concept C, second iteration',
+         'Concept C &middot; iteration 2', C2_CSS, body)
+
+
 def main():
     direction_a()
     direction_b()
     direction_c()
+    direction_c2()
 
 
 if __name__ == '__main__':
