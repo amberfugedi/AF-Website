@@ -1022,63 +1022,61 @@ C2_CSS = '''
 '''
 
 C2_CSS += '''
-/* ---- the operating model. The page's one real diagram. ----
-   Amber: "explore a more creative visual representation showing how the
-   five workstreams connect to the broader marketing operating model",
-   and separately, no fabricated dashboards. So this is a FRAMEWORK, not
-   a chart: the function on top as it runs day to day, and underneath it
-   the five things that decide whether it holds. The page's own sentence
-   is "what lags is the structure underneath", and this is that sentence
-   drawn. Every label in the top row is verified from her resume, which
-   is what keeps demand generation, go-to-market and sales enablement
-   represented without inventing a sixth workstream. */
-.om { margin: clamp(26px, 3vw, 40px) 0 0; }
-.om-fn { background: rgba(218, 212, 245, 0.38); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: clamp(22px, 2.6vw, 34px); }
-.om-lab { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
-  margin: 0 0 clamp(14px, 1.6vw, 18px); }
-.om-pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.om-pills li { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line);
-  border-radius: 999px; padding: 8px 16px; font-family: var(--font-body); font-size: var(--fs-small);
-  font-weight: 500; color: var(--ink); line-height: 1.5; }
-/* The join: five hairlines dropping out of the function into the five
-   things holding it up. No arrows, no boxes. */
-.om-join { position: relative; height: clamp(34px, 4vw, 54px); }
-.om-join::after { content: ""; position: absolute; left: 10%; right: 10%;
-  top: calc(50% - 1px); height: 1px; background: var(--line); }
-.om-join span { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
-.om-join span:nth-child(1) { left: 10%; }
-.om-join span:nth-child(2) { left: 30%; }
-.om-join span:nth-child(3) { left: 50%; }
-.om-join span:nth-child(4) { left: 70%; }
-.om-join span:nth-child(5) { left: 90%; }
-.om-base { list-style: none; margin: 0; padding: 0; display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); counter-reset: om; }
-.om-base li { counter-increment: om; padding-top: clamp(14px, 1.6vw, 20px);
-  border-top: 2px solid var(--lavender); }
-.om-base li::before { content: counter(om, decimal-leading-zero); display: block;
-  font-family: var(--font-display); font-size: var(--fs-small); color: var(--coral-deep);
-  line-height: 1.4; margin-bottom: 6px; }
-.om-base span { display: block; font-family: var(--font-display); font-size: var(--fs-h4);
-  line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
-.om-cap { margin: clamp(22px, 2.6vw, 32px) 0 0; font-size: var(--fs-small); color: var(--muted);
-  line-height: 1.6; max-width: 72ch; }
+/* ---- "Building the function": five areas, stated once each ----
+   The diagram and the five-card grid and the five-item hairline list
+   were three presentations of one list (Amber, 2026-12-10). This is the
+   one. Each area is a two-column editorial block; the right column
+   carries evidence where evidence exists and is simply absent where it
+   does not, which is what makes the rhythm alternate without anything
+   being invented to fill it. */
+.bf { list-style: none; margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0; }
+.bf > li { padding: clamp(32px, 3.6vw, 52px) 0; border-top: 1px solid var(--line); }
+.bf > li:last-child { border-bottom: 1px solid var(--line); }
+.bf-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(26px, 4vw, 66px); align-items: start; }
+/* No evidence, no second column: the block runs at the reading measure
+   and the page breathes differently for a beat. */
+.bf-solo .bf-grid { grid-template-columns: minmax(0, 1fr); max-width: 74ch; }
+.bf-n { font-family: var(--font-display); font-size: var(--fs-small); color: var(--coral-deep);
+  line-height: 1.4; letter-spacing: 0.04em; }
+.bf-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2;
+  letter-spacing: -0.014em; margin: 6px 0 clamp(14px, 1.6vw, 18px); max-width: 24ch; }
+.bf-body p { font-size: var(--fs-body); line-height: 1.66; color: var(--body); max-width: 62ch; }
+.bf-body p + p { margin-top: 1em; }
+.bf-body p strong { color: var(--ink); font-weight: 600; }
+/* Reverse every second block that has a right column, so the evidence
+   does not stack down one edge of the page. */
+.bf-flip .bf-grid > :first-child { order: 2; }
+.bf-flip .bf-grid > :last-child { order: 1; }
 
-/* The editorial descriptions follow the diagram. A hairline list, not
-   five cards: the card grid was the thing Amber called generic, and §8
-   of the system says a list of short facts is not a card. */
-.ec-ws { list-style: none; margin: clamp(30px, 3.4vw, 46px) 0 0; padding: 0; counter-reset: wc; }
-.ec-ws li { counter-increment: wc; display: grid;
-  grid-template-columns: 3.2rem minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 0 clamp(16px, 2.4vw, 40px); padding: clamp(22px, 2.4vw, 30px) 0;
-  border-top: 1px solid var(--line); align-items: start; }
-.ec-ws li:last-child { border-bottom: 1px solid var(--line); }
-.ec-ws li::before { content: counter(wc, decimal-leading-zero); font-family: var(--font-display);
-  font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1.3; }
-.ec-ws h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
-  line-height: 1.22; letter-spacing: -0.012em; margin: 0; }
-.ec-ws p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+/* A figure that belongs to the area, at a quieter grade than the three
+   at the top of the page: this is support for a paragraph, not a
+   headline. */
+.bf-stat { border-left: 2px solid var(--peach); padding-left: clamp(16px, 1.8vw, 22px); }
+.bf-stat + .bf-stat { margin-top: clamp(18px, 2vw, 26px); border-left-color: var(--lavender); }
+.bf-stat b { display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(32px, 3.4vw, 46px); line-height: 0.95; letter-spacing: -0.035em; color: var(--ink); }
+.bf-stat span { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.45;
+  color: var(--ink); max-width: 26ch; }
+.bf-stat em { display: block; margin-top: 6px; font-size: var(--fs-eyebrow); line-height: 1.45;
+  color: var(--muted); font-style: normal; }
+
+/* The one real artifact on this page. */
+.bf-art { margin: 0; }
+.bf-art a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--bg-raised); transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
+.bf-art a:hover { transform: translateY(-2px); border-color: rgba(46, 42, 39, 0.22); }
+.bf-art img { display: block; width: 100%; height: auto; }
+.bf-art figcaption { margin-top: 12px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
+.bf-link { margin: clamp(16px, 1.8vw, 22px) 0 0; }
+.bf-link a { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  color: var(--coral-deep); text-decoration: none;
+  background-image: linear-gradient(var(--coral-deep), var(--coral-deep));
+  background-repeat: no-repeat; background-size: 100% 1px; background-position: 0 100%;
+  transition: background-size 0.2s var(--ease); }
+.bf-link a:hover { background-size: 100% 2px; }
+/* the arrow is in the markup, not a CSS escape: inside a Python
+   literal "\\2192" is read as octal and came out as rubbish. */
 
 /* ---- before and after, as two labelled columns ---- */
 .ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 18px);
@@ -1104,13 +1102,9 @@ C2_CSS += '''
 }
 @media (max-width: 860px) {
   .ec-slabs, .ec-ba { grid-template-columns: 1fr; }
-  .om-base { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .om-join { display: none; }
-  .om-base { margin-top: 18px; }
-  .ec-ws li { grid-template-columns: 2.4rem minmax(0, 1fr); }
-  .ec-ws p { grid-column: 2; margin-top: 8px; }
+  .bf-grid { grid-template-columns: 1fr; gap: 24px; }
+  .bf-flip .bf-grid > :first-child, .bf-flip .bf-grid > :last-child { order: 0; }
 }
-@media (max-width: 560px) { .om-base { grid-template-columns: 1fr; } }
 '''
 
 
@@ -1143,6 +1137,37 @@ C2_NAV = [('outcomes', 'Outcomes'), ('context', 'The context'), ('role', 'Leader
           ('model', 'The operating model'), ('changed', 'What changed')]
 
 
+ART = '          <figure class="bf-art">\n            <a class="art-open" href="/business-intelligence-demo.mp4"\n               data-caption="%s" data-poster="/business-intelligence-poster.webp">\n              <img src="/business-intelligence-poster.webp"\n                   alt="A screen from the marketing intelligence application."\n                   width="1280" height="720" loading="lazy" decoding="async">\n            </a>\n            <figcaption>%s</figcaption>\n          </figure>'
+
+ITEM = '        <li class="bf-item%s%s">\n          <div class="bf-grid">\n            <div>\n              <p class="bf-n">%s</p>\n              <h3 class="bf-h">%s</h3>\n              <div class="bf-body">\n%s\n              </div>\n            </div>\n%s\n          </div>\n        </li>'
+
+
+def build_item(a, i):
+    """One area of "Building the function".
+
+    The right column exists only when there is something true to put in
+    it. Three of the five have evidence; two do not, and they say so by
+    being a single wide column rather than by being padded out with a
+    graphic. That asymmetry IS the alternating rhythm.
+    """
+    body = '\n'.join('                <p>%s</p>' % p for p in a['body'])
+    ev = ''
+    if a.get('art'):
+        ev = ART % (ART_CAPTION, ART_CAPTION)
+    elif a.get('stat'):
+        ev = '          <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % a['stat']
+    elif a.get('pair'):
+        ev = '\n'.join(
+            '          <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % row
+            for row in a['pair'])
+    if a.get('link'):
+        ev += ('\n          <p class="bf-link"><a href="%s">%s<span aria-hidden="true">&nbsp;&rarr;</span></a></p>' % a['link'])
+    solo = '' if ev else ' bf-solo'
+    flip = ' bf-flip' if ev and i % 2 == 0 else ''
+    right = ('        <div>\n%s\n        </div>' % ev) if ev else ''
+    return ITEM % (solo, flip, a['n'], a['h'], body, right)
+
+
 def direction_c2():
     slabs = '\n'.join(
         '        <div class="ec-slab"><span class="ec-n">%s</span><span class="ec-w">%s</span>'
@@ -1150,12 +1175,7 @@ def direction_c2():
     lead = RESULTS[0]
     pmeta = '\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % kv for kv in HERO_META)
     nav = '\n'.join('          <li><a href="#%s">%s</a></li>' % n for n in C2_NAV)
-    pills = '\n'.join('            <li>%s</li>' % a for a in FUNCTION_AREAS)
-    # Explicit short labels. Deriving them from the headings produced a
-    # lowercase "operating model", because the split ran before the
-    # strip. Five labels is not worth a string trick.
-    base = '\n'.join('          <li><span>%s</span></li>' % lab for lab in OM_LABELS)
-    ws = '\n'.join('        <li><h3>%s</h3><p>%s</p></li>' % (h, b) for h, b in WORK)
+    build = '\n'.join(build_item(a, i) for i, a in enumerate(BUILD))
     was = '\n'.join('            <li>%s</li>' % r[0] for r in BA)
     now = '\n'.join('            <li>%s</li>' % r[1] for r in BA)
     spine = '\n'.join('          <li><span class="ec-sp-when">%s</span><span class="ec-sp-t">%s</span>'
@@ -1232,24 +1252,10 @@ def direction_c2():
     </section>
 
     <section class="ec-sec" id="model">
-      <p class="ec-kicker">The operating model</p>
-      <h2 class="ec-h2">The function on top, and what holds it up</h2>
-      <figure class="om">
-        <div class="om-fn">
-          <p class="om-lab">The function, day to day</p>
-          <ul class="om-pills">
-%(pills)s
-          </ul>
-        </div>
-        <div class="om-join" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-        <ol class="om-base">
-%(base)s
-        </ol>
-        <figcaption class="om-cap">%(evnote)s</figcaption>
-      </figure>
-
-      <ol class="ec-ws">
-%(ws)s
+      <p class="ec-kicker">What I built</p>
+      <h2 class="ec-h2">Building the function</h2>
+      <ol class="bf">
+%(build)s
       </ol>
     </section>
 
@@ -1286,11 +1292,89 @@ def direction_c2():
 %(cta)s
 ''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, role_title=HERO_ROLE, pmeta=pmeta, nav=nav,
            ln=lead[0], lw=lead[1], lwhen=lead[2], slabs=slabs, note=RESULTS_NOTE,
-           insight=INSIGHT, insight_body=insight, role=role, spine=spine, pills=pills,
-           base=base, evnote=EVIDENCE_NOTE, ws=ws, extra=EXTRA, close=CLOSE,
-           was=was, now=now, rel=rel, cta=cta)
+           insight=INSIGHT, insight_body=insight, role=role, spine=spine, build=build,
+           extra=EXTRA, close=CLOSE, was=was, now=now, rel=rel, cta=cta)
     page('concept-c2', 'Concept C, second iteration',
          'Concept C &middot; iteration 2', C2_CSS, body)
+
+
+
+
+# ================================================== "Building the function"
+# Amber, 2026-12-10: "Reconsider the operating model section entirely. I am
+# not convinced that the current graphic adds meaningful value. The
+# combination of competency tags, five supporting workstreams and
+# subsequent detailed workstream descriptions creates unnecessary
+# repetition... The section should demonstrate what I built, led and
+# established rather than explain a theoretical marketing operating model."
+#
+# The diagram is gone and so are the three passes at the same list. Five
+# areas, each stated once, in her own framing.
+#
+# EVIDENCE APPEARS ONLY WHERE IT EXISTS. One real asset applies to this
+# engagement: the marketing intelligence application, which is hers and
+# already carries its own mock-up disclosure on /projects/business-
+# intelligence. Two more areas carry approved figures. Two carry nothing,
+# and are text, because the brief says do not fabricate work samples or
+# introduce generic graphics to fill space. That asymmetry is the
+# alternating rhythm rather than a gap in it.
+
+BUILD = [
+    dict(
+        n='01', h='Business strategy and investment planning',
+        body=['<strong>Start from the business plan, not the marketing plan.</strong> The first question '
+              'was where the company intended to be, and what it would need from marketing to get there. '
+              'The marketing plan came second, and it was shorter for it.',
+              'I direct the annual marketing budget, including resource allocation, forecasting and '
+              'scenario-based financial planning. The budget is argued in the same language as every '
+              'other commercial case, which matters more than it sounds: <strong>marketing budgets get '
+              'cut when nobody outside marketing can explain them.</strong>'],
+        stat=('30%', 'forecast year-over-year reduction in professional services spending',
+              '2026 forecast'),
+    ),
+    dict(
+        n='02', h='Marketing intelligence and application development',
+        body=['One place to read performance, with the age of every figure visible, so a quarter can be '
+              'set against the same quarter two years back.',
+              'I started from the decisions rather than from the data, then <strong>designed and built the '
+              'application myself, a feature at a time.</strong> It supports historical benchmarking, '
+              'attribution analysis and investment decisions.'],
+        art=True,
+        link=('/projects/business-intelligence', 'Read the case study on the application'),
+    ),
+    dict(
+        n='03', h='Organizational design and people development',
+        body=['I drew the roles the function would need at the next stage, then worked out which of them '
+              'existed, which could be grown into, and which had to be brought in. <strong>It is tempting '
+              'to hire for the work in front of you instead.</strong>',
+              'The function was rebuilt that way, designing the roles and developing the talent inside the '
+              'budget that already existed rather than against a case for a bigger one.'],
+    ),
+    dict(
+        n='04', h='Marketing operations and infrastructure',
+        body=['How the work actually moves: who decides, what gets written down, and what the team can '
+              'hand on without a meeting.',
+              '<strong>A function that only runs when a particular person is in the room has a ceiling.</strong> '
+              'The operating model is what takes that ceiling off, and it is the piece a team has to help '
+              'shape or it does not survive contact with a busy quarter.'],
+    ),
+    dict(
+        n='05', h='Commercial strategy and execution',
+        body=['Full-funnel demand generation, brand positioning, product launches, website strategy and the '
+              'CRM work underneath all of it.',
+              'With Sales, <strong>targeted account-based campaigns and outbound sequences</strong>, aimed at '
+              'new customer acquisition and at cross-sell and upsell into the existing base. Those three '
+              'motions start from different places and close on different timelines, and running them as one '
+              'program is how marketing reports a healthy number Sales does not recognize.'],
+        pair=[('80%', 'of new customers sourced by marketing', '2026 to date'),
+              ('80% / 50%', 'more paid search conversions, at half the cost per conversion', '')],
+        link=('/projects/demand-generation-to-revenue', 'Read the case study on connecting demand generation to revenue'),
+    ),
+]
+
+ART_CAPTION = ('An illustrative mock-up of the marketing intelligence application. The company, the '
+               'screens and the figures in it are invented, and no part of it reproduces the original, '
+               'which was built inside an employer and is owned by them.')
 
 
 def main():
