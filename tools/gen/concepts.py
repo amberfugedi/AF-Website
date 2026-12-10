@@ -971,9 +971,11 @@ C2_CSS = '''
   gap: clamp(12px, 1.4vw, 18px); }
 .ec-slab { border-radius: var(--radius); border: 1px solid var(--line);
   padding: clamp(22px, 2.6vw, 36px); }
-.ec-slab:nth-child(1) { background: rgba(252, 228, 196, 0.5); }
-.ec-slab:nth-child(2) { background: rgba(251, 213, 228, 0.46); }
-.ec-slab:nth-child(3) { background: rgba(217, 239, 211, 0.5); }
+/* One treatment. Three different pastels on three peer figures read as
+   a code for something, and there is nothing being coded. The white
+   card matches the 421% card in the hero, so all four figures are one
+   family. (Amber, 2026-12-10) */
+.ec-slab { background: var(--bg-raised); }
 .ec-n { display: block; font-family: var(--font-display); font-weight: 600;
   font-size: clamp(38px, 4.2vw, 58px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
 .ec-w { display: block; margin-top: 14px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink);
@@ -1073,6 +1075,24 @@ C2_CSS += '''
   transition: background-size 0.2s var(--ease); }
 .bf-link a:hover { background-size: 100% 2px; }
 
+
+/* ---- Section bands ----
+   Amber: "I'm wondering if we should have the background on some
+   sections a diff color or have a background to break up the long page.
+   You have the habit of not having anything break up the content
+   sections." She is right, and it is a habit: the page ran cream from
+   the hero to the footer with nothing but hairlines between sections.
+   The band is the translucent white seam the site already uses for
+   .bridge and used to use for the outcome band, so it is not a new
+   colour, and §7 of the system is explicit that the goal is deliberate
+   rhythm rather than mechanical alternation. Two bands, on the two
+   longest sections, which is where a reader most needs to be told that
+   something has changed. */
+.ec-band { background: rgba(255, 255, 255, 0.45); }
+.ec-band + .ec-plain, .ec-plain + .ec-band { }
+.ec-band .ec-sec { padding-top: clamp(50px, 6vw, 88px); }
+.ec-band > .ec-wrap { padding-bottom: clamp(50px, 6vw, 88px); }
+
 /* ---- before and after, as two labelled columns ---- */
 .ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 18px);
   margin: clamp(26px, 3vw, 40px) 0 0; }
@@ -1132,7 +1152,10 @@ C2_NAV = [('outcomes', 'Outcomes'), ('context', 'The context'), ('role', 'Leader
           ('model', 'The operating model'), ('changed', 'What changed')]
 
 
-ART = '            <figure class="bf-art">\n              <a class="art-open" href="/business-intelligence-demo.mp4"\n                 data-caption="%s" data-poster="/business-intelligence-poster.webp">\n                <img src="/business-intelligence-poster.webp"\n                     alt="A screen from the marketing intelligence application."\n                     width="1280" height="720" loading="lazy" decoding="async">\n              </a>\n              <figcaption>%s</figcaption>\n            </figure>'
+ART = ('            <p class="art-cta"><a class="btn btn-outline art-open"\n'
+       '               href="/business-intelligence-demo.mp4"\n'
+       '               data-caption="%s"\n'
+       '               data-poster="/business-intelligence-poster.webp">See the application</a></p>')
 
 ITEM = ('        <li>\n'
         '          <h3 class="bf-h">%s</h3>\n'
@@ -1153,7 +1176,7 @@ def build_item(a, i):
     body = '\n'.join('            <p>%s</p>' % p for p in a['body'])
     ev = ''
     if a.get('art'):
-        ev = ART % (ART_CAPTION, ART_CAPTION)
+        ev = ART % ART_CAPTION
     elif a.get('stat'):
         ev = '            <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % a['stat']
     elif a.get('pair'):
@@ -1240,6 +1263,10 @@ def direction_c2():
       </div>
     </section>
 
+  </div>
+
+  <div class="ec-band">
+   <div class="ec-wrap">
     <section class="ec-sec" id="role">
       <p class="ec-kicker">Leadership</p>
       <h2 class="ec-h2">Evolving the marketing function</h2>
@@ -1253,6 +1280,11 @@ def direction_c2():
       </div>
     </section>
 
+   </div>
+  </div>
+
+  <div class="ec-wrap">
+
     <section class="ec-sec" id="model">
       <p class="ec-kicker">What I built</p>
       <h2 class="ec-h2">Building the function</h2>
@@ -1261,6 +1293,10 @@ def direction_c2():
       </ol>
     </section>
 
+  </div>
+
+  <div class="ec-band">
+   <div class="ec-wrap">
     <section class="ec-sec" id="changed">
       <div class="ec-split">
         <div>
@@ -1287,7 +1323,7 @@ def direction_c2():
         </div>
       </div>
     </section>
-
+   </div>
   </div>
 
 %(rel)s
