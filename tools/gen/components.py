@@ -435,6 +435,13 @@ CSS = '''
   font-variant-numeric: tabular-nums; font-size: var(--fs-h3); line-height: 1;
   letter-spacing: -0.02em; display: block; margin-bottom: 5px; }
 .kit-wc .kit-app { margin-top: 18px; }
+/* The figures inside a tinted card: the warm card reads as a surface
+   on the tint, and it is what gives the commercial block enough
+   content to sit level with the application block beside it. */
+.kit-wc .kit-pair-in { margin-top: 20px; background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(46, 42, 39, 0.14); }
+.kit-wc .kit-pair-in > div + div { border-top-color: rgba(46, 42, 39, 0.14); }
+.kit-wc .kit-pair-in .kit-pair-n { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); }
 
 @media (max-width: 1000px) {
   .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -726,8 +733,11 @@ GRID_AREAS = [
          h='Commercial strategy and execution', body=COMM_BODY,
          link=('/projects/demand-generation-to-revenue',
                'Read the case study on connecting demand generation to revenue'),
-         out=('2026 to date', '80%', 'of new customers sourced by marketing, with paid search '
-              'conversions up 80% at half the cost per conversion')),
+         # The two figures as a pair rather than crammed into one line.
+         # They are also what fills this card: its neighbour carries the
+         # application still, so without them the sage block opened a
+         # hole between the copy and the link.
+         pair=True),
     dict(n='01', tag='', wide=False, tint='', h=PILLARS[0][1], body=[PILLARS[0][2], PILLARS[0][3]]),
     dict(n='03', tag='', wide=False, tint='', h=PILLARS[1][1], body=[PILLARS[1][2], PILLARS[1][3]]),
     dict(n='04', tag='', wide=False, tint='', h=PILLARS[2][1], body=[PILLARS[2][2], PILLARS[2][3]]),
@@ -747,6 +757,13 @@ def work_grid():
         extra = ''
         if a.get('art'):
             extra += '\n' + app_preview()
+        if a.get('pair'):
+            rows = '\n'.join('''            <div>
+              <span class="kit-pair-n">%s</span>
+              <span class="kit-pair-w">%s%s</span>
+            </div>''' % (n, w, '<span>%s</span>' % when if when else '')
+                             for n, w, when in COMM_FIGS)
+            extra += '\n          <div class="kit-pair kit-pair-in">\n%s\n          </div>' % rows
         if a.get('link'):
             extra += '\n          <a class="kit-wc-link" href="%s">%s</a>' % a['link']
         out = ''

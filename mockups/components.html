@@ -315,6 +315,13 @@ main section { padding: 0; }
   font-variant-numeric: tabular-nums; font-size: var(--fs-h3); line-height: 1;
   letter-spacing: -0.02em; display: block; margin-bottom: 5px; }
 .kit-wc .kit-app { margin-top: 18px; }
+/* The figures inside a tinted card: the warm card reads as a surface
+   on the tint, and it is what gives the commercial block enough
+   content to sit level with the application block beside it. */
+.kit-wc .kit-pair-in { margin-top: 20px; background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(46, 42, 39, 0.14); }
+.kit-wc .kit-pair-in > div + div { border-top-color: rgba(46, 42, 39, 0.14); }
+.kit-wc .kit-pair-in .kit-pair-n { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); }
 
 @media (max-width: 1000px) {
   .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -935,8 +942,17 @@ main section { padding: 0; }
             <p>Full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it.</p>
             <p>With Sales, <strong>targeted account-based campaigns and outbound sequences</strong> aimed at new customer acquisition and at cross-sell and upsell into the existing base. Those three motions start from different places and close on different timelines, and running them as one program is how marketing reports a healthy number Sales does not recognize.</p>
           </div>
+          <div class="kit-pair kit-pair-in">
+            <div>
+              <span class="kit-pair-n">80%</span>
+              <span class="kit-pair-w">of new customers sourced by marketing<span>2026 to date</span></span>
+            </div>
+            <div>
+              <span class="kit-pair-n">80% / 50%</span>
+              <span class="kit-pair-w">more paid search conversions, at half the cost per conversion</span>
+            </div>
+          </div>
           <a class="kit-wc-link" href="/projects/demand-generation-to-revenue">Read the case study on connecting demand generation to revenue</a>
-          <p class="kit-wc-out"><span>2026 to date</span><b>80%</b>of new customers sourced by marketing, with paid search conversions up 80% at half the cost per conversion</p>
         </article>
         <article class="kit-wc" id="area-01">
           <div class="kit-wc-top"><span class="kit-wc-n">01</span></div>
