@@ -1,0 +1,797 @@
+"""Three creative directions for the flagship case study.
+
+Amber's brief, 2026-12-10: "Before redesigning every case study, create
+three distinctly different visual concepts using the flagship marketing
+leadership case study. Direction A: Premium editorial portfolio.
+Direction B: Boutique strategy consulting. Direction C: Contemporary
+executive personal brand. Create actual rendered prototypes, not just
+written descriptions. Do not prematurely combine the three concepts."
+
+THE CONTENT IS DEFINED ONCE, BELOW, AND ALL THREE RENDER FROM IT. That
+is deliberate: the brief also says "do not rewrite the case study
+content as part of the visual audit", so the only variable between the
+three files is composition. Every word is the live page's, and no
+figure is invented.
+
+Output goes to mockups/, which _redirects forces to 404 and robots.txt
+disallows, so none of this is reachable on the live site. Nothing is
+deployed until Amber picks a direction.
+
+Run from tools/gen/.
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shell
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, 'mockups')
+
+# ---------------------------------------------------------------- content
+
+EYEBROW = 'Marketing leadership &amp; growth'
+H1 = 'Building a marketing function for its next stage of growth'
+DECK = ('A marketing team can be good at its work and still be built for the size the business '
+        'used to be. This is the part underneath the campaigns: the roles, the operating model, '
+        'the way performance is read, and the investment behind all of it.')
+
+META = [('Context', 'Senior in-house marketing leadership'),
+        ('Role', 'Owner of the marketing function'),
+        ('Progression', 'Promoted twice in just over two years, to ownership of the whole function'),
+        ('Focus', 'Organizational design, operating model, marketing intelligence, investment planning')]
+
+# The progression, from Amber's resume. Titles only, no employer: this is
+# the anonymous page and it carries the approved figures.
+LADDER = [('Dec 2023', 'Director of Demand Generation', 'Acquisition strategy, pipeline generation and marketing performance.'),
+          ('2025', 'Director of Growth Marketing &amp; Enablement', 'The brief widens from demand generation to the function around it.'),
+          ('2026', 'Vice President, Growth Marketing &amp; Enablement', 'Ownership of the whole function, and a seat on the Executive Leadership Team.')]
+
+RESULTS = [('421%', 'year-over-year growth in marketing-sourced new customer bookings',
+            'through October 15, 2026, against the equivalent 2025 period'),
+           ('2.6x', 'median marketing-sourced new customer booking value', '2025 to 2026'),
+           ('119%', 'more organic MQLs', '2025'),
+           ('30%', 'forecast year-over-year reduction in professional services spending', '2026 forecast')]
+RESULTS_NOTE = ('Selected marketing performance and investment outcomes. The results came from the '
+                'whole team and the wider business working toward the same targets.')
+
+INSIGHT = ('A growing business outgrows the shape its marketing was built for, and it usually '
+           'happens while the campaigns are <em>still working.</em>')
+INSIGHT_BODY = [
+    'What lags is the structure underneath: roles drawn for an earlier size of company, operating '
+    'knowledge living in individual heads, and a record of what has been spent and what it returned '
+    'sitting in several places at once.',
+    'None of that is a failure. It is what happens when a function keeps delivering while the business '
+    'around it changes shape. <strong>The question is never how to fix marketing.</strong> It is what '
+    'marketing needs to become so the next stage of growth does not have to wait for it.']
+
+ROLE_BODY = [
+    'I joined in December 2023 as Director of Demand Generation, initially focused on acquisition '
+    'strategy, pipeline generation and marketing performance.',
+    'As the organization evolved, my responsibilities expanded to encompass the broader marketing '
+    'function. This required reevaluating how the team was structured, how resources were allocated, '
+    'how performance was measured and how marketing supported the company&#8217;s commercial objectives.',
+    '<strong>The challenge was not simply to produce more marketing. It was to build a function capable '
+    'of supporting the business through changing priorities and resource constraints.</strong>',
+    'That meant balancing immediate revenue needs with longer-term investments in people, processes, '
+    'technology and marketing infrastructure.']
+
+WORK = [('Marketing strategy and business alignment',
+         '<strong>Start from the business plan, not the marketing plan.</strong> The first question was '
+         'where the company intended to be, and what it would need from marketing to get there. The '
+         'marketing plan came second, and it was shorter for it.'),
+        ('Organizational design and team development',
+         'I drew the roles the function would need at the next stage, then worked out which of them '
+         'existed, which could be grown into, and which had to be brought in. It is tempting to hire for '
+         'the work in front of you instead.'),
+        ('The operating model',
+         'How the work actually moves: who decides, what gets written down, and what the team can hand on '
+         'without a meeting. A function that only runs when a particular person is in the room has a '
+         'ceiling.'),
+        ('Marketing intelligence',
+         'One place to read performance, with the age of every figure visible, so a quarter can be set '
+         'against the same quarter two years back.'),
+        ('Investment planning',
+         'The budget argued in the same language as every other commercial case. That matters more than '
+         'it sounds: marketing budgets get cut when nobody outside marketing can explain them.')]
+
+BA = [('Roles drawn for an earlier size of company', 'Roles drawn for the stage the business is heading into'),
+      ('Operating knowledge living in individual heads', 'One operating model the team helped shape and can hand on'),
+      ('A record of spend and return sitting in several places', 'Performance in one place, with the age of every figure visible'),
+      ('A marketing plan written first', 'A marketing plan written from the business plan, and shorter for it'),
+      ('Investment argued case by case', 'An investment case in the same language as every other commercial one')]
+
+EXTRA = ('Two things sit behind those figures and are worth separating out. <strong>Marketing programs '
+         'sourced 80% of new customers in 2026 to date</strong>, which is the number that decides whether '
+         'a marketing function is a cost centre or a commercial one. And in paid search, <strong>conversions '
+         'rose 80% while cost per conversion came down 50%</strong>, which is the same budget doing roughly '
+         'four times the work.')
+
+CLOSE = ('I used to measure a year by what marketing produced. I measure it now by what the function '
+         'can carry without me in the room.')
+
+NOTE = ('A concept, not a live page. Same words and same figures as '
+        '<a href="/projects/marketing-function-next-stage">the real case study</a>; only the composition differs.')
+
+
+# ---------------------------------------------------------------- shell
+
+PAGE = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.cx-flag {{ background: var(--ink); color: var(--bg); margin: 0;
+  font-family: var(--font-body); font-size: 13px; line-height: 1.5; padding: 10px 20px; text-align: center; }}
+.cx-flag a {{ color: var(--butter, #FCE4C4); }}
+.cx-flag strong {{ letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; }}
+main {{ padding-bottom: 60px; }}
+/* styles.css carries a global `section {{ padding: 104px 0 }}`. Each
+   concept owns its own vertical rhythm, so it is reset here rather than
+   fought with in three places. */
+main section {{ padding: 0; }}
+{css}
+</style>
+</head>
+<body class="{bodycls}">
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="cx-flag"><strong>{label}</strong> {note}</p>
+{nav}
+<main id="main">
+{body}
+</main>
+{foot}
+<script src="/main.js" defer></script>
+</body>
+</html>
+'''
+
+
+def page(slug, title, label, css, body, bodycls=''):
+    nav, foot = shell.blocks()
+    html = PAGE.format(title=title, css=css, body=body, nav=nav, foot=foot,
+                       label=label, note=NOTE, bodycls=bodycls)
+    path = os.path.join(OUT, slug + '.html')
+    open(path, 'w').write(html)
+    print('wrote %s  %d chars' % (path, len(html)))
+
+
+def meta_dl(cls=''):
+    rows = '\n'.join('      <div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in META)
+    return '    <dl class="%s">\n%s\n    </dl>' % (cls, rows)
+
+
+# ============================================================ DIRECTION A
+# Premium editorial portfolio. A long-read feature: one enormous opening
+# statement, a narrow reading measure with figures breaking out wider,
+# and numbers set as editorial furniture rather than as cards. The
+# argument of this direction is that the writing is the strongest asset
+# on the page, so the design should get out of its way and frame it.
+
+A_CSS = '''
+.ea-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); }
+.ea-hero { padding: clamp(80px, 9vw, 150px) 0 clamp(44px, 5vw, 72px); }
+.ea-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral-deep); line-height: 1.5; }
+.ea-h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(42px, 6.4vw, 88px);
+  line-height: 1.02; letter-spacing: -0.03em; margin: clamp(18px, 2vw, 28px) 0 0; max-width: 16ch; }
+.ea-deck { font-size: var(--fs-h4); line-height: 1.5; color: var(--body); max-width: 46ch;
+  margin: clamp(24px, 3vw, 38px) 0 0; }
+.ea-byline { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: clamp(34px, 4vw, 52px) 0 0;
+  padding-top: 20px; border-top: 1px solid var(--line); }
+.ea-byline div { display: flex; gap: 8px; align-items: baseline; }
+.ea-byline dt { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ea-byline dd { margin: 0; font-size: var(--fs-small); color: var(--ink); line-height: 1.5; max-width: 34ch; }
+
+/* By the numbers, as a magazine sets it: rules, not boxes. */
+.ea-scores { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  padding: clamp(26px, 3vw, 38px) 0; margin: clamp(44px, 5vw, 72px) 0 0; }
+.ea-scores-h { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  margin-bottom: clamp(20px, 2.4vw, 30px); }
+.ea-scores ul { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 40px); }
+.ea-scores li + li { border-left: 1px solid var(--line); padding-left: clamp(20px, 2.6vw, 40px); }
+.ea-n { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(38px, 4.4vw, 62px); line-height: 0.95; letter-spacing: -0.035em; color: var(--ink); }
+.ea-w { display: block; margin-top: 14px; font-size: var(--fs-body); line-height: 1.45; color: var(--ink); }
+.ea-when { display: block; margin-top: 7px; font-size: var(--fs-eyebrow); line-height: 1.45; color: var(--muted); }
+.ea-note { margin: clamp(20px, 2.4vw, 28px) 0 0; font-size: var(--fs-eyebrow); color: var(--muted);
+  line-height: 1.5; max-width: 72ch; }
+
+/* The reading column. Narrow on purpose: 62ch, not the 140 characters
+   the live page runs at 1440. Figures break out of it. */
+.ea-read { max-width: 62ch; margin: 0; }
+.ea-sec { padding: clamp(54px, 6vw, 88px) 0 0; }
+.ea-kicker { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ea-h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.1; letter-spacing: -0.02em; margin: 10px 0 clamp(20px, 2.2vw, 28px); max-width: 22ch; }
+.ea-read p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); }
+.ea-read p + p { margin-top: 1.1em; }
+.ea-read p strong { color: var(--ink); font-weight: 600; }
+
+/* The opening statement, set as a spread rather than a heading. */
+.ea-state { padding: clamp(60px, 7vw, 104px) 0 0; }
+.ea-state p { font-family: var(--font-display); font-weight: 400; font-size: clamp(27px, 3.4vw, 46px);
+  line-height: 1.18; letter-spacing: -0.02em; color: var(--ink); max-width: 20ch; margin: 0; }
+.ea-state em { font-style: italic; color: var(--coral-deep); }
+
+/* Workstreams as an editorial list: numeral in the margin, no cards. */
+.ea-ws { list-style: none; margin: clamp(28px, 3vw, 40px) 0 0; padding: 0; counter-reset: ea; }
+.ea-ws > li { counter-increment: ea; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0 clamp(16px, 2vw, 28px); padding: clamp(24px, 2.6vw, 32px) 0; border-top: 1px solid var(--line); }
+.ea-ws > li:last-child { border-bottom: 1px solid var(--line); }
+.ea-ws > li::before { content: counter(ea, decimal-leading-zero); font-family: var(--font-display);
+  font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1.3; grid-row: 1 / span 2; }
+.ea-ws h3 { grid-column: 2; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3);
+  line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 8px; }
+.ea-ws p { grid-column: 2; font-size: var(--fs-body); line-height: 1.6; color: var(--body); margin: 0;
+  max-width: 58ch; }
+
+/* The ladder, as a horizontal rule with three stops. */
+.ea-ladder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 36px); margin: clamp(28px, 3vw, 40px) 0 0; }
+.ea-ladder li { list-style: none; padding-top: 20px; border-top: 2px solid var(--lavender); }
+.ea-ladder li:nth-child(2) { border-top-color: var(--peach); }
+.ea-ladder li:nth-child(3) { border-top-color: var(--coral); }
+.ea-when-s { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ea-title { display: block; font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.25;
+  color: var(--ink); margin: 8px 0 8px; }
+.ea-ladder p { font-size: var(--fs-small); line-height: 1.55; color: var(--body); margin: 0; }
+
+/* Before and after, as a two-column editorial table. */
+.ea-ba { margin: clamp(28px, 3vw, 40px) 0 0; border-top: 2px solid var(--ink); }
+.ea-ba-h { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); padding: 14px 0; }
+.ea-ba-h span { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ea-ba-h span:last-child { color: var(--coral-deep); }
+.ea-ba ul { list-style: none; margin: 0; padding: 0; }
+.ea-ba li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px);
+  padding: clamp(16px, 1.8vw, 22px) 0; border-top: 1px solid var(--line); font-size: var(--fs-body);
+  line-height: 1.5; }
+.ea-ba li span:first-child { color: var(--muted); }
+.ea-ba li span:last-child { color: var(--ink); }
+.ea-ba li:last-child { border-bottom: 1px solid var(--line); }
+
+.ea-pull { margin: clamp(60px, 7vw, 104px) 0 0; padding: clamp(34px, 4vw, 56px) 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ea-pull p { font-family: var(--font-display); font-weight: 400; font-style: italic;
+  font-size: clamp(24px, 2.8vw, 38px); line-height: 1.25; letter-spacing: -0.015em; color: var(--ink);
+  max-width: 24ch; margin: 0; }
+
+@media (max-width: 900px) {
+  .ea-scores ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .ea-scores li + li { border-left: 0; padding-left: 0; }
+  .ea-scores li:nth-child(n+3) { border-top: 1px solid var(--line); padding-top: 24px; }
+  .ea-ladder { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .ea-scores ul { grid-template-columns: 1fr; }
+  .ea-scores li + li { border-top: 1px solid var(--line); padding-top: 24px; }
+  .ea-ba-h, .ea-ba li { grid-template-columns: 1fr; gap: 6px; }
+  .ea-ws > li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+}
+'''
+
+
+def direction_a():
+    scores = '\n'.join(
+        '        <li><span class="ea-n">%s</span><span class="ea-w">%s</span>'
+        '<span class="ea-when">%s</span></li>' % r for r in RESULTS)
+    byline = '\n'.join('      <div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in META)
+    ws = '\n'.join('        <li><h3>%s</h3><p>%s</p></li>' % (h, b) for h, b in WORK)
+    ladder = '\n'.join('      <li><span class="ea-when-s">%s</span><span class="ea-title">%s</span>'
+                       '<p>%s</p></li>' % r for r in LADDER)
+    ba = '\n'.join('        <li><span>%s</span><span>%s</span></li>' % r for r in BA)
+    role = '\n'.join('        <p>%s</p>' % p for p in ROLE_BODY)
+    insight = '\n'.join('        <p>%s</p>' % p for p in INSIGHT_BODY)
+
+    body = '''
+  <article class="ea-wrap">
+
+    <header class="ea-hero">
+      <p class="ea-eyebrow">%(eyebrow)s</p>
+      <h1 class="ea-h1">%(h1)s</h1>
+      <p class="ea-deck">%(deck)s</p>
+      <dl class="ea-byline">
+%(byline)s
+      </dl>
+    </header>
+
+    <section class="ea-scores" aria-labelledby="ea-sc">
+      <p class="ea-scores-h" id="ea-sc">By the numbers</p>
+      <ul>
+%(scores)s
+      </ul>
+      <p class="ea-note">%(note)s</p>
+    </section>
+
+    <section class="ea-state">
+      <p>%(insight)s</p>
+    </section>
+
+    <section class="ea-sec">
+      <div class="ea-read">
+%(insight_body)s
+      </div>
+    </section>
+
+    <section class="ea-sec">
+      <p class="ea-kicker">The role</p>
+      <h2 class="ea-h2">Evolving the marketing function</h2>
+      <div class="ea-read">
+%(role)s
+      </div>
+      <ul class="ea-ladder">
+%(ladder)s
+      </ul>
+    </section>
+
+    <section class="ea-sec">
+      <p class="ea-kicker">The work</p>
+      <h2 class="ea-h2">Five workstreams, and what each one turned on</h2>
+      <ol class="ea-ws">
+%(ws)s
+      </ol>
+    </section>
+
+    <section class="ea-sec">
+      <p class="ea-kicker">What changed</p>
+      <h2 class="ea-h2">The starting point, and the direction</h2>
+      <div class="ea-read"><p>%(extra)s</p></div>
+      <div class="ea-ba">
+        <div class="ea-ba-h"><span>The starting point</span><span>The direction</span></div>
+        <ul>
+%(ba)s
+        </ul>
+      </div>
+    </section>
+
+    <section class="ea-pull">
+      <p>&#8220;%(close)s&#8221;</p>
+    </section>
+
+  </article>
+''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, byline=byline, scores=scores, note=RESULTS_NOTE,
+           insight=INSIGHT, insight_body=insight, role=role, ladder=ladder, ws=ws, ba=ba,
+           extra=EXTRA, close=CLOSE)
+    page('concept-a-editorial', 'Concept A: premium editorial portfolio',
+         'Concept A &middot; Premium editorial', A_CSS, body)
+
+
+# ============================================================ DIRECTION B
+# Boutique strategy consulting. A document rather than a feature: a
+# pinned contents rail, numbered sections, a summary panel at the top
+# that answers the whole engagement before the reader commits, and data
+# presented as data. The argument of this direction is that the audience
+# with the most buying power reads fastest and skims first, so the page
+# should be navigable and scannable before it is beautiful. Restrained
+# on colour: pastels appear only as rules.
+
+B_CSS = '''
+.eb-shell { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.eb-head { padding: clamp(60px, 6.5vw, 104px) 0 clamp(30px, 3.4vw, 44px); }
+.eb-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.eb-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 3.9vw, 54px);
+  line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 20ch; }
+.eb-deck { font-size: var(--fs-h4); line-height: 1.5; color: var(--body); max-width: 54ch; margin: 18px 0 0; }
+
+/* Engagement at a glance: the whole thing answered before the reader commits. */
+.eb-glance { border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px;
+  background: var(--bg-raised); padding: clamp(24px, 2.8vw, 36px); margin: clamp(30px, 3.4vw, 44px) 0 0; }
+.eb-glance-h { margin: 0; font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  margin-bottom: 18px; }
+.eb-glance dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px clamp(22px, 2.6vw, 36px); margin: 0; }
+.eb-glance dt { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.eb-glance dd { margin: 0; font-size: var(--fs-small); line-height: 1.55; color: var(--ink); }
+
+/* Data as data: aligned grid, period labels in a fixed column. */
+.eb-data { margin: clamp(26px, 3vw, 38px) 0 0; border: 1px solid var(--line); border-radius: 4px;
+  overflow: hidden; background: var(--bg-raised); }
+.eb-data-h { margin: 0; padding: 14px clamp(18px, 2vw, 26px); border-bottom: 1px solid var(--line);
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.5; background: rgba(46,42,39,0.02); }
+.eb-data ul { list-style: none; margin: 0; padding: 0; }
+.eb-data li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 15rem; gap: clamp(14px, 2vw, 28px);
+  align-items: baseline; padding: clamp(14px, 1.6vw, 20px) clamp(18px, 2vw, 26px);
+  border-top: 1px solid var(--line); }
+.eb-data li:first-child { border-top: 0; }
+.eb-bn { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--coral-deep); }
+.eb-bw { font-size: var(--fs-body); line-height: 1.5; color: var(--ink); }
+.eb-bwhen { font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
+.eb-foot { margin: 0; padding: 14px clamp(18px, 2vw, 26px); border-top: 1px solid var(--line);
+  font-size: var(--fs-eyebrow); color: var(--muted); line-height: 1.5; }
+
+/* The two-column body: a pinned contents rail and a document measure. */
+.eb-body { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: clamp(30px, 4vw, 72px);
+  padding: clamp(44px, 5vw, 76px) 0 0; align-items: start; }
+.eb-toc { position: sticky; top: 92px; }
+.eb-toc p { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.eb-toc ol { list-style: none; margin: 10px 0 0; padding: 0; counter-reset: tc; }
+.eb-toc li { counter-increment: tc; }
+.eb-toc a { display: grid; grid-template-columns: 2.1rem 1fr; gap: 4px; padding: 9px 0;
+  font-size: var(--fs-small); line-height: 1.4; color: var(--body); text-decoration: none;
+  border-bottom: 1px solid rgba(46,42,39,0.06); }
+.eb-toc a::before { content: counter(tc, decimal-leading-zero); font-family: var(--font-display);
+  color: var(--muted); }
+.eb-toc a:hover { color: var(--coral-deep); }
+
+.eb-sec { padding-bottom: clamp(40px, 4.6vw, 64px); }
+.eb-sec + .eb-sec { border-top: 1px solid var(--line); padding-top: clamp(40px, 4.6vw, 64px); }
+.eb-num { font-family: var(--font-display); font-size: var(--fs-small); color: var(--coral-deep);
+  letter-spacing: 0.04em; }
+.eb-h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.15;
+  letter-spacing: -0.015em; margin: 6px 0 clamp(16px, 1.8vw, 22px); max-width: 26ch; }
+.eb-sec p { font-size: var(--fs-body); line-height: 1.65; color: var(--body); max-width: 68ch; }
+.eb-sec p + p { margin-top: 1em; }
+.eb-sec p strong { color: var(--ink); font-weight: 600; }
+
+.eb-ws { list-style: none; margin: clamp(18px, 2vw, 26px) 0 0; padding: 0; counter-reset: wb; }
+.eb-ws li { counter-increment: wb; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+.eb-ws li:last-child { border-bottom: 1px solid var(--line); }
+.eb-ws li::before { content: counter(wb, decimal-leading-zero); font-family: var(--font-display);
+  font-size: var(--fs-body); color: var(--muted); grid-row: 1 / span 2; line-height: 1.5; }
+.eb-ws h3 { grid-column: 2; font-size: var(--fs-body); font-weight: 600; font-family: var(--font-body);
+  color: var(--ink); margin: 0 0 5px; line-height: 1.4; }
+.eb-ws p { grid-column: 2; margin: 0; max-width: 62ch; }
+
+.eb-ladder { list-style: none; margin: clamp(18px, 2vw, 26px) 0 0; padding: 0; }
+.eb-ladder li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 18px; padding: 16px 0;
+  border-top: 1px solid var(--line); align-items: baseline; }
+.eb-ladder li:last-child { border-bottom: 1px solid var(--line); }
+.eb-ld-when { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
+.eb-ld-t { font-size: var(--fs-body); font-weight: 600; color: var(--ink); line-height: 1.4; }
+.eb-ladder p { margin: 5px 0 0; font-size: var(--fs-small); }
+
+.eb-ba { margin: clamp(18px, 2vw, 26px) 0 0; }
+.eb-ba-h { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 36px); padding: 0 0 10px;
+  border-bottom: 1px solid var(--ink); }
+.eb-ba-h span { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.eb-ba ul { list-style: none; margin: 0; padding: 0; }
+.eb-ba li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 36px);
+  padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.5; }
+.eb-ba li span:first-child { color: var(--muted); }
+.eb-ba li span:last-child { color: var(--ink); }
+
+.eb-close { margin: clamp(30px, 3.4vw, 46px) 0 0; padding: clamp(22px, 2.6vw, 32px);
+  border-left: 3px solid var(--coral); background: rgba(255,255,255,0.5); }
+.eb-close p { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.45;
+  color: var(--ink); margin: 0; max-width: 46ch; }
+
+@media (max-width: 960px) {
+  .eb-body { grid-template-columns: 1fr; gap: 26px; }
+  .eb-toc { position: static; }
+  .eb-toc ol { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .eb-toc a { border-bottom: 0; }
+  .eb-data li { grid-template-columns: 6rem minmax(0, 1fr); }
+  .eb-bwhen { grid-column: 2; }
+}
+@media (max-width: 620px) {
+  .eb-ba-h, .eb-ba li { grid-template-columns: 1fr; gap: 5px; }
+  .eb-ladder li { grid-template-columns: 1fr; gap: 4px; }
+}
+'''
+
+TOC = [('glance', 'Engagement summary'), ('context', 'Business context'), ('role', 'Role and scope'),
+       ('work', 'The workstreams'), ('changed', 'What changed'), ('outcomes', 'Outcomes')]
+
+
+def direction_b():
+    glance = '\n'.join('          <div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in META)
+    data = '\n'.join('          <li><span class="eb-bn">%s</span><span class="eb-bw">%s</span>'
+                     '<span class="eb-bwhen">%s</span></li>' % r for r in RESULTS)
+    toc = '\n'.join('          <li><a href="#%s">%s</a></li>' % t for t in TOC)
+    ws = '\n'.join('            <li><h3>%s</h3><p>%s</p></li>' % (h, b) for h, b in WORK)
+    ladder = '\n'.join('            <li><span class="eb-ld-when">%s</span><div>'
+                       '<span class="eb-ld-t">%s</span><p>%s</p></div></li>' % r for r in LADDER)
+    ba = '\n'.join('              <li><span>%s</span><span>%s</span></li>' % r for r in BA)
+    role = '\n'.join('          <p>%s</p>' % p for p in ROLE_BODY)
+    insight = '\n'.join('          <p>%s</p>' % p for p in INSIGHT_BODY)
+
+    body = '''
+  <div class="eb-shell">
+
+    <header class="eb-head">
+      <p class="eb-eyebrow">%(eyebrow)s</p>
+      <h1 class="eb-h1">%(h1)s</h1>
+      <p class="eb-deck">%(deck)s</p>
+    </header>
+
+    <section class="eb-glance" id="glance" aria-labelledby="eb-g">
+      <p class="eb-glance-h" id="eb-g">Engagement summary</p>
+      <dl>
+%(glance)s
+      </dl>
+    </section>
+
+    <section class="eb-data" aria-labelledby="eb-d">
+      <p class="eb-data-h" id="eb-d">Selected outcomes</p>
+      <ul>
+%(data)s
+      </ul>
+      <p class="eb-foot">%(note)s</p>
+    </section>
+
+    <div class="eb-body">
+      <nav class="eb-toc" aria-label="Contents">
+        <p>Contents</p>
+        <ol>
+%(toc)s
+        </ol>
+      </nav>
+
+      <div>
+        <section class="eb-sec" id="context">
+          <p class="eb-num">01</p>
+          <h2 class="eb-h2">The business context</h2>
+%(insight_body)s
+        </section>
+
+        <section class="eb-sec" id="role">
+          <p class="eb-num">02</p>
+          <h2 class="eb-h2">Role and scope</h2>
+%(role)s
+          <ol class="eb-ladder">
+%(ladder)s
+          </ol>
+        </section>
+
+        <section class="eb-sec" id="work">
+          <p class="eb-num">03</p>
+          <h2 class="eb-h2">Five workstreams, and what each one turned on</h2>
+          <ol class="eb-ws">
+%(ws)s
+          </ol>
+        </section>
+
+        <section class="eb-sec" id="changed">
+          <p class="eb-num">04</p>
+          <h2 class="eb-h2">What changed</h2>
+          <div class="eb-ba">
+            <div class="eb-ba-h"><span>The starting point</span><span>The direction</span></div>
+            <ul>
+%(ba)s
+            </ul>
+          </div>
+        </section>
+
+        <section class="eb-sec" id="outcomes">
+          <p class="eb-num">05</p>
+          <h2 class="eb-h2">Outcomes, and what sits behind them</h2>
+          <p>%(extra)s</p>
+          <div class="eb-close"><p>&#8220;%(close)s&#8221;</p></div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, glance=glance, data=data, note=RESULTS_NOTE,
+           toc=toc, insight_body=insight, role=role, ladder=ladder, ws=ws, ba=ba,
+           extra=EXTRA, close=CLOSE)
+    page('concept-b-consulting', 'Concept B: boutique strategy consulting',
+         'Concept B &middot; Boutique consulting', B_CSS, body)
+
+
+# ============================================================ DIRECTION C
+# Contemporary executive personal brand. Her voice leads, the numbers are
+# large and confident, and the page moves through contained pastel panels
+# rather than down one column. The argument of this direction is that a
+# recruiter decides in eight seconds, so the biggest commercial facts and
+# the progression should be unmissable before any prose is read. The most
+# colour of the three, and the only one with a visual spine.
+
+C_CSS = '''
+.ec-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.ec-hero { padding: clamp(50px, 6vw, 92px) 0 0; }
+.ec-panel { border-radius: clamp(20px, 2.4vw, 32px); padding: clamp(34px, 4.4vw, 72px); }
+.ec-hero-panel { background: linear-gradient(135deg, rgba(218,212,245,0.5), rgba(252,228,196,0.42)); }
+.ec-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); line-height: 1.5; opacity: 0.7; }
+.ec-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.05; letter-spacing: -0.028em; margin: 16px 0 0; max-width: 17ch; }
+.ec-deck { font-size: var(--fs-h4); line-height: 1.5; color: var(--body); max-width: 50ch; margin: 22px 0 0; }
+.ec-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(26px, 3vw, 38px) 0 0; list-style: none;
+  padding: 0; }
+.ec-tags li { background: rgba(255,255,255,0.72); border-radius: 999px; padding: 7px 16px;
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600; color: var(--ink);
+  line-height: 1.5; }
+
+/* The numbers, as slabs. Unmissable, and first. */
+.ec-slabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px); margin: clamp(16px, 1.8vw, 22px) 0 0; }
+.ec-slab { border-radius: clamp(16px, 1.8vw, 24px); padding: clamp(24px, 2.8vw, 40px); }
+.ec-slab:nth-child(1) { background: rgba(218,212,245,0.5); grid-column: span 2; }
+.ec-slab:nth-child(2) { background: rgba(252,228,196,0.5); }
+.ec-slab:nth-child(3) { background: rgba(251,213,228,0.46); }
+.ec-slab:nth-child(4) { background: rgba(217,239,211,0.5); grid-column: span 2; }
+.ec-n { display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(42px, 5.2vw, 76px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
+.ec-slab:nth-child(1) .ec-n, .ec-slab:nth-child(4) .ec-n { font-size: clamp(50px, 6.6vw, 104px); }
+.ec-w { display: block; margin-top: 16px; font-size: var(--fs-h4); line-height: 1.35; color: var(--ink);
+  max-width: 28ch; }
+.ec-when { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.5; color: var(--body); }
+.ec-note { margin: clamp(16px, 1.8vw, 22px) 0 0; font-size: var(--fs-small); color: var(--muted);
+  line-height: 1.55; max-width: 76ch; }
+
+.ec-sec { padding: clamp(54px, 6.4vw, 96px) 0 0; }
+.ec-kicker { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral-deep); line-height: 1.5; }
+.ec-h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.12; letter-spacing: -0.022em; margin: 10px 0 clamp(20px, 2.2vw, 30px); max-width: 24ch; }
+.ec-read { max-width: 66ch; }
+.ec-read p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); }
+.ec-read p + p { margin-top: 1.05em; }
+.ec-read p strong { color: var(--ink); font-weight: 600; }
+
+/* The spine. The progression as a vertical timeline, which is the one
+   executive signal on this page that had no visual form at all. */
+.ec-spine { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0 0 0 clamp(26px, 3vw, 40px);
+  position: relative; }
+.ec-spine::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px;
+  background: linear-gradient(var(--lavender), var(--peach), var(--coral)); border-radius: 2px; }
+.ec-spine li { position: relative; padding: 0 0 clamp(24px, 2.8vw, 36px); }
+.ec-spine li:last-child { padding-bottom: 0; }
+.ec-spine li::before { content: ""; position: absolute; left: calc(-1 * clamp(26px, 3vw, 40px) + 1px);
+  top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg);
+  border: 3px solid var(--lavender-mark, #8579C9); }
+.ec-spine li:nth-child(2)::before { border-color: #B07A2E; }
+.ec-spine li:nth-child(3)::before { border-color: var(--coral-deep); }
+.ec-sp-when { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ec-sp-t { display: block; font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2;
+  color: var(--ink); margin: 6px 0 8px; }
+.ec-spine p { font-size: var(--fs-body); line-height: 1.55; color: var(--body); margin: 0; max-width: 54ch; }
+
+/* Workstreams as soft cards, two up. More colour than A or B. */
+.ec-ws { list-style: none; margin: clamp(26px, 3vw, 38px) 0 0; padding: 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); counter-reset: wc; }
+.ec-ws li { counter-increment: wc; background: rgba(255,255,255,0.62); border-radius: 18px;
+  padding: clamp(22px, 2.4vw, 32px); }
+.ec-ws li:first-child { grid-column: span 2; background: rgba(218,212,245,0.38); }
+.ec-ws li::before { content: counter(wc, decimal-leading-zero); display: block;
+  font-family: var(--font-display); font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1;
+  margin-bottom: 12px; }
+.ec-ws h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.22;
+  letter-spacing: -0.012em; margin: 0 0 9px; }
+.ec-ws p { font-size: var(--fs-body); line-height: 1.6; color: var(--body); margin: 0; }
+
+.ec-ba-panel { background: rgba(255,255,255,0.58); }
+.ec-ba { list-style: none; margin: clamp(18px, 2vw, 26px) 0 0; padding: 0; }
+.ec-ba li { display: grid; grid-template-columns: 1fr 24px 1fr; gap: clamp(14px, 2vw, 28px);
+  align-items: center; padding: clamp(14px, 1.6vw, 20px) 0; border-top: 1px solid var(--line); }
+.ec-ba li:first-child { border-top: 0; }
+.ec-ba-arrow { color: var(--coral-deep); text-align: center; font-size: var(--fs-small); }
+.ec-ba-was { color: var(--muted); font-size: var(--fs-body); line-height: 1.5; }
+.ec-ba-now { color: var(--ink); font-size: var(--fs-body); line-height: 1.5; font-weight: 500; }
+
+.ec-close { margin: clamp(54px, 6.4vw, 96px) 0 0; background: var(--ink); color: var(--bg);
+  border-radius: clamp(20px, 2.4vw, 32px); padding: clamp(36px, 4.6vw, 76px); }
+.ec-close p { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.22; letter-spacing: -0.018em; margin: 0; max-width: 24ch; color: var(--bg); }
+
+@media (max-width: 860px) {
+  .ec-slabs, .ec-ws { grid-template-columns: 1fr; }
+  .ec-slab:nth-child(n), .ec-ws li:first-child { grid-column: auto; }
+  .ec-ba li { grid-template-columns: 1fr; gap: 4px; }
+  .ec-ba-arrow { display: none; }
+}
+'''
+
+TAGS = ['Organizational design', 'Operating model', 'Marketing intelligence', 'Investment planning',
+        'Executive leadership']
+
+
+def direction_c():
+    slabs = '\n'.join(
+        '        <div class="ec-slab"><span class="ec-n">%s</span><span class="ec-w">%s</span>'
+        '<span class="ec-when">%s</span></div>' % r for r in RESULTS)
+    tags = '\n'.join('          <li>%s</li>' % t for t in TAGS)
+    spine = '\n'.join('        <li><span class="ec-sp-when">%s</span><span class="ec-sp-t">%s</span>'
+                      '<p>%s</p></li>' % r for r in LADDER)
+    ws = '\n'.join('        <li><h3>%s</h3><p>%s</p></li>' % (h, b) for h, b in WORK)
+    ba = '\n'.join('          <li><span class="ec-ba-was">%s</span>'
+                   '<span class="ec-ba-arrow" aria-hidden="true">&rarr;</span>'
+                   '<span class="ec-ba-now">%s</span></li>' % r for r in BA)
+    role = '\n'.join('        <p>%s</p>' % p for p in ROLE_BODY)
+    insight = '\n'.join('        <p>%s</p>' % p for p in INSIGHT_BODY)
+
+    body = '''
+  <div class="ec-wrap">
+
+    <header class="ec-hero">
+      <div class="ec-panel ec-hero-panel">
+        <p class="ec-eyebrow">%(eyebrow)s</p>
+        <h1 class="ec-h1">%(h1)s</h1>
+        <p class="ec-deck">%(deck)s</p>
+        <ul class="ec-tags">
+%(tags)s
+        </ul>
+      </div>
+    </header>
+
+    <section aria-labelledby="ec-r">
+      <h2 id="ec-r" class="visually-hidden">Selected outcomes</h2>
+      <div class="ec-slabs">
+%(slabs)s
+      </div>
+      <p class="ec-note">%(note)s</p>
+    </section>
+
+    <section class="ec-sec">
+      <p class="ec-kicker">The context</p>
+      <h2 class="ec-h2">%(insight)s</h2>
+      <div class="ec-read">
+%(insight_body)s
+      </div>
+    </section>
+
+    <section class="ec-sec">
+      <p class="ec-kicker">The role</p>
+      <h2 class="ec-h2">Evolving the marketing function</h2>
+      <div class="ec-read">
+%(role)s
+      </div>
+      <ol class="ec-spine">
+%(spine)s
+      </ol>
+    </section>
+
+    <section class="ec-sec">
+      <p class="ec-kicker">The work</p>
+      <h2 class="ec-h2">Five workstreams, and what each one turned on</h2>
+      <ol class="ec-ws">
+%(ws)s
+      </ol>
+    </section>
+
+    <section class="ec-sec">
+      <p class="ec-kicker">What changed</p>
+      <h2 class="ec-h2">The starting point, and the direction</h2>
+      <div class="ec-read"><p>%(extra)s</p></div>
+      <div class="ec-panel ec-ba-panel" style="margin-top:clamp(22px,2.6vw,32px)">
+        <ul class="ec-ba">
+%(ba)s
+        </ul>
+      </div>
+    </section>
+
+    <section class="ec-close">
+      <p>&#8220;%(close)s&#8221;</p>
+    </section>
+
+  </div>
+''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, tags=tags, slabs=slabs, note=RESULTS_NOTE,
+           insight=INSIGHT, insight_body=insight, role=role, spine=spine, ws=ws, ba=ba,
+           extra=EXTRA, close=CLOSE)
+    page('concept-c-personal-brand', 'Concept C: contemporary executive personal brand',
+         'Concept C &middot; Executive personal brand', C_CSS, body)
+
+
+def main():
+    direction_a()
+    direction_b()
+    direction_c()
+
+
+if __name__ == '__main__':
+    main()
