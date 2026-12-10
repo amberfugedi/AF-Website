@@ -570,11 +570,20 @@ do not add a block to one page to complete the set.
 
     head (eyebrow, h1, intro, optional lead, optional anonymity
           note, details dl)
-      → optional outcome band
+      → optional outcome band          (.cst-band-panel)
       → body blocks
-      → optional reflection
-      → related work
-      → CTA
+      → optional reflection            (.quote-card.cst-reflect)
+      → related work                   (.cst-rel-panel)
+      → CTA                            (.cta-band)
+
+**Nothing on a case study runs edge to edge** except `.cst-nav`, the
+sticky chapter bar on the flagship, which separates itself from content
+scrolling under it and is meant to. The outcome band and the related
+work block were both full-bleed washes with a hairline above and below
+until 2026-12-10; each rule cut straight across the page gradient and
+made the block read as bolted on. Both are contained panels on the
+content width now, at `--radius`, and they share that shape so they read
+as siblings. A new block gets the panel, not a rule.
 
 The head carries its own nav clearance
 (`padding: calc(var(--nav-h) + 48px)`); there is no breadcrumb above it.
@@ -620,6 +629,25 @@ label over it and no attribution foot: on her own case study there is
 nobody to attribute it to. It used to be display-face prose under an
 uppercase eyebrow, which read as a footnote (Amber, 2026-12-10: "this
 should be the quote block we've been using, remove a note header").
+
+### Related work
+
+Two cards, never three, in a `--lavender` panel at 0.34 alpha on the
+content width, under a "Related work" eyebrow and an "Explore more case
+studies." heading, with a quiet "View all case studies" link beneath
+them. Side by side above 760px, one column below. The whole card is the
+link; equal heights come from `margin-top: auto` on the go line rather
+than from a fixed height. Surface is `--bg-raised` with a 1px `--line`
+border at 16px radius, no shadow, and a 2px hover lift that is off
+under reduced motion. Each card carries its category as an eyebrow.
+
+**Pick the pair on complementary competency, not proximity.** The same
+two projects must not appear on every page; the category eyebrow is what
+tells a reader why this pair was chosen for this one. The final contact
+CTA is a separate component and stays separate.
+
+Full documentation, with the shape drawn, is in the brand book at
+section 18b.
 
 **Headings.** The section headings are plain and in her voice — "The
 business context", "Where I started", "What I built", "What changed".

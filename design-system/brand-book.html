@@ -1417,6 +1417,101 @@ ul.plain li::before{content:"";position:absolute;left:0;top:calc(0.75em + 1px);
   <footer class="pf"><span>Amber Fugedi · Brand book</span><span>18</span></footer>
 </section>
 
+<!-- ==================== 18b. RELATED WORK ==================== -->
+<section class="page">
+  <header class="ph"><span class="pn">12b</span><span class="pt">The related work panel</span></header>
+  <div class="pb">
+    <h2>A panel, not a rule across the page.</h2>
+    <p class="lede">Every case study ends with the same component. It used to be
+      a full-width hairline with a list of rows under it, and the rule cut
+      straight across the page gradient, which left the block reading as
+      something bolted on after the case study rather than as part of it
+      (Amber, December 2026). <strong>The background carries the separation
+      now, so nothing has to interrupt the gradient.</strong></p>
+
+    <div class="demo" style="background:rgba(218,212,245,0.34);border-radius:24px;padding:30px 32px">
+      <div class="cap">The shape</div>
+      <p style="font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin:0">Related work</p>
+      <p style="font-family:var(--font-display);font-size:26px;color:var(--ink);margin:6px 0 18px;letter-spacing:-0.015em">Explore more case studies.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#fff;border:1px solid rgba(46,42,39,0.12);border-radius:16px;padding:20px">
+          <p style="font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px">Category</p>
+          <p style="font-family:var(--font-display);font-size:20px;color:var(--ink);margin:0 0 6px;line-height:1.25">Project title</p>
+          <p class="sm" style="margin:0 0 18px">Why this one is relevant to the page it sits on.</p>
+          <p style="font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--coral-deep);margin:0">Read the case study &rarr;</p>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(46,42,39,0.12);border-radius:16px;padding:20px">
+          <p style="font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px">Category</p>
+          <p style="font-family:var(--font-display);font-size:20px;color:var(--ink);margin:0 0 6px;line-height:1.25">Project title</p>
+          <p class="sm" style="margin:0 0 18px">A second, chosen for a different competency.</p>
+          <p style="font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--coral-deep);margin:0">Read the case study &rarr;</p>
+        </div>
+      </div>
+      <p style="font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--ink);margin:18px 0 0;border-bottom:1px solid rgba(46,42,39,0.25);display:inline-block;padding-bottom:2px">View all case studies &rarr;</p>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>What it is for</h3>
+        <p class="sm">To keep a reader inside the portfolio at the one moment
+          they are most likely to leave it, and to do that by showing the
+          <strong>next most relevant thing</strong> rather than the next thing
+          in the list. The final contact CTA is a separate component and stays
+          separate; this panel sits between the case study and that CTA.</p>
+
+        <h3 style="margin-top:20px">Background and spacing</h3>
+        <ul class="plain">
+          <li><strong>Fill:</strong> <code>--lavender</code> at 0.34 alpha. A
+            pastel used as fill, which is its documented role. No new colour.</li>
+          <li><strong>Radius:</strong> <code>--radius</code>, 24px, the same as
+            every other panel on the site.</li>
+          <li><strong>Width:</strong> the content width, inside
+            <code>.wrap</code>. It lines up with the prose above it, not with
+            the viewport.</li>
+          <li><strong>Padding:</strong> <code>clamp(30px, 3.6vw, 52px)</code>.</li>
+          <li><strong>Space above:</strong> <code>clamp(44px, 5vw, 72px)</code>
+            on the section, which is the gap between the end of the case study
+            and the panel.</li>
+          <li><strong>No full-bleed borders anywhere.</strong> The outcome band
+            was converted to the same contained shape in the same pass. The only
+            edge-to-edge treatment left on a case study is the sticky chapter
+            nav, which separates itself from content scrolling under it and is
+            meant to.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The cards</h3>
+        <ul class="plain">
+          <li><strong>Two, never three.</strong> Side by side above 760px, one
+            column below it.</li>
+          <li><strong>The whole card is the link.</strong> One anchor, filling a
+            flex row, so there is no second tap target inside it.</li>
+          <li><strong>Equal heights</strong> come from
+            <code>margin-top:auto</code> on the "Read the case study" line, not
+            from a fixed height. A longer description on one card does not
+            leave the other short.</li>
+          <li><strong>Surface:</strong> <code>--bg-raised</code>, a 1px
+            <code>--line</code> border, 16px radius. <strong>No shadow.</strong>
+            Hover deepens the border and lifts 2px, and the lift is off under
+            reduced motion.</li>
+          <li><strong>Each card carries its category</strong> as an eyebrow.
+            That is what tells a reader why this pair was chosen for this page.</li>
+        </ul>
+
+        <h3 style="margin-top:20px">Choosing the pair</h3>
+        <p class="sm">Pick on <strong>complementary competency</strong>, not
+          proximity. The same two projects must not appear on every page. Scan-Optics
+          points at StormwaterONE (the same demand generation question with the
+          budget coming down) and at the demand generation case study (where the
+          work with Sales goes next). MembersFirst points at Robert James (the
+          other long client relationship) and at the flagship (the same
+          leadership with a department instead of an agency).</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pf"><span>Amber Fugedi &middot; Brand book</span><span>18b</span></footer>
+</section>
+
 <!-- ==================== 19. PAGE FAMILIES AND RESPONSIVE ==================== -->
 <section class="page">
   <header class="ph"><span class="pn">13</span><span class="pt">Page families and responsive</span></header>
