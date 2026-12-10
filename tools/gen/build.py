@@ -186,12 +186,12 @@ CASES.append(dict(
             'The quieter outcome is that marketing stops having to justify itself every quarter. When the number it reports is a number the business already uses, the conversation moves on to what to do next.'),
         reflect('The marketing was never the hard part. The hard part was getting two functions to agree on what good looks like, and then being willing to be measured against it. I would rather own a smaller number that the business believes than a larger one it argues with.'),
     ],
-    related=[('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
-              'The organizational half of the same job: roles, operating model and intelligence.'),
-             ('/projects/scan-optics', 'Scan-Optics',
-              'Demand generation rebuilt around a repositioned business.'),
-             ('/projects/stormwaterone', 'StormwaterONE',
-              'More qualified leads on a smaller paid media budget.')],
+    related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+              'Building a marketing function for its next stage of growth',
+              'The organizational half of the same job: roles, operating model and the intelligence behind them.'),
+             ('/projects/business-intelligence', 'Systems, technology &amp; AI',
+              'Building the reporting the business plans from',
+              'The measurement that makes a commercial argument possible in the first place.')],
     cta=CTA_HIRE,
 ))
 
@@ -244,12 +244,12 @@ CASES.append(dict(
             'Opportunity creation grew 115% and inbound leads 47% across 2021 to 2023.',
             'The repositioning, the infrastructure and the programs all landed in that window, so the figures belong to the whole of it. I would not claim the targeting work alone produced them. <strong>The honest version is that the programs had a clearer audience to aim at, the business had a clearer thing to sell, and the reporting made it possible to keep funding both while the market caught up.</strong>'),
     ],
-    related=[('/projects/stormwaterone', 'StormwaterONE',
-              'More qualified leads on a smaller paid media budget.'),
-             ('/projects/demand-generation-to-revenue', 'Connecting demand generation to revenue',
-              'How I tie demand generation and investment to a commercial number.'),
-             ('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
-              'The function rebuild this work sits inside.')],
+    related=[('/projects/stormwaterone', 'Marketing leadership &amp; growth',
+              'StormwaterONE',
+              'The same demand generation question under a budget that had to come down rather than go up.'),
+             ('/projects/demand-generation-to-revenue', 'Marketing leadership &amp; growth',
+              'Connecting demand generation to revenue',
+              'Where the work with Sales goes next: shared definitions and one commercial number.')],
     cta=CTA_HIRE,
 ))
 
@@ -303,12 +303,12 @@ CASES.append(dict(
         quote('&#8220;She has directly impacted the company&#8217;s sales and profit margin.&#8221;',
               'AP', 'Alisa P.', 'Instructional Designer, StormwaterONE', tint='q-sage'),
     ],
-    related=[('/projects/scan-optics', 'Scan-Optics',
-              'Rebuilding demand generation around a repositioning.'),
-             ('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
-              'The same question at a larger scale.'),
-             ('/projects', 'All work',
-              'Leadership, consulting, systems and independent work.')],
+    related=[('/projects/scan-optics', 'Marketing leadership &amp; growth',
+              'Scan-Optics',
+              'Demand generation rebuilt around a repositioning, with an outbound team and a CRM behind it.'),
+             ('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+              'Building a marketing function for its next stage of growth',
+              'Building the function itself, rather than the channels inside one.')],
     cta=CTA_HIRE,
 ))
 
@@ -358,12 +358,12 @@ CASES.append(dict(
         artbutton('See the campaign work', '/full-mfcu-loan.webp',
                   'A personal loan campaign flyer. Every asset went through NCUA compliance review.', count=3, more='[[&quot;/full-mfcu-referral.webp&quot;,&quot;MembersFirst CT member referral card.&quot;],[&quot;/full-mfcu-join.webp&quot;,&quot;MembersFirst CT membership flyer with rates, locations and a member testimonial.&quot;]]'),
     ],
-    related=[('/projects/robert-james-restoration', 'Robert James Restoration',
-              'Brand, website and ongoing marketing for a restoration business.'),
-             ('/projects/a2-exteriors', 'A2 Exteriors',
-              'A brand built from nothing and carried onto print and signage.'),
-             ('/projects/stormwaterone', 'StormwaterONE',
-              'More qualified leads on a smaller paid media budget.')],
+    related=[('/projects/robert-james-restoration', 'Consulting &amp; client work',
+              'Robert James Restoration',
+              'The other long client relationship: nine years as the marketing function for an owner-run business.'),
+             ('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+              'Building a marketing function for its next stage of growth',
+              'What the same leadership looks like with a department rather than an agency behind it.')],
     cta=CTA_CONSULT,
 ))
 
@@ -393,12 +393,12 @@ CASES.append(dict(
             'The business was, and still largely is, referral-driven. What the brand and the website added was a second way in. With a presence to be found and reviews actively managed, enquiries started arriving from search and from Google reviews on top of the referrals, from people who had never met anyone who had used them.',
             'That is the quiet value of this kind of groundwork for a local service business. It does not replace word of mouth. It gives word of mouth somewhere to land, and it keeps working while nobody is tending it.'),
     ],
-    related=[('/projects/a2-exteriors', 'A2 Exteriors',
-              'A brand built from nothing and carried onto print and signage.'),
-             ('/projects/membersfirst-credit-union', 'MembersFirst CT Federal Credit Union',
-              'Marketing strategy for a community credit union, with an agency carrying execution.'),
-             ('/projects', 'All client work',
-              'Smaller engagements, websites and brand work.')],
+    related=[('/projects/a2-exteriors', 'Consulting &amp; client work',
+              'A2 Exteriors',
+              'A brand built from nothing and carried onto the print a local service business runs on.'),
+             ('/projects/membersfirst-credit-union', 'Consulting &amp; client work',
+              'MembersFirst CT Federal Credit Union',
+              'Marketing strategy for a community credit union, with an agency carrying execution.')],
     cta=CTA_CONSULT,
 ))
 
@@ -423,12 +423,12 @@ CASES.append(dict(
         artbutton('See the print work', '/full-a2-sign.webp',
                   'The yard sign. The same identity carries onto door hangers and flyers.', count=2, more='[[&quot;/full-a2-hanger.webp&quot;,&quot;A2 Exteriors fall clean-up door hangers: the seasonal offer on the front, an instant-quote checklist and contact form on the back.&quot;]]'),
     ],
-    related=[('/projects/robert-james-restoration', 'Robert James Restoration',
-              'Brand, website and ongoing marketing for a restoration business.'),
-             ('/projects/membersfirst-credit-union', 'MembersFirst CT Federal Credit Union',
-              'Marketing strategy for a community credit union, with an agency carrying execution.'),
-             ('/courses/build-your-marketing-foundation', 'Build Your Marketing Foundation',
-              'The same groundwork, as a course for service businesses.')],
+    related=[('/projects/robert-james-restoration', 'Consulting &amp; client work',
+              'Robert James Restoration',
+              'The same groundwork for a trade business, still running nine years on.'),
+             ('/projects/membersfirst-credit-union', 'Consulting &amp; client work',
+              'MembersFirst CT Federal Credit Union',
+              'What a client engagement looks like once it becomes a strategy role.')],
     cta=CTA_CONSULT,
 ))
 
@@ -462,12 +462,12 @@ CASES.append(dict(
         sec('Ownership and what is shown here',
             'The application was built inside an employer and is owned by them. The demonstration above is an illustrative mock-up built for this site: the company, the screens and the figures in it are invented, and no part of it reproduces the original.'),
     ],
-    related=[('/projects/marketing-function-next-stage', 'Building a marketing function for its next stage of growth',
-              'Where the intelligence work sits inside a wider rebuild.'),
-             ('/projects/demand-generation-to-revenue', 'Connecting demand generation to revenue',
-              'The commercial question the reporting had to answer.'),
-             ('/services/workflow-ai', 'Workflow and AI',
-              'The same kind of work, as a service.')],
+    related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+              'Building a marketing function for its next stage of growth',
+              'The rebuild this reporting was built to serve.'),
+             ('/projects/demand-generation-to-revenue', 'Marketing leadership &amp; growth',
+              'Connecting demand generation to revenue',
+              'The commercial question the reporting had to answer.')],
     cta=CTA_HIRE,
 ))
 
@@ -502,10 +502,14 @@ PAGE = '''{head}  <main id="main">
 
     <section class="cst-related" aria-labelledby="rel-title">
       <div class="wrap">
-        <p class="cst-rel-title reveal" id="rel-title">Related work</p>
-        <ul class="cst-rel-list reveal">
+        <div class="cst-rel-panel reveal">
+          <p class="cst-rel-eyebrow">Related work</p>
+          <h2 class="cst-rel-h" id="rel-title">Explore more case studies.</h2>
+          <ul class="cst-rel-grid">
 {related}
-        </ul>
+          </ul>
+          <p class="cst-rel-all"><a href="/projects">View all case studies<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+        </div>
       </div>
     </section>
 
@@ -529,9 +533,13 @@ PAGE = '''{head}  <main id="main">
 </html>
 '''
 
-REL = ('            <li><a href="%s"><span class="cst-rel-name">%s</span>'
+# Four fields now: the category eyebrow is what tells a reader why THIS
+# pair was chosen for THIS page, which is the point of picking them on
+# complementary competency rather than shipping the same two everywhere.
+REL = ('              <li><a href="%s"><span class="cst-rel-tag">%s</span>'
+       '<span class="cst-rel-name">%s</span>'
        '<span class="cst-rel-what">%s</span>'
-       '<span class="cst-rel-go">Read<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>')
+       '<span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>')
 
 
 def render(c, nav, foot):

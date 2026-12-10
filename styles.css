@@ -8795,48 +8795,125 @@ footer p,
 .cst-reflect { margin: clamp(44px, 5vw, 64px) 0 0; }
 
 /* ---- Related ---- */
-.cst-related { border-top: 1px solid var(--line); }
-/* ---- Type scale, declared once per grade for the whole template ---- */
-.cst-back,
-.cst-cat,
-.cst-rel-title,
-.cst-ba-head span,
-.cst-meta dt { line-height: 1.5; }
-.cst-nav a,
-.cst-rel-go { line-height: 1.5; }
-.cst-rel-title {
+/* ---- Related work: a contained panel, not a ruled-off section ----
+   It used to be a full-width border-top with a list of hairline rows
+   under it. The rule cut straight across the page gradient and left
+   the block reading as something bolted on after the case study rather
+   than as part of it (Amber, 2026-12-10). It is a soft lavender panel
+   on the content width now: the background carries the separation that
+   the line was doing, so nothing has to interrupt the gradient.
+   One component, used by both generators. */
+.cst-related { padding: clamp(44px, 5vw, 72px) 0 0; }
+.cst-rel-panel {
+  background: rgba(218, 212, 245, 0.34); /* --lavender, as a fill */
+  border-radius: var(--radius);
+  padding: clamp(30px, 3.6vw, 52px);
+}
+.cst-rel-eyebrow {
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 6px;
+  line-height: 1.5;
 }
-.cst-rel-list { list-style: none; margin: 0; padding: 0; }
-.cst-rel-list li { border-bottom: 1px solid var(--line); }
-/* Areas, not source order: on one column the DOM has to read name,
-   what, go, and on two the link sits to the right of both. Without the
-   areas the mobile stack put "Read ->" between the title and the line
-   that explains it. */
-.cst-rel-list a {
+.cst-rel-h {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 8px 0 clamp(22px, 2.4vw, 30px);
+}
+/* Two cards, equal height. The li is the flex row and the anchor fills
+   it, so a longer description on one card does not leave the other
+   short. */
+.cst-rel-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name go"
-                       "what go";
-  gap: 6px 24px;
-  align-items: baseline;
-  padding: 22px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+}
+.cst-rel-grid > li { display: flex; }
+.cst-rel-grid a {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px, 2.2vw, 28px);
   text-decoration: none;
   color: inherit;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.cst-rel-name { grid-area: name; }
-.cst-rel-what { grid-area: what; }
-.cst-rel-go   { grid-area: go; align-self: center; }
-.cst-rel-name { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-intro); line-height: 1.3; color: var(--ink); }
-.cst-rel-list a:hover .cst-rel-name { color: var(--coral-deep); }
-.cst-rel-what { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
-.cst-rel-go { color: var(--coral-deep); font-size: var(--fs-small); font-weight: 600; white-space: nowrap; }
+.cst-rel-grid a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(46, 42, 39, 0.22);
+}
+.cst-rel-tag {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.cst-rel-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-h4);
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.cst-rel-grid a:hover .cst-rel-name { color: var(--coral-deep); }
+.cst-rel-what {
+  display: block;
+  margin-top: 8px;
+  color: var(--body);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+/* margin-top: auto is what holds the two cards to one height */
+.cst-rel-go {
+  display: block;
+  margin-top: auto;
+  padding-top: clamp(18px, 2vw, 24px);
+  color: var(--coral-deep);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cst-rel-all { margin: clamp(20px, 2.2vw, 28px) 0 0; }
+.cst-rel-all a {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(46, 42, 39, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.cst-rel-all a:hover { color: var(--coral-deep); border-color: var(--coral-deep); }
+@media (max-width: 760px) {
+  .cst-rel-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cst-rel-grid a:hover { transform: none; }
+}
+/* ---- Type scale, declared once per grade for the whole template ---- */
+.cst-back,
+.cst-cat,
+.cst-ba-head span,
+.cst-meta dt { line-height: 1.5; }
+.cst-nav a { line-height: 1.5; }
 
 @media (max-width: 1020px) {
   .cst-head-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; }
@@ -8849,8 +8926,6 @@ footer p,
 @media (max-width: 760px) {
   .cst-band > .wrap { padding-top: 40px; padding-bottom: 40px; }
   .cst-calls li { grid-template-columns: 2rem minmax(0, 1fr); gap: 0 12px; }
-  .cst-rel-list a { grid-template-columns: 1fr; grid-template-areas: "name" "what" "go"; padding: 18px 0; }
-  .cst-rel-list .cst-rel-go { align-self: start; }
 }
 
 /* The anonymity note on the two anonymized case studies. Quiet, but
