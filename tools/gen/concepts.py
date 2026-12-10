@@ -153,9 +153,27 @@ main section {{ padding: 0; }}
 '''
 
 
+def aura():
+    """The site's pastel aura, lifted from projects.html like the nav.
+
+    THIS WAS THE WHOLE PROBLEM. The first three concepts shipped without
+    it, so they rendered on flat cream with the site's signature
+    background missing, and I compensated by inventing a bespoke
+    gradient hero, a coral decorative rule and pastel slabs. Amber:
+    "it feels like this drifted a bit off brand". Every symptom traced
+    back to one absent div. DIGITAL-SYSTEM.md §7 is explicit: the
+    branded gradient "is site-wide and shared", which means a page
+    takes it, it does not grow its own.
+    """
+    src = open(shell.SRC).read()
+    i = src.index('  <div class="aura"')
+    j = src.index('</div>', i) + len('</div>')
+    return src[i:j]
+
+
 def page(slug, title, label, css, body, bodycls=''):
     nav, foot = shell.blocks()
-    html = PAGE.format(title=title, css=css, body=body, nav=nav, foot=foot,
+    html = PAGE.format(title=title, css=css, body=body, nav=aura() + '\n' + nav, foot=foot,
                        label=label, note=NOTE, bodycls=bodycls)
     path = os.path.join(OUT, slug + '.html')
     open(path, 'w').write(html)
@@ -612,13 +630,14 @@ C_CSS = '''
    a scroll. A recruiter now gets the claim and the proof of it in one
    view, with the climb underneath. (Amber: "the desktop still feels
    weak", 2026-12-10.) */
-.ec-hero { background: linear-gradient(118deg, rgba(218,212,245,0.62) 0%, rgba(251,213,228,0.34) 38%,
-  rgba(252,228,196,0.52) 100%); padding: clamp(44px, 6vw, 104px) 0 clamp(44px, 5.4vw, 92px);
+/* NO BACKGROUND. The aura behind the page is the brand gradient and it
+   is shared; a hero does not grow its own. */
+.ec-hero { padding: clamp(44px, 6vw, 104px) 0 clamp(44px, 5.4vw, 92px);
   margin-bottom: clamp(26px, 3vw, 44px); }
 .ec-hero-grid { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px);
   display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(32px, 5vw, 86px); align-items: center; }
-.ec-panel { border-radius: clamp(20px, 2.4vw, 32px); padding: clamp(34px, 4.4vw, 72px); }
+.ec-panel { border-radius: var(--radius); padding: clamp(34px, 4.4vw, 72px); }
 .ec-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); line-height: 1.5; opacity: 0.72; }
 .ec-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5.6vw, 82px);
@@ -626,13 +645,15 @@ C_CSS = '''
 .ec-deck { font-size: var(--fs-h4); line-height: 1.5; color: var(--body); max-width: 46ch; margin: 24px 0 0; }
 .ec-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(26px, 3vw, 38px) 0 0; list-style: none;
   padding: 0; }
-.ec-tags li { background: rgba(255,255,255,0.72); border-radius: 999px; padding: 7px 16px;
+.ec-tags li { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 16px;
   font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600; color: var(--ink);
   line-height: 1.5; }
 
 /* The proof, in the hero. */
-.ec-proof { background: rgba(255,255,255,0.74); border-radius: clamp(18px, 2vw, 26px);
-  padding: clamp(28px, 3.2vw, 46px); }
+/* The white card from §8: --bg-raised, 1px --line, 24px. */
+.ec-proof { background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(28px, 3.2vw, 46px); }
 .ec-proof-n { display: block; font-family: var(--font-display); font-weight: 600;
   font-size: clamp(64px, 9vw, 132px); line-height: 0.86; letter-spacing: -0.045em; color: var(--ink); }
 .ec-proof-w { display: block; margin-top: 18px; font-size: var(--fs-h4); line-height: 1.32;
@@ -655,7 +676,12 @@ C_CSS = '''
    two-thirds empty. */
 .ec-slabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.4vw, 18px); margin: clamp(16px, 1.8vw, 22px) 0 0; }
-.ec-slab { border-radius: clamp(16px, 1.8vw, 24px); padding: clamp(24px, 2.8vw, 40px); }
+/* A white card's shape: --radius and a --line hairline. The slabs
+   were borderless with an invented radius, which is the one thing §8
+   says to prefer against: background contrast and fine borders over
+   shadow and radius. */
+.ec-slab { border-radius: var(--radius); border: 1px solid var(--line);
+  padding: clamp(24px, 2.8vw, 40px); }
 .ec-slab:nth-child(1) { background: rgba(252,228,196,0.5); }
 .ec-slab:nth-child(2) { background: rgba(251,213,228,0.46); }
 .ec-slab:nth-child(3) { background: rgba(217,239,211,0.5); }
@@ -686,15 +712,21 @@ C_CSS = '''
    executive signal on this page that had no visual form at all. */
 .ec-spine { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0 0 0 clamp(26px, 3vw, 40px);
   position: relative; }
+/* --line, not a coral gradient. Coral means interaction and nothing
+   else: not dividers, not decoration (DIGITAL-SYSTEM.md §2). The marks
+   on it use --lavender-mark, whose documented job is decorative
+   strokes. */
 .ec-spine::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px;
-  background: linear-gradient(var(--lavender), var(--peach), var(--coral)); border-radius: 2px; }
+  background: var(--line); border-radius: 2px; }
 .ec-spine li { position: relative; padding: 0 0 clamp(24px, 2.8vw, 36px); }
 .ec-spine li:last-child { padding-bottom: 0; }
 .ec-spine li::before { content: ""; position: absolute; left: calc(-1 * clamp(26px, 3vw, 40px) + 1px);
   top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg);
   border: 3px solid var(--lavender-mark, #8579C9); }
-.ec-spine li:nth-child(2)::before { border-color: #B07A2E; }
-.ec-spine li:nth-child(3)::before { border-color: var(--coral-deep); }
+/* The last stop is filled rather than recoloured: it is where she is
+   now. Two more accent colours here would have been a third colour-coded
+   set, which the two-set cap does not allow. */
+.ec-spine li:last-child::before { background: var(--lavender-mark, #8579C9); }
 .ec-sp-when { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
 .ec-sp-t { display: block; font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2;
@@ -704,9 +736,11 @@ C_CSS = '''
 /* Workstreams as soft cards, two up. More colour than A or B. */
 .ec-ws { list-style: none; margin: clamp(26px, 3vw, 38px) 0 0; padding: 0; display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); counter-reset: wc; }
-.ec-ws li { counter-increment: wc; background: rgba(255,255,255,0.62); border-radius: 18px;
-  padding: clamp(22px, 2.4vw, 32px); }
-.ec-ws li:first-child { grid-column: span 2; background: rgba(218,212,245,0.38); }
+/* The warm card from §8: rgba(255,255,255,0.52), 1px --line, 16px.
+   The alpha and the radius were both invented. */
+.ec-ws li { counter-increment: wc; background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 2.4vw, 32px); }
+.ec-ws li:first-child { grid-column: span 2; background: rgba(218, 212, 245, 0.38); }
 .ec-ws li::before { content: counter(wc, decimal-leading-zero); display: block;
   font-family: var(--font-display); font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1;
   margin-bottom: 12px; }
@@ -714,7 +748,7 @@ C_CSS = '''
   letter-spacing: -0.012em; margin: 0 0 9px; }
 .ec-ws p { font-size: var(--fs-body); line-height: 1.6; color: var(--body); margin: 0; }
 
-.ec-ba-panel { background: rgba(255,255,255,0.58); }
+.ec-ba-panel { background: rgba(255, 255, 255, 0.52); }
 .ec-ba { list-style: none; margin: clamp(18px, 2vw, 26px) 0 0; padding: 0; }
 .ec-ba li { display: grid; grid-template-columns: 1fr 24px 1fr; gap: clamp(14px, 2vw, 28px);
   align-items: center; padding: clamp(14px, 1.6vw, 20px) 0; border-top: 1px solid var(--line); }
@@ -837,7 +871,7 @@ def direction_c():
         </div>
         <div class="ec-read"><p>%(extra)s</p></div>
       </div>
-      <div class="ec-ba-panel" style="margin-top:clamp(22px,2.6vw,32px);border-radius:clamp(16px,1.8vw,24px);padding:clamp(22px,2.6vw,38px)">
+      <div class="ec-ba-panel" style="margin-top:clamp(22px,2.6vw,32px);border-radius:var(--radius);border:1px solid var(--line);padding:clamp(22px,2.6vw,38px)">
         <ul class="ec-ba">
 %(ba)s
         </ul>
