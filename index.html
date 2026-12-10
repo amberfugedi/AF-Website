@@ -249,7 +249,12 @@
           <p class="subhead">I&#8217;m Amber, a marketing executive, strategist, and builder. I bring more than a decade of experience helping businesses grow, developing teams, and creating better ways to work.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-arrow" href="/projects">See the work</a>
-            <a class="btn btn-outline" href="/about#contact">Let's talk</a>
+            <!-- NOT "Let's talk". That is the nav CTA, and having it twice in
+                 one viewport split the decision rather than reinforcing it
+                 (two UX reads, 2026-12-10, both naming it their top issue).
+                 The secondary now does what a secondary should: it offers the
+                 reader who is not ready to contact her a second way in. -->
+            <a class="btn btn-outline" href="/my-approach">How I work</a>
           </div>
           <!-- NOTHING UNDER THE CTAs. A credential strip lived here
                (title, degree, sector) and was removed at Amber's request,
