@@ -119,7 +119,10 @@ not an instruction to follow silently.
   `npx impeccable detect *.html styles.css main.js`
   (58 rules, no API key needed). It does not reach zero: the floor is
   the brand background, the quote marquee and the category chips, all
-  deliberate. It sat at 80 on 2026-12-10. Watch the delta, not zero. Year ranges use en dashes, not em dashes.
+  deliberate, plus the eight "Related work" kickers on the case study
+  panels, which Amber specified ("Include a small 'Related Work'
+  eyebrow and a heading such as 'Explore more case studies'"). It sat
+  at 85 on 2026-12-10. Watch the delta, not zero. Year ranges use en dashes, not em dashes.
 
 - **Push as soon as a change is done** (Amber, 2026-12-10). She reviews
   on the branch deploy, so work that sits uncommitted is work she
