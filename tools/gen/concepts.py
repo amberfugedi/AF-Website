@@ -971,11 +971,13 @@ C2_CSS = '''
   gap: clamp(12px, 1.4vw, 18px); }
 .ec-slab { border-radius: var(--radius); border: 1px solid var(--line);
   padding: clamp(22px, 2.6vw, 36px); }
-/* One treatment. Three different pastels on three peer figures read as
-   a code for something, and there is nothing being coded. The white
-   card matches the 421% card in the hero, so all four figures are one
-   family. (Amber, 2026-12-10) */
-.ec-slab { background: var(--bg-raised); }
+/* Pastels, restored at Amber's instruction. She looked at the all-white
+   version and called the page "overly restrained": she is right that
+   the personality went with them. They are atmosphere, not a code, and
+   §2 says that is what the pastels are for. */
+.ec-slab:nth-child(1) { background: rgba(252, 228, 196, 0.5); }
+.ec-slab:nth-child(2) { background: rgba(251, 213, 228, 0.46); }
+.ec-slab:nth-child(3) { background: rgba(217, 239, 211, 0.5); }
 .ec-n { display: block; font-family: var(--font-display); font-weight: 600;
   font-size: clamp(38px, 4.2vw, 58px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
 .ec-w { display: block; margin-top: 14px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink);
@@ -1025,48 +1027,53 @@ C2_CSS = '''
 
 C2_CSS += '''
 /* ---- "Building the function" ----
-   Back to the hairline list, which was the part that worked. The pass
-   before this one threw it away for a sparse alternating layout and
-   Amber was right: a stat is 150px tall beside 400px of text, so every
-   other block opened a void, and the two areas with no evidence became
-   long unbroken text runs. (She: "it was so close.")
-   So: tight rows, numeral in the margin, heading in its own column,
-   and the evidence lives INSIDE the row under the copy rather than in
-   a column of its own. Where there is no evidence the row is simply
-   shorter, which is the variation, and it costs nothing. */
-.bf { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; counter-reset: bf; }
-.bf > li { counter-increment: bf; display: grid;
-  grid-template-columns: 3.2rem minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: 0 clamp(16px, 2.4vw, 40px); padding: clamp(24px, 2.6vw, 34px) 0;
-  border-top: 1px solid var(--line); align-items: start; }
-.bf > li:last-child { border-bottom: 1px solid var(--line); }
-.bf > li::before { content: counter(bf, decimal-leading-zero);
-  font-family: var(--font-display); font-size: var(--fs-h4); color: var(--coral-deep); line-height: 1.3; }
-.bf-h { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2;
-  letter-spacing: -0.014em; margin: 0; max-width: 18ch; }
-.bf-body p { font-size: var(--fs-body); line-height: 1.64; color: var(--body); }
-.bf-body p + p { margin-top: 0.9em; }
-.bf-body p strong { color: var(--ink); font-weight: 600; }
+   Five areas, five DIFFERENT compositions. The version before this had
+   five identical numbered rows, which Amber called text-heavy and
+   restrained, and she was right: a list is not a rhythm. Each area now
+   gets the shape its content deserves, and colour blocking marks the
+   two that carry evidence.
+   No theoretical diagram. Nothing fabricated. */
+.bf { list-style: none; margin: clamp(26px, 3vw, 42px) 0 0; padding: 0; display: grid;
+  gap: clamp(16px, 2vw, 28px); }
+.bf-n { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.bf-h { font-family: var(--font-display); font-weight: 500; line-height: 1.16;
+  letter-spacing: -0.018em; margin: 8px 0 0; }
+.bf p { font-size: var(--fs-body); line-height: 1.64; color: var(--body); }
+.bf p + p { margin-top: 0.95em; }
+.bf p strong { color: var(--ink); font-weight: 600; }
 
-/* Evidence, inside the row. A stat reads on one line here rather than
-   as a slab, because at this scale it is supporting a paragraph. */
-.bf-ev { margin: clamp(16px, 1.8vw, 22px) 0 0; display: grid; gap: 10px; }
-.bf-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px;
-  align-items: baseline; padding-left: 14px; border-left: 2px solid var(--peach); }
-.bf-stat + .bf-stat { border-left-color: var(--lavender); }
-.bf-stat b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3);
-  line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
-.bf-stat span { font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
-.bf-stat em { grid-column: 2; font-size: var(--fs-eyebrow); line-height: 1.45; color: var(--muted);
-  font-style: normal; }
+/* 01 — the opener. Wide, no container, heading left and copy right. */
+.bf-open { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 66px); align-items: start; padding: clamp(6px, 1vw, 12px) 0 clamp(20px, 2.4vw, 32px); }
+.bf-open .bf-h { font-size: clamp(27px, 3.2vw, 42px); max-width: 15ch; }
+.bf-open .bf-copy { max-width: 60ch; }
 
-/* The one real artifact. Held to the reading column, not blown up. */
-.bf-art { margin: clamp(16px, 1.8vw, 22px) 0 0; max-width: 460px; }
-.bf-art a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
-  background: var(--bg-raised); transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
-.bf-art a:hover { transform: translateY(-2px); border-color: rgba(46, 42, 39, 0.22); }
-.bf-art img { display: block; width: 100%; height: auto; }
-.bf-art figcaption { margin-top: 10px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
+/* 02 — a lavender block, the application preview beside the copy. */
+.bf-block { border-radius: var(--radius); padding: clamp(26px, 3.2vw, 48px); }
+.bf-lav { background: rgba(218, 212, 245, 0.42); }
+.bf-peach { background: rgba(252, 228, 196, 0.46); }
+.bf-sage { background: rgba(217, 239, 211, 0.46); }
+.bf-two { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(24px, 3.4vw, 54px); align-items: center; }
+.bf-block .bf-h { font-size: var(--fs-h3); max-width: 18ch; }
+.bf-block .bf-copy { margin-top: clamp(14px, 1.6vw, 18px); max-width: 52ch; }
+
+/* The preview. A still, which is the thing to look at; the recording
+   opens from it. Amber asked for a meaningful preview AND decided this
+   morning that a walkthrough does not sit inline, so the still IS the
+   trigger and the video stays in the lightbox. */
+.bf-prev { margin: 0; }
+.bf-prev a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--bg-raised); position: relative;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
+.bf-prev a:hover { transform: translateY(-2px); border-color: rgba(46, 42, 39, 0.24); }
+.bf-prev img { display: block; width: 100%; height: auto; }
+.bf-prev .bf-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 999px;
+  padding: 10px 20px; font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  color: var(--ink); line-height: 1.5; white-space: nowrap; }
+.bf-prev figcaption { margin-top: 10px; font-size: var(--fs-eyebrow); line-height: 1.5; color: var(--muted); }
 .bf-link { margin: clamp(14px, 1.6vw, 18px) 0 0; }
 .bf-link a { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
   color: var(--coral-deep); text-decoration: none;
@@ -1075,6 +1082,38 @@ C2_CSS += '''
   transition: background-size 0.2s var(--ease); }
 .bf-link a:hover { background-size: 100% 2px; }
 
+/* 03 — people. Its own shape: the copy, then what the work consisted
+   of as a set of plain statements, no cards. */
+.bf-people .bf-copy { max-width: 58ch; }
+.bf-acts { list-style: none; margin: clamp(20px, 2.4vw, 30px) 0 0; padding: 0; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); }
+.bf-acts li { padding-top: clamp(14px, 1.6vw, 18px); border-top: 2px solid var(--peach); }
+.bf-acts strong { display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: var(--fs-h4); line-height: 1.22; color: var(--ink); }
+.bf-acts span { display: block; margin-top: 7px; font-size: var(--fs-small); line-height: 1.5;
+  color: var(--body); }
+
+/* 04 — a quiet beat. Narrow measure, offset, no container at all. */
+.bf-quiet { max-width: 58ch; margin-left: auto; padding: clamp(10px, 1.4vw, 18px) 0; }
+.bf-quiet .bf-h { font-size: var(--fs-h3); max-width: 18ch; }
+.bf-quiet .bf-copy { margin-top: clamp(12px, 1.4vw, 16px); }
+
+/* 05 — commercial. The figures carry, at display scale. */
+.bf-comm { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 3.4vw, 54px); align-items: center; }
+.bf-figs { display: grid; gap: clamp(18px, 2.2vw, 28px); }
+.bf-fig b { display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(40px, 4.6vw, 66px); line-height: 0.92; letter-spacing: -0.04em; color: var(--ink); }
+.bf-fig span { display: block; margin-top: 10px; font-size: var(--fs-body); line-height: 1.4;
+  color: var(--ink); max-width: 26ch; }
+.bf-fig em { display: block; margin-top: 6px; font-size: var(--fs-eyebrow); line-height: 1.45;
+  color: var(--muted); font-style: normal; }
+
+@media (max-width: 900px) {
+  .bf-open, .bf-two, .bf-comm { grid-template-columns: 1fr; gap: 20px; }
+  .bf-acts { grid-template-columns: 1fr; gap: 18px; }
+  .bf-quiet { margin-left: 0; }
+}
 
 /* ---- Section bands ----
    Amber: "I'm wondering if we should have the background on some
@@ -1093,32 +1132,42 @@ C2_CSS += '''
 .ec-band .ec-sec { padding-top: clamp(50px, 6vw, 88px); }
 .ec-band > .ec-wrap { padding-bottom: clamp(50px, 6vw, 88px); }
 
-/* ---- before and after, as two labelled columns ---- */
-.ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 18px);
-  margin: clamp(26px, 3vw, 40px) 0 0; }
-.ec-col { border-radius: var(--radius); border: 1px solid var(--line);
-  padding: clamp(22px, 2.6vw, 34px); }
-.ec-col-was { background: rgba(255, 255, 255, 0.52); }
-.ec-col-now { background: rgba(218, 212, 245, 0.38); }
+/* ---- before and after ----
+   ONE grid, not two columns of independent lists. Separate lists meant
+   row three on the left could sit beside row four on the right as soon
+   as one line wrapped, which is exactly the misalignment Amber caught.
+   Each pair is now a grid row, so they cannot drift. */
+.ec-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(12px, 1.4vw, 18px);
+  margin: clamp(26px, 3vw, 40px) 0 0; align-items: stretch; }
 .ec-col-h { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.5;
-  margin: 0 0 clamp(16px, 1.8vw, 22px); color: var(--muted); }
-.ec-col-now .ec-col-h { color: var(--ink); }
-.ec-col ul { list-style: none; margin: 0; padding: 0; }
-.ec-col li { padding: clamp(13px, 1.5vw, 17px) 0; border-top: 1px solid var(--line);
-  font-size: var(--fs-body); line-height: 1.5; }
-.ec-col li:first-child { border-top: 0; padding-top: 0; }
-.ec-col-was li { color: var(--muted); }
-.ec-col-now li { color: var(--ink); }
+  letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.5; color: var(--muted);
+  margin: 0; padding: clamp(18px, 2vw, 24px) clamp(20px, 2.4vw, 30px); }
+.ec-ba > .ec-was { background: rgba(255, 255, 255, 0.52); }
+.ec-ba > .ec-now { background: rgba(218, 212, 245, 0.38); color: var(--ink); }
+.ec-ba > .ec-now.ec-col-h { color: var(--ink); }
+.ec-ba > div { padding: clamp(13px, 1.5vw, 17px) clamp(20px, 2.4vw, 30px);
+  font-size: var(--fs-body); line-height: 1.5; border-top: 1px solid var(--line); }
+.ec-ba > .ec-col-h { border-top: 0; }
+.ec-ba > .ec-was { color: var(--muted); }
+.ec-ba > .ec-now { color: var(--ink); }
+/* the corners, so the two columns still read as two blocks */
+.ec-ba > :nth-child(1) { border-radius: var(--radius) 0 0 0; }
+.ec-ba > :nth-child(2) { border-radius: 0 var(--radius) 0 0; }
+.ec-ba > :nth-last-child(2) { border-radius: 0 0 0 var(--radius); }
+.ec-ba > :last-child { border-radius: 0 0 var(--radius) 0; }
 
 @media (max-width: 980px) {
   .ec-hero-grid, .ec-lead { grid-template-columns: 1fr; gap: 30px; }
   .ec-split { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 860px) {
-  .ec-slabs, .ec-ba { grid-template-columns: 1fr; }
-  .bf > li { grid-template-columns: 2.4rem minmax(0, 1fr); }
-  .bf-body { grid-column: 2; margin-top: 10px; }
+  .ec-slabs { grid-template-columns: 1fr; }
+  /* Stacked, the pairing is carried by order, so the two headers
+     repeat rather than one column running under the other. */
+  .ec-ba { grid-template-columns: 1fr; }
+  .ec-ba > :nth-child(n) { border-radius: 0; }
+  .ec-ba > :first-child { border-radius: var(--radius) var(--radius) 0 0; }
+  .ec-ba > :last-child { border-radius: 0 0 var(--radius) var(--radius); }
 }
 '''
 
@@ -1152,45 +1201,116 @@ C2_NAV = [('outcomes', 'Outcomes'), ('context', 'The context'), ('role', 'Leader
           ('model', 'The operating model'), ('changed', 'What changed')]
 
 
-ART = ('            <p class="art-cta"><a class="btn btn-outline art-open"\n'
-       '               href="/business-intelligence-demo.mp4"\n'
-       '               data-caption="%s"\n'
-       '               data-poster="/business-intelligence-poster.webp">See the application</a></p>')
+# Each area is written as its own block. Five identical rows was the
+# problem; a loop would only have produced them again.
 
-ITEM = ('        <li>\n'
-        '          <h3 class="bf-h">%s</h3>\n'
-        '          <div class="bf-body">\n'
-        '%s\n'
-        '%s'
+def bf_sections():
+    a = BUILD
+    out = []
+
+    # 01 — the opener. Wide, uncontained. The 30% that used to sit here
+    # is NOT repeated: it is already one of the three figures at the top
+    # of the page, and Amber's note is to avoid repeating a metric
+    # without new context.
+    out.append(
+        '        <li class="bf-open">\n'
+        '          <div>\n'
+        '            <p class="bf-n">01</p>\n'
+        '            <h2 class="bf-h">%s</h2>\n'
         '          </div>\n'
-        '        </li>')
+        '          <div class="bf-copy">\n%s\n          </div>\n'
+        '        </li>' % (a[0]['h'], _ps(a[0]['body'], 12)))
+
+    # 02 — lavender block. The application still is the trigger; the
+    # recording opens over the page.
+    out.append(
+        '        <li class="bf-block bf-lav">\n'
+        '          <div class="bf-two">\n'
+        '            <div>\n'
+        '              <p class="bf-n">02</p>\n'
+        '              <h2 class="bf-h">%s</h2>\n'
+        '              <div class="bf-copy">\n%s\n              </div>\n'
+        '              <p class="bf-link"><a href="/projects/business-intelligence">'
+        'Read the case study on the application<span aria-hidden="true">&nbsp;&rarr;</span></a></p>\n'
+        '            </div>\n'
+        '            <figure class="bf-prev">\n'
+        '              <a class="art-open" href="/business-intelligence-demo.mp4"\n'
+        '                 data-caption="%s" data-poster="/business-intelligence-poster.webp">\n'
+        '                <img src="/business-intelligence-poster.webp"\n'
+        '                     alt="A screen from the marketing intelligence application."\n'
+        '                     width="1280" height="720" loading="lazy" decoding="async">\n'
+        '                <span class="bf-play">See the application</span>\n'
+        '              </a>\n'
+        '              <figcaption>%s</figcaption>\n'
+        '            </figure>\n'
+        '          </div>\n'
+        '        </li>' % (a[1]['h'], _ps(a[1]['body'], 16), ART_CAPTION, ART_CAPTION))
+
+    # 03 — people. Its own shape.
+    out.append(
+        '        <li class="bf-people">\n'
+        '          <p class="bf-n">03</p>\n'
+        '          <h2 class="bf-h">%s</h2>\n'
+        '          <div class="bf-copy">\n%s\n          </div>\n'
+        '          <ul class="bf-acts">\n%s\n          </ul>\n'
+        '        </li>' % (a[2]['h'], _ps(a[2]['body'], 12), _acts()))
+
+    # 04 — the quiet beat. No container, offset right.
+    out.append(
+        '        <li class="bf-quiet">\n'
+        '          <p class="bf-n">04</p>\n'
+        '          <h2 class="bf-h">%s</h2>\n'
+        '          <div class="bf-copy">\n%s\n          </div>\n'
+        '        </li>' % (a[3]['h'], _ps(a[3]['body'], 12)))
+
+    # 05 — commercial, on sage, with the figures at display scale.
+    figs = '\n'.join(
+        '              <div class="bf-fig"><b>%s</b><span>%s</span><em>%s</em></div>' % row
+        for row in a[4]['pair'])
+    out.append(
+        '        <li class="bf-block bf-sage">\n'
+        '          <div class="bf-comm">\n'
+        '            <div>\n'
+        '              <p class="bf-n">05</p>\n'
+        '              <h2 class="bf-h">%s</h2>\n'
+        '              <div class="bf-copy">\n%s\n              </div>\n'
+        '              <p class="bf-link"><a href="/projects/demand-generation-to-revenue">'
+        'Read the case study on connecting demand generation to revenue'
+        '<span aria-hidden="true">&nbsp;&rarr;</span></a></p>\n'
+        '            </div>\n'
+        '            <div class="bf-figs">\n%s\n            </div>\n'
+        '          </div>\n'
+        '        </li>' % (a[4]['h'], _ps(a[4]['body'], 16), figs))
+
+    return '\n'.join(out)
 
 
-def build_item(a, i):
-    """One area of "Building the function".
+def _ps(paras, indent):
+    pad = ' ' * indent
+    return '\n'.join('%s<p>%s</p>' % (pad, p) for p in paras)
 
-    Evidence sits inside the row, under the copy, so a short stat does
-    not open a void beside a long paragraph. Where an area has none the
-    row is just shorter.
+
+def _acts():
+    """What the people work consisted of.
+
+    EVERY LINE HERE IS FROM THE RESUME: "Rebuilt the marketing function,
+    designing roles and developing talent within existing budget
+    parameters", plus Organizational Design and Talent Development in
+    core expertise. There are no named programs, headcounts or outcomes
+    because nothing in any source gives them, and the brief says not to
+    fabricate. This is the one place on the page where real examples
+    would add the most and where I have the least.
     """
-    body = '\n'.join('            <p>%s</p>' % p for p in a['body'])
-    ev = ''
-    if a.get('art'):
-        ev = ART % ART_CAPTION
-    elif a.get('stat'):
-        ev = '            <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % a['stat']
-    elif a.get('pair'):
-        ev = '\n'.join(
-            '            <div class="bf-stat"><b>%s</b><span>%s</span><em>%s</em></div>' % row
-            for row in a['pair'])
-    if ev and not a.get('art'):
-        ev = '            <div class="bf-ev">\n%s\n            </div>\n' % ev
-    elif ev:
-        ev = ev + '\n'
-    if a.get('link'):
-        ev += ('            <p class="bf-link"><a href="%s">%s'
-               '<span aria-hidden="true">&nbsp;&rarr;</span></a></p>\n' % a['link'])
-    return ITEM % (a['h'], body, ev)
+    rows = [('Roles drawn for the next stage',
+             'Not for the work in front of the team, which is the easier and more expensive habit.'),
+            ('Talent developed in place',
+             'Which of the roles existed, which could be grown into, and which had to be brought in.'),
+            ('Inside the budget that existed',
+             'The function was rebuilt without a case for a bigger one.')]
+    return '\n'.join(
+        '            <li><strong>%s</strong><span>%s</span></li>' % r for r in rows)
+
+
 
 
 def direction_c2():
@@ -1200,9 +1320,11 @@ def direction_c2():
     lead = RESULTS[0]
     pmeta = '\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % kv for kv in HERO_META)
     nav = '\n'.join('          <li><a href="#%s">%s</a></li>' % n for n in C2_NAV)
-    build = '\n'.join(build_item(a, i) for i, a in enumerate(BUILD))
-    was = '\n'.join('            <li>%s</li>' % r[0] for r in BA)
-    now = '\n'.join('            <li>%s</li>' % r[1] for r in BA)
+    build = bf_sections()
+    # Paired rows, so the left and the right of each line sit on one
+    # grid row and cannot drift apart when a line wraps.
+    barows = '\n'.join('        <div class="ec-was">%s</div>\n'
+                       '        <div class="ec-now">%s</div>' % r for r in BA)
     spine = '\n'.join('          <li><span class="ec-sp-when">%s</span><span class="ec-sp-t">%s</span>'
                       '<p>%s</p></li>' % r for r in LADDER)
     role = '\n'.join('          <p>%s</p>' % p for p in ROLE_BODY)
@@ -1309,18 +1431,9 @@ def direction_c2():
         </div>
       </div>
       <div class="ec-ba">
-        <div class="ec-col ec-col-was">
-          <p class="ec-col-h">The starting point</p>
-          <ul>
-%(was)s
-          </ul>
-        </div>
-        <div class="ec-col ec-col-now">
-          <p class="ec-col-h">The capabilities established</p>
-          <ul>
-%(now)s
-          </ul>
-        </div>
+        <p class="ec-col-h ec-was">The starting point</p>
+        <p class="ec-col-h ec-now">The capabilities established</p>
+%(barows)s
       </div>
     </section>
    </div>
@@ -1331,7 +1444,7 @@ def direction_c2():
 ''' % dict(eyebrow=EYEBROW, h1=H1, deck=DECK, role_title=HERO_ROLE, pmeta=pmeta, nav=nav,
            ln=lead[0], lw=lead[1], lwhen=lead[2], slabs=slabs, note=RESULTS_NOTE,
            insight=INSIGHT, insight_body=insight, role=role, spine=spine, build=build,
-           extra=EXTRA, close=CLOSE, was=was, now=now, rel=rel, cta=cta)
+           extra=EXTRA, close=CLOSE, barows=barows, rel=rel, cta=cta)
     page('concept-c2', 'Concept C, second iteration',
          'Concept C &middot; iteration 2', C2_CSS, body)
 
@@ -1367,8 +1480,8 @@ BUILD = [
               'scenario-based financial planning. The budget is argued in the same language as every '
               'other commercial case, which matters more than it sounds: <strong>marketing budgets get '
               'cut when nobody outside marketing can explain them.</strong>'],
-        stat=('30%', 'forecast year-over-year reduction in professional services spending',
-              '2026 forecast'),
+        # No stat. 30% is already one of the three figures at the top of
+        # the page, and a metric does not repeat without new context.
     ),
     dict(
         n='02', h='Marketing intelligence and application development',
