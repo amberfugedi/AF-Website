@@ -402,6 +402,15 @@
        announced by its filename until one is set (2026-07 audit) */
     img.alt = "";
     stage.insertBefore(img, cap);
+    /* A case study can offer a recording rather than a still. One stage,
+       two elements, and only the one in use is in the accessibility tree:
+       swapping src on a single element cannot do both. */
+    var vid = document.createElement("video");
+    vid.setAttribute("controls", "");
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("preload", "none");
+    vid.hidden = true;
+    stage.insertBefore(vid, cap);
     document.body.appendChild(lb);
     var count = lb.querySelector(".lb-count");
     var prev = lb.querySelector(".lb-prev");
@@ -411,8 +420,22 @@
 
     var show = function (i) {
       at = (i + group.length) % group.length;
-      img.src = group[at].href;
-      img.alt = group[at].cap;
+      var href = group[at].href;
+      var isVid = /\.(mp4|webm|mov)(\?|$)/i.test(href);
+      vid.pause();
+      if (isVid) {
+        img.hidden = true;
+        img.removeAttribute("src");
+        vid.hidden = false;
+        vid.poster = group[at].poster || "";
+        vid.src = href;
+      } else {
+        vid.hidden = true;
+        vid.removeAttribute("src");
+        img.hidden = false;
+        img.src = href;
+        img.alt = group[at].cap;
+      }
       cap.textContent = group[at].cap;
       count.textContent = group.length > 1 ? at + 1 + " / " + group.length : "";
       var many = group.length > 1;
@@ -432,7 +455,8 @@
           return { href: l.getAttribute("href"), cap: l.getAttribute("data-caption") || "", el: l };
         });
       }
-      var list = [{ href: a.getAttribute("href"), cap: a.getAttribute("data-caption") || "", el: a }];
+      var list = [{ href: a.getAttribute("href"), cap: a.getAttribute("data-caption") || "",
+                   poster: a.getAttribute("data-poster") || "", el: a }];
       var more = a.getAttribute("data-more");
       if (more) {
         try {
