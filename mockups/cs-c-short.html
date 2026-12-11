@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Option C &#8212; the feature (short)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.cx-flag { background: var(--ink); color: var(--bg); margin: 0;
+  font-family: var(--font-body); font-size: 13px; line-height: 1.5; padding: 10px 20px; text-align: center; }
+.cx-flag a { color: var(--butter, #FCE4C4); }
+.cx-flag strong { letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; }
+main { padding-bottom: 60px; }
+/* styles.css carries a global `section { padding: 104px 0 }`. Each
+   concept owns its own vertical rhythm, so it is reset here rather than
+   fought with in three places. */
+main section { padding: 0; }
+
+.cs { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.cs-narrow { max-width: 760px; }
+.cs-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.cs-eyebrow-coral { color: var(--coral-deep); }
+.cs-h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1);
+  line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); margin: 14px 0 0;
+  text-wrap: balance; }
+.cs-deck { font-size: var(--fs-intro); line-height: 1.55; color: var(--body); margin: 20px 0 0; }
+.cs-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2);
+  line-height: 1.2; color: var(--ink); margin: 0; text-wrap: balance; }
+.cs-h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.26; color: var(--ink); margin: 0; }
+.cs-p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); margin: 0; }
+.cs-p + .cs-p { margin-top: 16px; }
+.cs-p strong { color: var(--ink); font-weight: 600; }
+.cs-sec { padding: clamp(40px, 4.8vw, 76px) 0 0; }
+.cs-calls { list-style: none; margin: 18px 0 0; padding: 0; }
+.cs-calls li { border-top: 1px solid var(--line); padding: 16px 0; }
+.cs-calls p { margin: 8px 0 0; font-size: var(--fs-body); line-height: 1.6; color: var(--body); }
+
+/* ===== A: the record =====
+   The engagement details stop being a sidebar and become the masthead.
+   On a 244-word page the structured facts are most of what there is, so
+   they get the typographic weight instead of a 180px aside. */
+.a-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0; border-top: 1px solid var(--ink); margin-top: clamp(30px, 3.4vw, 46px); }
+.a-record > div { padding: 18px clamp(14px, 1.6vw, 24px) 20px 0; border-right: 1px solid var(--line); }
+.a-record > div:last-child { border-right: 0; }
+.a-record dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.a-record dd { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.26; color: var(--ink); margin: 8px 0 0; }
+.a-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: clamp(16px, 2vw, 28px); margin-top: clamp(30px, 3.4vw, 46px);
+  padding-top: 26px; border-top: 1px solid var(--line); }
+.a-fig-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); display: block; }
+.a-fig-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink);
+  display: block; margin-top: 10px; }
+.a-fig-t { font-size: var(--fs-small); color: var(--muted); display: block; margin-top: 6px; }
+
+/* ===== B: the arc =====
+   Three labelled beats, derived from what every page has. The labels do
+   the storytelling when the prose cannot. */
+.b-beat { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: clamp(20px, 3vw, 48px);
+  padding: clamp(32px, 3.6vw, 56px) 0; border-top: 1px solid var(--line); align-items: start; }
+.b-beat-k { position: sticky; top: calc(var(--nav-h) + 20px); }
+.b-beat-n { font-family: var(--font-display); font-weight: 400;
+  font-variant-numeric: tabular-nums; font-size: var(--fs-h2); line-height: 1;
+  color: var(--coral-deep); display: block; }
+.b-beat-l { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block;
+  margin-top: 10px; }
+.b-body > * + * { margin-top: clamp(24px, 2.8vw, 36px); }
+.b-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px clamp(18px, 2vw, 32px); margin: 0; }
+.b-meta dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.b-meta dd { font-size: var(--fs-body); line-height: 1.45; color: var(--ink); margin: 5px 0 0; }
+.b-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: clamp(16px, 2vw, 26px); }
+.b-fig-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.6rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); display: block; }
+
+/* ===== C: the feature =====
+   Magazine treatment. Engaging through typography alone, which is the
+   only lever that does not need more content. */
+.c-open { padding: clamp(44px, 5.6vw, 96px) 0 0; }
+.c-h1 { font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2.75rem, 1.9rem + 3.4vw, 5rem); line-height: 1.04; letter-spacing: -0.025em;
+  color: var(--ink); margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+.c-deck { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.5; color: var(--body);
+  margin: 26px 0 0; max-width: 34em; }
+.c-rule { border: 0; border-top: 1px solid var(--ink); margin: clamp(32px, 3.6vw, 52px) 0 0; }
+.c-meta-row { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 3vw, 44px); margin-top: 18px; }
+.c-meta-row div { font-size: var(--fs-small); color: var(--muted); }
+.c-meta-row b { color: var(--ink); font-weight: 600; }
+.c-body { max-width: 68ch; }
+.c-body > .cs-p:first-of-type::first-line { font-variant-caps: small-caps;
+  letter-spacing: 0.02em; }
+.c-pull { margin: clamp(34px, 3.8vw, 56px) 0; padding: 0 0 0 clamp(20px, 2.4vw, 32px);
+  border-left: 3px solid var(--lavender-mark); max-width: 30ch; }
+.c-pull p { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h3);
+  line-height: 1.26; color: var(--ink); margin: 0; }
+.c-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: clamp(18px, 2.4vw, 34px); margin: clamp(34px, 3.8vw, 56px) 0;
+  padding: 26px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.c-fig-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2.1rem, 1.6rem + 2vw, 3.25rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); display: block; }
+
+@media (max-width: 860px) {
+  .a-record > div { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
+  .a-record > div:last-child { border-bottom: 0; }
+  .b-beat { grid-template-columns: 1fr; gap: 14px; }
+  .b-beat-k { position: static; display: flex; align-items: baseline; gap: 14px; }
+  .b-beat-l { margin-top: 0; }
+}
+
+</style>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="cx-flag"><strong>Option C &#183; the feature</strong> Magazine typography: a large opening, a pull-quote lifted from the page&#8217;s own emphasis, figures as a wide break. Rendered on <strong>a2-exteriors</strong>, 244 words.</p>
+  <div class="aura" aria-hidden="true">
+    <span class="aura-blob aura-blob-1"></span>
+    <span class="aura-blob aura-blob-2"></span>
+    <span class="aura-blob aura-blob-3"></span>
+    <span class="aura-blob aura-blob-4"></span>
+  </div>
+  <!-- ============ SHARED NAV — keep in sync across all pages ============
+       Only the aria-current="page" attribute changes per page. -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/expertise">Expertise</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/projects" aria-current="true">Work</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="work-menu" aria-label="Show work categories"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Work</span>
+          <ul class="nav-drop-menu" id="work-menu">
+            <li><a href="/projects#in-house">Marketing leadership &amp; growth</a></li>
+            <li><a href="/projects#client-work">Consulting &amp; client work</a></li>
+            <li><a href="/projects#builds">Systems, technology &amp; AI</a></li>
+            <li><a href="/projects#independent">Independent &amp; industry</a></li>
+          </ul>
+        </li>
+        <li><a href="/my-approach">My Approach</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Services</span>
+          <ul class="nav-drop-menu" id="services-menu">
+            <li><a href="/services/consulting">Consulting</a></li>
+            <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+            <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+            <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+          </ul>
+        </li>
+        <li class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="shop-menu">Shop<span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Shop</span>
+          <ul class="nav-drop-menu" id="shop-menu">
+            <li><a href="/courses">Courses</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+        <!-- Student login pulled 2026-08-22: learn.amberfugedi.com returns 502. Restore per TODO.md. -->
+        <li class="nav-note" aria-hidden="true"><span>Have something in mind?</span></li>
+        <li><a class="nav-cta" href="/about#contact">Let's talk</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- ============ /SHARED NAV ============ -->
+<main id="main">
+    <section class="cs c-open">
+      <a class="cst-back" href="/projects">All case studies</a>
+      <p class="cs-eyebrow cs-eyebrow-coral">Consulting &amp; Client Work</p>
+      <h1 class="c-h1">A brand built from the ground up, carried onto every job site</h1>
+      <p class="c-deck">A small pressure washing company doing quality work, ready for a brand to match it.</p>
+      <hr class="c-rule">
+      <div class="c-meta-row">
+        <div>Client &nbsp;<b>A2 Exteriors</b></div>
+        <div>Industry &nbsp;<b>Pressure washing</b></div>
+        <div>Role &nbsp;<b>Consultant</b></div>
+        <div>Focus &nbsp;<b>Brand identity, print and signage, marketing planning</b></div>
+      </div>
+    </section>
+
+    <section class="cs cs-sec">
+      <div class="c-body">
+        <h2 class="cs-h2">The engagement</h2>
+        <p class="cs-p">A small pressure washing company doing quality work, ready for a brand to match it. Built from the ground up and carried onto what local service work actually runs on: yard signs, door hangers, flyers, the whole print kit. A consistent look on every job site and doorstep in the service area.</p>
+      </div>
+
+
+      <div class="c-body">
+
+      </div>
+    </section>
+
+    <section class="cst-related" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="cst-rel-panel reveal">
+          <p class="cst-rel-eyebrow">Related work</p>
+          <h2 class="cst-rel-h" id="rel-title">Explore more case studies.</h2>
+          <ul class="cst-rel-grid">
+            <li><a href="/projects/demand-generation-to-revenue"><span class="cst-rel-tag">Marketing leadership &amp; growth</span><span class="cst-rel-name">Connecting demand generation to revenue</span><span class="cst-rel-what">The commercial half of the same job: marketing and sales working to one outcome.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+            <li><a href="/projects/business-intelligence"><span class="cst-rel-tag">Systems, technology &amp; AI</span><span class="cst-rel-name">Building the reporting the business plans from</span><span class="cst-rel-what">The reporting the planning work runs on, and the application behind it.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+          </ul>
+          <p class="cst-rel-all"><a href="/projects">View all case studies<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pre-footer CTA ============ -->
+    <section class="cta-band-wrap" aria-label="Get in touch">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>Let&#8217;s figure out what <span class="tab-em tab-butter">comes next.</span></h2>
+          <p>Share what you&#8217;re trying to accomplish, what feels unclear, or where you need support.</p>
+          <a class="btn btn-arrow" href="/about#contact">Let&#8217;s talk</a>
+        </div>
+      </div>
+    </section>
+
+
+</main>
+  <!-- ============ SHARED FOOTER — keep in sync across all pages ============
+       Brand block, three labelled link columns, then a bottom bar.
+       404.html carries this same markup with a leading slash on every
+       internal href; everything else is relative. -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+          <p>Marketing strategy, fractional leadership, workflow and AI, and practical courses. Based in Connecticut.</p>
+        </div>
+
+        <div class="footer-cols">
+          <nav class="footer-col" aria-labelledby="ft-work">
+            <p class="footer-head" id="ft-work">What I do</p>
+            <ul>
+              <li><a href="/expertise">Expertise</a></li>
+              <li><a href="/projects">Work</a></li>
+              <li><a href="/my-approach">My Approach</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-svc">
+            <p class="footer-head" id="ft-svc">Services</p>
+            <ul>
+              <li><a href="/services/consulting">Consulting</a></li>
+              <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+              <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+              <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+              <li><a href="/services">All services</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-shop">
+            <p class="footer-head" id="ft-shop">Shop</p>
+            <ul>
+              <li><a href="/courses">Courses</a></li>
+              <!-- Student login pulled 2026-08-22: subdomain returns 502. Restore per TODO.md. -->
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-talk">
+            <p class="footer-head" id="ft-talk">Get in touch</p>
+            <ul>
+              <li><a href="/about">About Amber</a></li>
+              <li><a href="/about#contact">Start a conversation</a></li>
+              <li><a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/amberfugedi" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>© <span id="year">2026</span> Amber Fugedi · Connecticut, USA</p>
+        <p class="footer-legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============ /SHARED FOOTER ============ -->
+<script src="/main.js" defer></script>
+</body>
+</html>
