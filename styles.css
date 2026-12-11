@@ -5393,10 +5393,19 @@ section[aria-labelledby="chapters-title"] { padding-top: clamp(72px, 8vw, 104px)
    so its real gap is 312px. A bridge carries a line of copy and this
    pass adds no copy, so About takes the spacing alone — one extra
    rhythm unit on the two transitions Amber named, landing on the same
-   312px the rest of the site already uses. */
+   312px the rest of the site already uses.
+
    Not on the head joint: that one has its own documented value
    (60-90px, July 2026), and putting a rhythm unit there pushed it back
-   to the 184px it measured before that fix. */
+   to the 184px it measured before that fix.
+
+   (2026-12-11: this block used to close after "already uses", leaving
+   the paragraph above as bare text in the stylesheet and a stray
+   terminator after it. The parser dropped the .ab-air rule that
+   follows, so the margin computed 0 and About never got the extra
+   rhythm unit this comment describes. Same mistake caught in the case
+   study measure block on the same day — a continued comment needs a
+   blank line, not a second close.) */
 .ab-air { margin-top: clamp(48px, 7.2vw, 104px); }
 
 /* NO PANELS ON ABOUT. The beliefs and the pullouts spent one revision
@@ -8773,11 +8782,24 @@ footer p,
    still want the full column, and that asymmetry is more visible than
    the eleven characters. Below about 810px of viewport the column is
    already narrower than this and the cap does nothing, so phones and
-   tablets are unaffected. */
+   tablets are unaffected.
+
+   There are TWO case study templates and the measure has to name both.
+   The seven generated pages use .cst-sec; the flagship uses
+   .cst-chapter with h2.cst-h and h2.cst-insight. Capping only .cst-sec
+   left the flagship's headings at the full 1240px column over prose at
+   760 — heading wider than the text beneath it, the same mismatch
+   inverted (Amber, 2026-12-11, and the verification printed it: every
+   other page reported matching right edges and the flagship reported
+   none, because it has no .cst-sec holding both a heading and a
+   paragraph). Any new section wrapper has to be added here too. */
 .cst-body { --cst-measure: 760px; }
 .cst-body .cst-sec > p,
 .cst-body .cst-sec > h2,
 .cst-body .cst-sec > h3,
+.cst-body .cst-chapter > h2,
+.cst-body .cst-chapter > h3,
+.cst-body .cst-chapter > p,
 .cst-body .cst-col > p,
 .cst-body .cst-calls,
 .cst-body .cst-ws,
