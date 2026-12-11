@@ -182,35 +182,37 @@
     <nav class="anchor-nav pf-tabs" id="all" aria-label="Filter work by category">
       <div class="wrap">
         <ul>
-          <li><a href="#all" data-cat="all" aria-current="true">All work</a></li>
+          <li><a href="#featured" data-cat="featured" aria-current="true">Featured</a></li>
           <li><a href="#in-house" data-cat="leadership">Leadership &amp; growth</a></li>
-          <li><a href="#client-work" data-cat="client">Consulting &amp; client work</a></li>
-          <li><a href="#builds" data-cat="systems">Systems, technology &amp; AI</a></li>
+          <li><a href="#client-work" data-cat="client">Consulting &amp; client</a></li>
+          <li><a href="#builds" data-cat="systems">Systems &amp; AI</a></li>
           <li><a href="#independent" data-cat="independent">Independent &amp; industry</a></li>
+          <li><a href="#all" data-cat="all">All work</a></li>
         </ul>
       </div>
     </nav>
 
     <!-- ============ Featured work ============
-         A curated five above the categorised sections, so a reader who
-         does not know which category they are gets the strongest work
-         without choosing first. It sits OUTSIDE the filter: it carries
-         no data-cat, so filtering to one category leaves it in place as
-         the page's standing introduction rather than flickering in and
-         out. Every card here also appears in its own category below;
-         that repetition is the point of a highlights strip.
-         (Amber, 2026-12-11, from a Stitch layout.) -->
-    <section class="pf-featured" aria-labelledby="featured-title">
+         The curated five ARE the landing view: "Featured" is the default
+         tab, and the four categorised sections below stay closed until a
+         reader opens one (Amber, 2026-12-11: "i also dont want to show
+         all work, i want it listed as featured"). So this is a sixth
+         filter state rather than a strip above the filter — it carries
+         data-cat="featured" and hides as a block when any other tab is
+         chosen. Every card here also appears in its own category below;
+         that repetition is the point of a highlights view.
+         Following the Stitch layout Amber sent, 2026-12-11. -->
+    <section class="pf-featured" id="featured" data-cat="featured" aria-labelledby="featured-title">
       <div class="wrap">
         <div class="pf-featured-head reveal">
           <div>
             <p class="pf-featured-eyebrow">Curated highlights</p>
             <h2 class="section-title" id="featured-title">Selected work across leadership, clients and systems</h2>
           </div>
-          <p class="pf-featured-all"><a class="arrow-link" href="#in-house">Browse the full archive</a></p>
+          <p class="pf-featured-all"><a class="arrow-link" href="#all" data-cat="all">Browse the full archive</a></p>
         </div>
 
-        <article class="card card-wide reveal" data-cat="leadership">
+        <article class="card card-wide reveal">
           <span class="card-head"><span class="card-tag">In-house &middot; B2B SaaS</span><span class="card-chip">119% organic MQLs &middot; 30% spend reduction</span></span>
           <h3>Building a marketing function for its next stage of growth</h3>
           <p>The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</p>
@@ -218,25 +220,25 @@
         </article>
 
         <div class="card-grid pf-featured-grid">
-          <article class="card reveal" data-cat="leadership">
+          <article class="card reveal">
             <span class="card-head"><span class="card-tag">In-house &middot; Revenue alignment</span><span class="card-chip">421% YoY bookings</span></span>
             <h3>Connecting demand generation to revenue</h3>
             <p>Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</p>
             <a class="arrow-link" href="/projects/demand-generation-to-revenue">Read the case study</a>
           </article>
-          <article class="card reveal" data-delay="1" data-cat="client">
+          <article class="card reveal" data-delay="1">
             <span class="card-head"><span class="card-tag">Client &middot; Document technology</span><span class="card-chip">115% pipeline</span></span>
             <h3>Repositioning a technology company and rebuilding demand generation</h3>
             <p>A decades-old document technology business moving toward intelligent automation, with marketing rebuilt around who it was now selling to.</p>
             <a class="arrow-link" href="/projects/scan-optics">Read the case study</a>
           </article>
-          <article class="card reveal" data-delay="2" data-cat="leadership">
+          <article class="card reveal" data-delay="2">
             <span class="card-head"><span class="card-tag">Leadership &middot; Organizational</span><span class="card-chip">Team independence</span></span>
             <h3>Building a culture team designed to sustain itself</h3>
             <p>Organizational leadership outside marketing: chairs with real ownership, quarterly objectives, and a team that kept running without me.</p>
             <a class="arrow-link" href="/projects/culture-team">Read the case study</a>
           </article>
-          <article class="card reveal" data-cat="client">
+          <article class="card reveal">
             <span class="card-head"><span class="card-tag">Client &middot; Financial services</span><span class="card-chip">Eight years</span></span>
             <h3>MembersFirst CT Federal Credit Union</h3>
             <p>From in-house marketing to an ongoing strategic partnership, guiding digital acquisition, member communications and agency execution.</p>

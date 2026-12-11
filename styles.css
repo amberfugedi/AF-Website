@@ -2573,14 +2573,13 @@ a.bld-item .bld-item-arrow {
    is wide because it is the one a reader should land on if they read
    nothing else, not because the grid needed balancing.
 
-   Deliberately outside the filter: no data-cat, so main.js leaves it
-   alone and the strip stays put while the categories below swap. */
-.pf-featured { padding-top: clamp(30px, 3.4vw, 46px); }
-/* [hidden] loses to `.card { display: flex }`, the same way it loses to
-   `section { display: ... }` on the hub and lost to `.card` on the home
-   page. Written here with the filter rather than discovered after. */
+   It is the sixth filter state and the one the page lands on, so it
+   carries data-cat="featured" and takes the shared section rhythm from
+   `.pf-tabs ~ section[data-cat]` below rather than a padding of its own. */
+/* [hidden] loses to `section { display: ... }` on the hub and lost to
+   `.card { display: flex }` on the home page. Written here with the
+   filter rather than discovered after. */
 .pf-featured[hidden] { display: none; }
-.pf-featured .card[hidden] { display: none; }
 .pf-featured-head {
   display: flex;
   align-items: flex-end;
@@ -9398,10 +9397,14 @@ footer p,
    .tools-section and .showcase). Standard put three 208px joints into
    a page that was already 7.6 screens; Compact makes them 128. 240px
    off the desktop page with no content change. */
-.pf-tabs ~ section[data-cat] { padding-top: 64px; padding-bottom: 64px; }
-/* ...except the first, which sits under the sticky bar and keeps the
-   74px the rest of the site gives that joint. */
-.pf-tabs + section[data-cat] { padding-top: 74px; }
+.pf-tabs ~ section[data-cat] { padding-top: 74px; padding-bottom: 64px; }
+/* 74px is for the one sitting under the sticky bar, which is the joint
+   the rest of the site gives that distance. Every section AFTER a
+   visible one is an internal joint and takes the compact 64. Keyed on
+   :not([hidden]) rather than :first-of-type because which section leads
+   now depends on the filter — Featured leads on landing, a category
+   leads when its tab is chosen. */
+.pf-tabs ~ section[data-cat]:not([hidden]) ~ section[data-cat] { padding-top: 64px; }
 
 .pf-tabs a[aria-current] {
   color: var(--ink);

@@ -267,36 +267,26 @@
        matched by data-cat rather than by identity so the two controls
        cannot disagree about which tab is current. */
     var routers = [].slice.call(document.querySelectorAll(".pf-router a[data-cat]"));
-    var featured = document.querySelector(".pf-featured");
-    var featCards = featured
-      ? [].slice.call(featured.querySelectorAll("[data-cat]"))
-      : [];
+    /* "Browse the full archive", under the featured heading. */
+    var archive = [].slice.call(document.querySelectorAll(".pf-featured-all a[data-cat]"));
+    /* Six states, not five. "featured" is the curated view and the one
+       the page lands on; "all" opens every category and closes featured;
+       a category tab shows that section alone. Featured is filtered as a
+       block — it is a section with data-cat like the others, so the one
+       rule below covers all six (Amber, 2026-12-11: "i also dont want to
+       show all work, i want it listed as featured", and earlier, "all
+       case studies shouldn't show if their tab isn't clicked"). */
     var apply = function (cat) {
       tabs.forEach(function (a) {
         if (a.getAttribute("data-cat") === cat) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
       cats.forEach(function (s) {
-        s.hidden = cat !== "all" && s.getAttribute("data-cat") !== cat;
+        var own = s.getAttribute("data-cat");
+        s.hidden = cat === "all" ? own === "featured" : own !== cat;
       });
-      /* The featured strip filters card by card, not as a block. It used
-         to sit outside the filter entirely, so choosing "Consulting and
-         client work" left leadership and systems case studies on screen
-         above the results, which is the opposite of what a filter is for
-         (Amber, 2026-12-11: "all case studies shouldn't show if their tab
-         isn't clicked"). When nothing in it matches, the whole strip goes
-         with its heading rather than leaving a title over an empty row. */
-      if (featured) {
-        var shown = 0;
-        featCards.forEach(function (c) {
-          var hide = cat !== "all" && c.getAttribute("data-cat") !== cat;
-          c.hidden = hide;
-          if (!hide) shown++;
-        });
-        featured.hidden = shown === 0;
-      }
     };
-    tabs.concat(routers).forEach(function (a) {
+    tabs.concat(routers, archive).forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
         apply(a.getAttribute("data-cat"));
@@ -310,8 +300,10 @@
       });
     });
     /* A hash that names a CATEGORY selects that tab. A hash that names a
-       row (#perq) deliberately does not, or a deep link to one project
-       would hide the other three categories.
+       ROW (#perq) selects the category that row lives in — it used to be
+       ignored, which was safe while every section was on screen anyway,
+       but now that the page lands on Featured an ignored hash would
+       scroll to something the filter had just closed.
        On hashchange as well as on load: the nav's Work menu points at
        /projects#in-house and friends, so clicking one while already on
        this page changes the hash without a navigation. Without the
@@ -319,9 +311,21 @@
        left hidden. */
     var fromHash = function () {
       var hash = location.hash.slice(1);
-      if (!hash) return;
-      var match = tabs.filter(function (a) { return a.getAttribute("href") === "#" + hash; })[0];
-      if (match) apply(match.getAttribute("data-cat"));
+      var target = hash ? document.getElementById(hash) : null;
+      var match = hash
+        ? tabs.filter(function (a) { return a.getAttribute("href") === "#" + hash; })[0]
+        : null;
+      if (match) {
+        apply(match.getAttribute("data-cat"));
+        return;
+      }
+      var within = target && target.closest ? target.closest("section[data-cat]") : null;
+      /* No hash, or one that names nothing on this page: the curated view.
+         It is the landing state, not a strip above the categories. */
+      apply(within ? within.getAttribute("data-cat") : "featured");
+      /* The browser scrolled to the row while every section was still open.
+         Hiding the other categories moves it, so put it back. */
+      if (target && within) target.scrollIntoView();
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
