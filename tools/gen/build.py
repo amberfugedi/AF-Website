@@ -161,6 +161,15 @@ CASES.append(dict(
     meta=[('Context', 'Senior in-house marketing leadership'),
           ('Role', 'Owner of demand generation and marketing investment'),
           ('Focus', 'Demand generation, Sales partnership, pipeline performance, investment planning')],
+    # The page about demand generation carried no figures, while two
+    # approved ones about demand generation sat only on the flagship.
+    # This page names no employer, so the rule the figures travel under
+    # -- never beside a named company -- still holds. Wording is the
+    # flagship's, unchanged.
+    band=([('80%', 'of new customers sourced by marketing', '2026 to date'),
+           ('80% / 50%', 'more paid search conversions, at half the cost per conversion', '')],
+          'The results came from the whole team and the wider business working toward the '
+          'same targets.'),
     blocks=[
         sec('The business context',
             'Marketing and sales usually measure different things. Marketing counts what it generates. Sales counts what it closes. Both sets of numbers are accurate, and neither one answers the question the business actually has, which is whether the money going into demand generation is turning into revenue.',
