@@ -2530,6 +2530,12 @@ a.bld-item .bld-item-arrow {
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
               background-color 0.2s var(--ease);
 }
+/* [hidden] alone loses to `.card { display: flex }`, exactly as it loses
+   to `section { display: ... }` on the Work hub further down. The
+   attribute was being set correctly and the cards stayed on screen
+   (Amber, 2026-12-11: "the tabs on the homepage dont change the
+   blocks"). Same trap, same fix, second time in this file. */
+#hw-grid .card[hidden] { display: none; }
 .hw-filter button:hover { border-color: var(--coral-deep); color: var(--ink); }
 .hw-filter button[aria-pressed="true"] {
   color: var(--bg-raised);
