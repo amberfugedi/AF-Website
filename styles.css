@@ -8751,12 +8751,39 @@ footer p,
    .hw-people. Run across the full column it reads as an empty slab with
    a sentence in it. */
 .cst-body .quote-card { max-width: 640px; }
-/* No max-width. It was 26ch, which broke "From inside the credit union
-   to outside it" after "credit" and "Senior marketing direction,
-   supported by specialist execution" after the comma, while the prose
-   under them ran the full column. Headings match the column now
-   (Amber, 2026-12-10). text-wrap: balance keeps a heading that does
-   wrap from leaving one word on the second line. */
+
+/* The reading measure. The column is .wrap, 1120px less 48px of padding,
+   so body prose ran 1072px wide — 129 to 132 characters per line at
+   18px, about double a comfortable line and the widest text anywhere on
+   the site (measured across all 23 pages, 2026-12-11: median 63 cpl,
+   p90 129, and every one of those 129s was in here).
+
+   A px value rather than a ch value, which is what the hero ledes use
+   (46ch, 52ch). ch resolves against each element's own font-size, so a
+   38px heading and the 18px prose under it would cap at different
+   widths and lose their shared right edge. Losing that edge is exactly
+   what Amber objected to on 2026-12-10, when headings capped at 26ch
+   broke "From inside the credit union to outside it" after "credit"
+   while the prose beside them ran the full column. One px measure, one
+   edge, headings and prose together.
+
+   760px, not 660: 660 reads marginally better (70 cpl against 81) but
+   leaves the text a narrow ribbon inside a 1120px wrap while the
+   figures strip, the before/after rows and the workstream numerals all
+   still want the full column, and that asymmetry is more visible than
+   the eleven characters. Below about 810px of viewport the column is
+   already narrower than this and the cap does nothing, so phones and
+   tablets are unaffected. */
+.cst-body { --cst-measure: 760px; }
+.cst-body .cst-sec > p,
+.cst-body .cst-sec > h2,
+.cst-body .cst-sec > h3,
+.cst-body .cst-col > p,
+.cst-body .cst-calls,
+.cst-body .cst-ws,
+.cst-body .cst-ba-rows { max-width: var(--cst-measure); }
+/* text-wrap: balance keeps a heading that does wrap from leaving one
+   word on the second line. */
 /* --fs-h2, not --fs-h3. Every section heading on the site is 38/28:
    .section-title on the other twenty pages, .cst-h on the flagship.
    The seven generated case studies were the only pages at 28/22, a
@@ -8770,7 +8797,10 @@ footer p,
   margin-bottom: 14px;
   text-wrap: balance;
 }
-.cst-sec p { color: var(--body); max-width: none; line-height: 1.6; }
+/* max-width is set by the reading measure above, not reset to none here:
+   this rule used to beat it and was why the column had no measure at
+   all. */
+.cst-sec p { color: var(--body); line-height: 1.6; }
 .cst-sec p + p { margin-top: 14px; }
 
 /* Leadership decisions. Numbered, serif numerals in the margin, hairline
@@ -9273,7 +9303,18 @@ footer p,
    stamp is a caption. The two were both 14 and read as one block. */
 .cst-res-w { display: block; margin-top: 12px; color: var(--ink); font-size: var(--fs-body); line-height: 1.45; }
 .cst-res-when { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-eyebrow); line-height: 1.4; }
-.cst-res-note { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-eyebrow); line-height: 1.5; max-width: 80ch; }
+/* 64ch, not 80ch and not --cst-measure. Two corrections in one line
+   (2026-12-11). First, a ch is the width of "0", narrower in Manrope
+   than the average lowercase letter, so 80ch rendered 94 real
+   characters per line — this note was the one block still over 85 after
+   the reading measure went in. Second, --cst-measure is wrong here even
+   though it is the measure for everything else in the column: it is a
+   px value tuned for 18px prose, and this note is 14px, so the same
+   760px buys 101 characters rather than 79. A px measure cannot serve
+   two font sizes. ch can, which is why it belongs on this one block and
+   nowhere else in .cst-body — the rest of the column shares one right
+   edge and so has to share one px value. 64ch lands at 75. */
+.cst-res-note { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-eyebrow); line-height: 1.5; max-width: 64ch; }
 
 /* ---- 4. Sticky section navigation ---- */
 /* Only on the long cases. It sits under the site header, so its own
