@@ -567,6 +567,132 @@ CSS = '''
 '''
 
 
+
+# ===================================================================== E2
+# Ported back from Framer, 2026-12-11. Amber: "port it back to the
+# generator". Everything below was decided in the Framer tree and is
+# written here because CLAUDE.md is explicit that the generators are the
+# source of truth and the HTML is output.
+#
+# What the Framer round changed, in the order the problems were found:
+#   1. The aura was missing entirely -- the page rendered on flat cream.
+#   2. A coral italic clause in the H1 was a device off the reference
+#      stylesheet, not ours. Five live pages use a pastel highlighter
+#      tab instead, so this uses the live .tab-em .tab-blush classes.
+#   3. The five workstream numbers ran 02, 05, 01, 03, 04 down the page.
+#   4. One grid with `fit` rows let every card hug its own content, so
+#      no row lined up. Two grids, one per row, fixes it.
+#   5. Full-strength --lavender and --sage as card fills already mean
+#      "Workflow and AI" and "Fractional leadership" on the live site,
+#      and a third colour-coding set is capped out. All five cards are
+#      white.
+#   6. 26 rounded panels, 11 nested. DIGITAL-SYSTEM.md 8: "If content
+#      does not need containing, do not contain it."
+#   7. Every narrative section had a 5fr/7fr split header. The live
+#      template is a reading column: 32 text elements, 3 left edges.
+#      That split is a services-page device and it was the actual
+#      reason the page read wrong as a case study.
+
+E2_CSS = '''
+/* ---- reading column: headings sit above their own prose ---- */
+.e2-sec { padding: clamp(44px, 5.2vw, 84px) 0 0; }
+.e2-col { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.e2-col > * { width: 100%; }
+.e2-h { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2);
+  line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin: 10px 0 0;
+  max-width: 20ch; text-wrap: balance; }
+.e2-h em { font-style: italic; }
+.e2-body { max-width: 68ch; }
+.e2-body > p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); margin: 0; }
+.e2-body > p + p { margin-top: 16px; }
+.e2-body strong { color: var(--ink); font-weight: 600; }
+
+/* ---- figures: a hairline, not a panel ---- */
+.e2-res-head { display: flex; justify-content: space-between; gap: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.e2-res { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 24px; }
+.e2-res > div { padding: 0 clamp(14px, 1.6vw, 26px); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px; }
+.e2-res > div:first-child { border-left: 0; padding-left: 0; }
+.e2-res-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.e2-res-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.e2-res-t { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.e2-res-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 22px 0 0; max-width: 72ch; }
+
+/* ---- the scope of the function: a hairline list, no card ---- */
+.e2-cover { list-style: none; margin: 4px 0 0; padding: 0; max-width: 420px; }
+.e2-cover li { border-top: 1px solid var(--line); padding: 11px 0;
+  font-size: var(--fs-body); color: var(--body); }
+
+/* ---- the five areas: two rows, five white cards ---- */
+.e2-rows { display: grid; gap: clamp(16px, 1.8vw, 20px);
+  margin-top: clamp(28px, 3.2vw, 42px); }
+.e2-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 20px);
+  align-items: stretch; }
+.e2-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 1.8vw, 20px);
+  align-items: stretch; }
+.e2-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); display: flex; flex-direction: column; min-width: 0; }
+.e2-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 16px; }
+.e2-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep); }
+.e2-tag { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.e2-card p.e2-join { font-size: var(--fs-small); font-style: italic; line-height: 1.5;
+  color: var(--muted); margin: 0 0 14px; }
+.e2-card h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+.e2-card p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+.e2-card p + p { margin-top: 12px; }
+.e2-card strong { color: var(--ink); font-weight: 600; }
+.e2-lead-in { display: block; font-size: var(--fs-body); font-weight: 600; color: var(--ink);
+  line-height: 1.45; margin: 0 0 10px; }
+.e2-link { display: inline-block; margin-top: 16px; font-size: var(--fs-small);
+  font-weight: 600; color: var(--coral-deep); text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.e2-link:hover { text-decoration-color: var(--coral-deep); }
+
+/* ---- figures beside the commercial narrative: rows, no card ---- */
+.e2-pair { margin-top: 20px; }
+.e2-pair > div { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 16px;
+  align-items: baseline; padding: 14px 0; }
+.e2-pair > div + div { border-top: 1px solid var(--line); }
+.e2-pair-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem);
+  line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.e2-pair-w { font-size: var(--fs-small); line-height: 1.5; color: var(--body); }
+.e2-pair-w span { display: block; color: var(--muted); margin-top: 3px; }
+
+/* ---- what the function can carry now ---- */
+.e2-caps { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; max-width: 760px; }
+.e2-caps li { border-top: 1px solid var(--line); padding: 16px 0;
+  font-size: var(--fs-body); line-height: 1.5; color: var(--ink); }
+
+/* ---- the reflection: the quote, not a slab ---- */
+.e2-reflect { text-align: center; margin: clamp(40px, 5vw, 72px) auto 0; max-width: 920px; }
+.e2-reflect p.e2-reflect-q { font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.5rem); line-height: 1.22;
+  letter-spacing: -0.015em; color: var(--ink); margin: 14px 0 0; text-wrap: balance; }
+
+/* ---- the hero's engagement column ---- */
+.kit-sum dl { margin: 0; }
+.kit-sum dl > div { margin-top: 16px; }
+.kit-sum .kit-eyebrow { margin-top: 24px; padding-top: 22px;
+  border-top: 1px solid var(--line); }
+
+@media (max-width: 1000px) { .e2-row-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .e2-res { grid-template-columns: 1fr; gap: 26px; }
+  .e2-res > div { border-left: 0; padding: 0; }
+  .e2-row-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) { .e2-row-3 { grid-template-columns: 1fr; } }
+'''
+
 # ------------------------------------------------------------- components
 # One function per component. The spec sheet and the assembled page both
 # call these, so a component cannot drift between the two.
@@ -899,7 +1025,7 @@ def jump_nav():
 def render(slug, title, label, note, body):
     nav, foot = shell.blocks()
     html = concepts.PAGE.format(
-        title=title, css=CSS, body=body, nav=concepts.aura() + '\n' + nav, foot=foot,
+        title=title, css=CSS + E2_CSS, body=body, nav=concepts.aura() + '\n' + nav, foot=foot,
         label=label, note=note, bodycls='')
     path = os.path.join(OUT, slug + '.html')
     open(path, 'w').write(html)
@@ -1299,6 +1425,203 @@ def concept_e():
            body)
 
 
+
+
+# ===================================================== E2, the ported page
+
+# The five areas in render order, renumbered so the sequence counts.
+# Numbers are ordinals of presentation, not names of areas: they follow
+# the layout, which is why they are literals here rather than carried on
+# the content.
+E2_AREAS = [
+    dict(n='01', h=PILLARS[0][1], join='',
+         lead='Start from the business plan, not the marketing plan.',
+         body=['The first question was where the company intended to be, and what it would need '
+               'from marketing to get there. I direct the annual marketing budget: resource '
+               'allocation, forecasting and scenario-based financial planning, argued in the same '
+               'language as every other commercial case.']),
+    dict(n='02', h=PILLARS[1][1],
+         join='The plan named what the function had to deliver. The next question was who would '
+              'deliver it.',
+         lead='', body=[PILLARS[1][2], PILLARS[1][3]]),
+    dict(n='03', h=PILLARS[2][1],
+         join='Roles settle who does the work. The operating model settles how it moves.',
+         lead='', body=[PILLARS[2][2], PILLARS[2][3]]),
+    dict(n='04', h='Marketing intelligence and application development', tag='Built, not commissioned',
+         join='A function that can hand work on still needs one account of how that work performed.',
+         lead='', body=APP_BODY, art=True,
+         link=('/projects/business-intelligence', 'Read the case study on the application')),
+    dict(n='05', h='Commercial strategy and execution', tag='Commercial outcome',
+         join='That reading is what the commercial argument runs on.',
+         lead='', body=COMM_BODY, pair=True,
+         link=('/projects/demand-generation-to-revenue',
+               'Read the case study on connecting demand generation to revenue')),
+]
+
+# DRAFT 1, approved 2026-12-11: the two "before" items that had nowhere to
+# live once the comparison stopped being a comparison.
+E2_CONTEXT = [
+    INSIGHT_BODY[0],
+    'The marketing plan gets written first, and each investment gets argued on its own.',
+    INSIGHT_BODY[1],
+]
+
+
+def e2_card(a):
+    bits = ['      <article class="e2-card" id="area-%s">' % a['n']]
+    tag = '<span class="e2-tag">%s</span>' % a.get('tag', '') if a.get('tag') else ''
+    bits.append('        <div class="e2-card-top"><span class="e2-n">%s</span>%s</div>' % (a['n'], tag))
+    if a['join']:
+        bits.append('        <p class="e2-join">%s</p>' % a['join'])
+    bits.append('        <h3>%s</h3>' % a['h'])
+    if a['lead']:
+        bits.append('        <p><span class="e2-lead-in">%s</span></p>' % a['lead'])
+    for p in a['body']:
+        bits.append('        <p>%s</p>' % p)
+    if a.get('art'):
+        bits.append(app_preview())
+    if a.get('pair'):
+        rows = '\n'.join('''          <div>
+            <span class="e2-pair-n">%s</span>
+            <span class="e2-pair-w">%s%s</span>
+          </div>''' % (n, w, '<span>%s</span>' % when if when else '')
+                         for n, w, when in COMM_FIGS)
+        bits.append('        <div class="e2-pair">\n%s\n        </div>' % rows)
+    if a.get('link'):
+        bits.append('        <a class="e2-link" href="%s">%s</a>' % a['link'])
+    bits.append('      </article>')
+    return '\n'.join(bits)
+
+
+def concept_e2():
+    figs = '\n'.join('''        <div>
+          <span class="e2-res-n">%s</span>
+          <span class="e2-res-w">%s</span>
+          <span class="e2-res-t">%s</span>
+        </div>''' % (n, w, when) for n, w, when, _ in FIGS)
+    cover = '\n'.join('        <li>%s</li>' % a for a in concepts.FUNCTION_AREAS)
+    caps = '\n'.join('        <li>%s</li>' % b for _, b in BA)
+    ctx = '\n'.join('        <p>%s</p>' % p for p in E2_CONTEXT)
+    role = '\n'.join('        <p>%s</p>' % p for p in ROLE_BODY)
+    row3 = '\n'.join(e2_card(a) for a in E2_AREAS[:3])
+    row2 = '\n'.join(e2_card(a) for a in E2_AREAS[3:])
+
+    body = '''    <section class="kit-wrap">
+      <div class="kit-lede">
+        <div>
+          <a class="cst-back" href="/projects">All case studies</a>
+          <p class="kit-eyebrow kit-eyebrow-coral">%s</p>
+          <h1 class="kit-lede-h1">Building a marketing function for
+            <span class="tab-em tab-blush">its next stage of growth</span></h1>
+          <p class="kit-lede-deck">%s</p>
+        </div>
+        <div class="kit-sum">
+          <p class="e2-res-n" style="font-size: clamp(3rem, 2.2rem + 3vw, 4.75rem)">421%%</p>
+          <p class="e2-res-w" style="font-size: var(--fs-body); margin-top: 10px">year-over-year
+            growth in marketing-sourced new customer bookings</p>
+          <p class="e2-res-t" style="margin-top: 8px">through October 15, 2026, against the
+            equivalent 2025 period</p>
+          <p class="kit-eyebrow">The engagement</p>
+          <dl>
+%s
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-wrap">
+      <div class="e2-res-head">
+        <span class="kit-eyebrow">Selected outcomes</span>
+        <span class="kit-eyebrow">Dec 2023 &#8211; present</span>
+      </div>
+      <div class="e2-res">
+%s
+      </div>
+      <p class="e2-res-note">%s</p>
+    </section>
+
+%s
+
+    <section class="kit-wrap e2-sec" id="context">
+      <div class="e2-col">
+        <div>
+          <p class="kit-eyebrow">The context</p>
+          <h2 class="e2-h">%s</h2>
+        </div>
+        <div class="e2-body">
+%s
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-wrap e2-sec" id="role">
+      <div class="e2-col">
+        <div>
+          <p class="kit-eyebrow">Leadership</p>
+          <h2 class="e2-h">Evolving the marketing function</h2>
+        </div>
+        <div>
+          <p class="kit-eyebrow">What the function covers</p>
+          <ul class="e2-cover">
+%s
+          </ul>
+        </div>
+        <div class="e2-body">
+%s
+        </div>
+      </div>
+%s
+    </section>
+
+    <section class="kit-wrap e2-sec" id="built">
+      <p class="kit-eyebrow">What I built</p>
+      <h2 class="e2-h">Building the function</h2>
+      <div class="e2-rows">
+        <div class="e2-row-3">
+%s
+        </div>
+        <div class="e2-row-2">
+%s
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-wrap e2-sec" id="changed">
+      <div class="e2-col">
+        <div>
+          <p class="kit-eyebrow">What changed</p>
+          <h2 class="e2-h">What the function can carry now</h2>
+        </div>
+        <div class="e2-body">
+          <p>%s</p>
+        </div>
+      </div>
+      <ul class="e2-caps">
+%s
+      </ul>
+    </section>
+
+    <section class="kit-wrap e2-sec">
+      <figure class="e2-reflect">
+        <p class="kit-eyebrow">The reflection</p>
+        <blockquote><p class="e2-reflect-q">&#8220;%s&#8221;</p></blockquote>
+      </figure>
+    </section>
+
+%s
+%s
+''' % (EYEBROW, DECK, '\n'.join('              <div><dt>%s</dt><dd>%s</dd></div>' % (k, v)
+                                for k, v in LEDE_META),
+       figs, RESULTS_NOTE, nav_bar(), INSIGHT, ctx, cover, role, rail(),
+       row3, row2, CHANGED_LEAD, caps, CLOSE,
+       concepts.shell_related(), concepts.CTA_BLOCK)
+
+    render('concept-e2', 'Concept E2 &#8212; ported from Framer', 'Concept E2',
+           'The Framer build, written back into the generator. Same words and same figures as '
+           '<a href="/projects/marketing-function-next-stage">the real case study</a>.',
+           body)
+
+
 def main():
     render('components', 'Case study component kit &#8212; adapted from both references',
            'Component kit',
@@ -1307,6 +1630,7 @@ def main():
            spec_sheet())
     concept_d()
     concept_e()
+    concept_e2()
 
 
 if __name__ == '__main__':

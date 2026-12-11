@@ -440,6 +440,104 @@ main section { padding: 0; }
   .ks-spec .ks-meta { grid-column: 1; grid-row: auto; padding-top: 14px; }
 }
 
+/* ---- reading column: headings sit above their own prose ---- */
+.e2-sec { padding: clamp(44px, 5.2vw, 84px) 0 0; }
+.e2-col { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.e2-col > * { width: 100%; }
+.e2-h { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2);
+  line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin: 10px 0 0;
+  max-width: 20ch; text-wrap: balance; }
+.e2-h em { font-style: italic; }
+.e2-body { max-width: 68ch; }
+.e2-body > p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); margin: 0; }
+.e2-body > p + p { margin-top: 16px; }
+.e2-body strong { color: var(--ink); font-weight: 600; }
+
+/* ---- figures: a hairline, not a panel ---- */
+.e2-res-head { display: flex; justify-content: space-between; gap: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.e2-res { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 24px; }
+.e2-res > div { padding: 0 clamp(14px, 1.6vw, 26px); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px; }
+.e2-res > div:first-child { border-left: 0; padding-left: 0; }
+.e2-res-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.e2-res-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.e2-res-t { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.e2-res-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted);
+  margin: 22px 0 0; max-width: 72ch; }
+
+/* ---- the scope of the function: a hairline list, no card ---- */
+.e2-cover { list-style: none; margin: 4px 0 0; padding: 0; max-width: 420px; }
+.e2-cover li { border-top: 1px solid var(--line); padding: 11px 0;
+  font-size: var(--fs-body); color: var(--body); }
+
+/* ---- the five areas: two rows, five white cards ---- */
+.e2-rows { display: grid; gap: clamp(16px, 1.8vw, 20px);
+  margin-top: clamp(28px, 3.2vw, 42px); }
+.e2-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 20px);
+  align-items: stretch; }
+.e2-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 1.8vw, 20px);
+  align-items: stretch; }
+.e2-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px); display: flex; flex-direction: column; min-width: 0; }
+.e2-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 16px; }
+.e2-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep); }
+.e2-tag { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.e2-card p.e2-join { font-size: var(--fs-small); font-style: italic; line-height: 1.5;
+  color: var(--muted); margin: 0 0 14px; }
+.e2-card h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+.e2-card p { font-size: var(--fs-body); line-height: 1.62; color: var(--body); margin: 0; }
+.e2-card p + p { margin-top: 12px; }
+.e2-card strong { color: var(--ink); font-weight: 600; }
+.e2-lead-in { display: block; font-size: var(--fs-body); font-weight: 600; color: var(--ink);
+  line-height: 1.45; margin: 0 0 10px; }
+.e2-link { display: inline-block; margin-top: 16px; font-size: var(--fs-small);
+  font-weight: 600; color: var(--coral-deep); text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+.e2-link:hover { text-decoration-color: var(--coral-deep); }
+
+/* ---- figures beside the commercial narrative: rows, no card ---- */
+.e2-pair { margin-top: 20px; }
+.e2-pair > div { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 16px;
+  align-items: baseline; padding: 14px 0; }
+.e2-pair > div + div { border-top: 1px solid var(--line); }
+.e2-pair-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem);
+  line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.e2-pair-w { font-size: var(--fs-small); line-height: 1.5; color: var(--body); }
+.e2-pair-w span { display: block; color: var(--muted); margin-top: 3px; }
+
+/* ---- what the function can carry now ---- */
+.e2-caps { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; max-width: 760px; }
+.e2-caps li { border-top: 1px solid var(--line); padding: 16px 0;
+  font-size: var(--fs-body); line-height: 1.5; color: var(--ink); }
+
+/* ---- the reflection: the quote, not a slab ---- */
+.e2-reflect { text-align: center; margin: clamp(40px, 5vw, 72px) auto 0; max-width: 920px; }
+.e2-reflect p.e2-reflect-q { font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.5rem); line-height: 1.22;
+  letter-spacing: -0.015em; color: var(--ink); margin: 14px 0 0; text-wrap: balance; }
+
+/* ---- the hero's engagement column ---- */
+.kit-sum dl { margin: 0; }
+.kit-sum dl > div { margin-top: 16px; }
+.kit-sum .kit-eyebrow { margin-top: 24px; padding-top: 22px;
+  border-top: 1px solid var(--line); }
+
+@media (max-width: 1000px) { .e2-row-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .e2-res { grid-template-columns: 1fr; gap: 26px; }
+  .e2-res > div { border-left: 0; padding: 0; }
+  .e2-row-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) { .e2-row-3 { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body class="">
