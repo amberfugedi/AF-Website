@@ -9035,6 +9035,23 @@ footer p,
    is nobody to attribute it to. */
 .cst-reflect { margin: clamp(44px, 5vw, 64px) 0 0; }
 
+/* ---- Attribution line ----
+   A footnote at the foot of the body, for an engagement where the work
+   runs through someone else as well. Hairline above, label grade, muted
+   ink: present and readable, but not competing with the case study. The
+   measure is in ch rather than --cst-measure for the same reason
+   .cst-res-note is: this is 14px and the px measure is tuned for 18px
+   prose. (2026-12-11) */
+.cst-attrib {
+  margin: clamp(34px, 3.6vw, 48px) 0 0;
+  padding-top: clamp(18px, 2vw, 24px);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-eyebrow);
+  line-height: 1.55;
+  max-width: 64ch;
+}
+
 /* ---- Related ---- */
 /* ---- Related work: a contained panel, not a ruled-off section ----
    It used to be a full-width border-top with a list of hairline rows

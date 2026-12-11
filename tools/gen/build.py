@@ -23,6 +23,17 @@ OUT = ROOT
 
 # ---------- block helpers -------------------------------------------------
 
+def attrib(text):
+    """A quiet attribution line at the foot of the body.
+
+    Not a section: it takes no heading, no rail entry and no reveal, so
+    it reads as a footnote to the page rather than as a disclaimer with
+    its own billing. Added for MembersFirst (2026-12-11) to state who
+    did what in an engagement that runs through an agency.
+    """
+    return '      <p class="cst-attrib">%s</p>' % text
+
+
 def slug(text):
     """An id for a section, from its heading."""
     t = re.sub(r'<[^>]+>', '', text)
@@ -421,6 +432,16 @@ CASES.append(dict(
              'I have also developed a MembersFirst Content Engine to support aspects of content planning and production. It is an example of how my role can move between leadership and implementation when a practical tool can make the work more manageable. '
              '<a href="/projects#builds">Explore the Content Engine project</a>.'),
         ], nav='The work'),
+        # Section 4 of the brief: explain what the search work represents,
+        # without claiming she optimized every page, that every planned
+        # recommendation shipped, or any outcome. The ranking figures are
+        # held back until the workbook arrives and the credit union
+        # approves them, so this section carries the strategy only.
+        sec('Search visibility for lending products',
+            'A lot of lending demand starts in search. Someone comparing home equity rates or looking at auto loans is usually searching well before they are ready to apply, and a credit union competing against banks with far more to spend cannot buy its way to the top of every one of those results.',
+            'So search gets planned rather than left to run. I set the priorities: which lending products need visibility, which pages should be answering those searches, and where local search matters, because a community credit union competes in specific towns rather than nationally. The agency carries the specialist execution against that plan.',
+            'Then we review how it performed and adjust. Not every recommendation in a search plan survives a release schedule and a compliance review, and the useful question at each review is which priorities still hold and which pages are worth the next round of attention.',
+            nav='Search visibility'),
         sec('What this partnership demonstrates',
             'The most meaningful part of this engagement is its continuity. What began as an in-house marketing role evolved into a long-term external partnership that continues to support acquisition, member communications, planning and execution.',
             'The structure has changed, but the need for someone who understands the business and can connect marketing decisions across different priorities has remained.',
@@ -430,6 +451,11 @@ CASES.append(dict(
               'LM', 'Lily McAuliffe', 'Executive Vice President, MembersFirst CT FCU', tint='q-peach'),
         artbutton('See the campaign work', '/full-mfcu-loan.webp',
                   'A personal loan campaign flyer. Every asset went through NCUA compliance review.', count=3, more='[[&quot;/full-mfcu-referral.webp&quot;,&quot;MembersFirst CT member referral card.&quot;],[&quot;/full-mfcu-join.webp&quot;,&quot;MembersFirst CT membership flyer with rates, locations and a member testimonial.&quot;]]'),
+        # Section 8 of the brief, her wording. Quiet by design: it states
+        # who did what without turning into a disclaimer.
+        attrib('Marketing program results reflect work completed in collaboration with an '
+               'external agency. My role includes strategic direction, marketing '
+               'prioritization, performance evaluation and selected direct implementation.'),
     ],
     related=[('/projects/robert-james-restoration', 'Consulting &amp; client work',
               'Robert James Restoration',
