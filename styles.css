@@ -9362,6 +9362,100 @@ footer p,
 /* Thin separators and no fill. The previous version was a tinted
    full-width band, which read as a dashboard rather than a report. */
 .cst-results { margin: clamp(40px, 4.4vw, 60px) 0 0; }
+
+/* ---- The hero results strip ----
+   Same component, placed in the hero rather than mid-page, so the four
+   approved figures are the first thing after the deck (2026-12-11,
+   from the Stitch layout). It is the only .cst-results on the flagship
+   now: the mid-page strip became the two .cst-impact cards, so no
+   figure appears twice. */
+.cst-results-hero { margin-top: clamp(36px, 4vw, 56px); }
+
+/* ---- Commercial impact: two grouped cards ----
+   A second flat strip would have read as more of the same and split
+   the paid search pair across two cells, where they are one fact told
+   by two numbers. Cards group them instead. */
+.cst-impact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+  margin: clamp(28px, 3vw, 40px) 0 0;
+}
+.cst-impact-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 2.6vw, 32px);
+}
+.cst-impact-label {
+  margin: 0 0 18px;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cst-impact-pair { display: flex; flex-wrap: wrap; gap: 28px; }
+.cst-impact-pair > span { display: block; }
+.cst-impact-pair .cst-res-w { margin-top: 8px; max-width: 18ch; }
+.cst-impact-note {
+  margin: 18px 0 0;
+  color: var(--body);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* ---- The mandate progression ----
+   Three stages of scope, read left to right on desktop and stacked on
+   a phone. Deliberately carries no job titles and no dates: see the
+   note in flagship.py. The numerals are the same display face as the
+   results strip, one grade down, so the rail reads as structure rather
+   than as another set of figures. */
+.cst-prog {
+  list-style: none;
+  margin: clamp(26px, 3vw, 36px) 0 clamp(28px, 3vw, 38px);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cst-prog > li { padding: clamp(20px, 2.2vw, 26px) clamp(18px, 2vw, 26px); }
+.cst-prog > li + li { border-left: 1px solid var(--line); }
+.cst-prog-step {
+  display: block;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cst-prog-what {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.cst-prog-detail {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--body);
+}
+/* The last stage is the one the page is about, so it carries the
+   accent. One mark, not a per-stage colour: the colour coding on this
+   site is capped at two sets and this is not one of them. */
+.cst-prog > li:last-child .cst-prog-what { color: var(--coral-deep); }
+
+@media (max-width: 700px) {
+  .cst-prog { grid-template-columns: 1fr; }
+  .cst-prog > li + li { border-left: 0; border-top: 1px solid var(--line); }
+}
 .cst-results-list {
   list-style: none;
   margin: 0;

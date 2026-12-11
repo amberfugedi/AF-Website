@@ -55,6 +55,27 @@ BODY = '''  <main id="main">
           </dl>
         </aside>
       </div>
+
+      <!-- The results strip sits in the hero, not mid-page. Four approved
+           figures, each with its period label, before the reader scrolls.
+           Company is still named nowhere on this page. -->
+      <div class="wrap">
+        <div class="cst-results cst-results-hero">
+          <ul class="cst-results-list">
+            <li><span class="cst-res-n">421%</span><span class="cst-res-w">year-over-year growth in
+                marketing-sourced new customer bookings</span><span class="cst-res-when">through October 15,
+                2026, against the equivalent 2025 period</span></li>
+            <li><span class="cst-res-n">80%</span><span class="cst-res-w">of new customers sourced by
+                marketing programs</span><span class="cst-res-when">2026 to date</span></li>
+            <li><span class="cst-res-n">2.6x</span><span class="cst-res-w">median marketing-sourced new
+                customer booking value</span><span class="cst-res-when">2025 to 2026</span></li>
+            <li><span class="cst-res-n">30%</span><span class="cst-res-w">forecast year-over-year reduction in
+                professional services spending</span><span class="cst-res-when">2026 forecast</span></li>
+          </ul>
+          <p class="cst-res-note">Selected marketing performance and investment outcomes. The results came from
+             the whole team and the wider business working toward the same targets.</p>
+        </div>
+      </div>
     </header>
 
     <div class="cst-read">
@@ -97,6 +118,30 @@ BODY = '''  <main id="main">
 
       <section class="cst-chapter" id="role" aria-labelledby="h-role">
         <h2 class="cst-h" id="h-role">Evolving the marketing function</h2>
+        <!-- The mandate as a shape, not a CV. No job titles and no dates
+             here: this page carries the approved figures and names no
+             company, and a dated title sequence would make it attributable
+             by cross-reference with the homepage (Amber, 2026-12-11). -->
+        <ol class="cst-prog" aria-label="How the mandate widened">
+          <li>
+            <span class="cst-prog-step">Brought in for</span>
+            <span class="cst-prog-what">Demand generation</span>
+            <span class="cst-prog-detail">Acquisition strategy, pipeline generation and marketing
+               performance.</span>
+          </li>
+          <li>
+            <span class="cst-prog-step">Widened to</span>
+            <span class="cst-prog-what">The operating model</span>
+            <span class="cst-prog-detail">How the team was structured, how resources were allocated and how
+               performance was measured.</span>
+          </li>
+          <li>
+            <span class="cst-prog-step">Now</span>
+            <span class="cst-prog-what">The whole function</span>
+            <span class="cst-prog-detail">Strategy, annual planning and investment, with a seat where the
+               rest of the business makes its plans.</span>
+          </li>
+        </ol>
         <div class="cst-col">
           <p>I joined in December 2023 as Director of Demand Generation, initially focused on acquisition
              strategy, pipeline generation and marketing performance.</p>
@@ -173,31 +218,38 @@ BODY = '''  <main id="main">
 
       <section class="cst-chapter" id="transformation" aria-labelledby="h-transformation">
         <h2 class="cst-h" id="h-transformation">What changed</h2>
-        <div class="cst-results">
-          <ul class="cst-results-list">
-            <li><span class="cst-res-n">421%</span><span class="cst-res-w">year-over-year growth in
-                marketing-sourced new customer bookings</span><span class="cst-res-when">through October 15,
-                2026, against the equivalent 2025 period</span></li>
-            <li><span class="cst-res-n">2.6x</span><span class="cst-res-w">median marketing-sourced new
-                customer booking value</span><span class="cst-res-when">2025 to 2026</span></li>
-            <li><span class="cst-res-n">119%</span><span class="cst-res-w">more organic MQLs</span><span
-                class="cst-res-when">2025</span></li>
-            <li><span class="cst-res-n">30%</span><span class="cst-res-w">forecast year-over-year reduction in
-                professional services spending</span><span class="cst-res-when">2026 forecast</span></li>
-          </ul>
-          <p class="cst-res-note">Selected marketing performance and investment outcomes. The results came from
-             the whole team and the wider business working toward the same targets.</p>
+        <div class="cst-col">
+          <p>The figures at the top of this page are the headline. Two more sit underneath them and are worth
+             separating out, because they explain how the function moved from a cost centre to a commercial
+             one.</p>
+        </div>
+        <!-- Two grouped cards rather than a second flat strip: the paid search
+             pair is one fact told by two numbers, and splitting them across
+             cells makes them read as unrelated. -->
+        <div class="cst-impact">
+          <div class="cst-impact-card">
+            <p class="cst-impact-label">Paid search leverage</p>
+            <div class="cst-impact-pair">
+              <span><span class="cst-res-n">80%</span><span class="cst-res-w">more conversions</span></span>
+              <span><span class="cst-res-n">50%</span><span class="cst-res-w">lower cost per conversion</span></span>
+            </div>
+            <p class="cst-impact-note">The same paid search budget doing roughly four times the commercial
+               work, through tighter targeting and a feedback loop from what actually closed.</p>
+          </div>
+          <div class="cst-impact-card">
+            <p class="cst-impact-label">Organic and budget discipline</p>
+            <div class="cst-impact-pair">
+              <span><span class="cst-res-n">119%</span><span class="cst-res-w">more organic MQLs</span><span
+                  class="cst-res-when">2025</span></span>
+            </div>
+            <p class="cst-impact-note">The 30% forecast reduction in professional services spending came out
+               of knowing what returned value, not out of a cut. Knowing what a thing returns is what makes
+               it safe to stop paying for it.</p>
+          </div>
         </div>
         <div class="cst-col">
-          <p>Two things sit behind those figures and are worth separating out. <strong>Marketing programs
-             sourced 80% of new customers in 2026 to date</strong>, which is the number that decides whether
-             a marketing function is a cost centre or a commercial one. And in paid search, <strong>conversions
-             rose 80% while cost per conversion came down 50%</strong>, which is the same budget doing roughly
-             four times the work.</p>
           <p>I direct the annual marketing budget, including resource allocation, forecasting and
-             scenario-based financial planning. The professional services forecast above came out of that
-             work rather than out of a cut: <strong>knowing what a thing returns is what makes it safe to
-             stop paying for it.</strong></p>
+             scenario-based financial planning.</p>
         </div>
         <div class="cst-ba">
           <div class="cst-ba-head" aria-hidden="true">
