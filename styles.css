@@ -8745,7 +8745,13 @@ footer p,
    ended in text and became obvious the moment one ended in a bordered
    card (the reflection, 2026-12-10). It also stops the last child's
    bottom margin collapsing straight through the parent. */
-.cst-body { padding: clamp(50px, 5.4vw, 76px) 0 clamp(10px, 1.2vw, 18px); }
+/* 24px inline, not 0. The shorthand used to zero the horizontal padding
+   that .wrap sets, so the body column ran 1240px against the hero's
+   1192 and started 24px to the LEFT of the site nav, the hero and the
+   section tabs — a misalignment on every case study page, measured
+   2026-12-11 (brand/hero/tabs at 124, body at 100). Matching .wrap puts
+   the column back under the rest of the page. */
+.cst-body { padding: clamp(50px, 5.4vw, 76px) 24px clamp(10px, 1.2vw, 18px); }
 .cst-body .cst-sec { padding: 0; }
 /* `> * + *`, not `.cst-sec + .cst-sec`: anything can sit between two
    sections, and the rhythm belongs to the gap, not to what is on either
@@ -8794,24 +8800,23 @@ footer p,
    none, because it has no .cst-sec holding both a heading and a
    paragraph). Any new section wrapper has to be added here too.
 
-   2026-12-11, Amber: "just make the container full width". The measure
-   is off and the case study column runs edge to edge. Her call, made
-   after seeing the 760px version — the readability cost is recorded
-   above, and --cst-measure is the single switch that brings it back.
-   The text now fills whatever width the viewport gives it, so there is
-   no unused strip and no phantom second column. */
-.cst-body { --cst-measure: none; }
-/* Full width, with a gutter that grows with the viewport so the text
-   never touches the edge.
+   2026-12-11: the measure is OFF. Amber saw the 760px version and read
+   it as a two-column layout with an empty right column, which is a fair
+   description of what it was — the section wrappers stayed 1240 and
+   only the text inside them narrowed, so every section had a dead strip
+   beside it. The body below the tabs fills its column again.
 
-   The gutter has to go on EVERY wrap on the page, not just .cst-body.
-   Widening the body alone put its left edge at 72px while the site nav,
-   the hero and the section nav stayed on the 1240px box and started at
-   124 — three different left edges down the page, which is worse than
-   the whitespace it was meant to fix. The rule that set those lives
-   further down (.page-case main/.site-nav/.site-foot/footer .wrap) and
-   is overridden there, not here, so the whole page moves together. */
-.page-case main .wrap.cst-body { max-width: none; }
+   The readability cost is real and is recorded above: 123 characters
+   per line at 1440. --cst-measure is the single switch that brings the
+   measure back, and the selector list below is already correct for both
+   templates, so restoring it is a one-value edit.
+
+   What is NOT the answer, tried the same day and reverted: widening the
+   page container. That put the body's left edge at 72px while the site
+   nav, the hero and the section nav stayed on the 1240 box at 124,
+   giving three different left edges down the page. The page box stays
+   at min(1240px, 88vw); only this column changes. */
+.cst-body { --cst-measure: none; }
 .cst-body .cst-sec > p,
 .cst-body .cst-sec > h2,
 .cst-body .cst-sec > h3,
@@ -9268,21 +9273,14 @@ footer p,
 /* Case study pages run wider than the 1120 default, the way About and
    Expertise already do. The nav and footer go with them, so the
    breadcrumb lines up with the logo instead of sitting 40px inside it. */
-/* Full width on case study pages (Amber, 2026-12-11: "just make the
-   container full width"). This was min(1240px, 88vw), which at 1440
-   left 200px of unused page either side while the prose inside it was
-   capped narrower still. Now every wrap on the page — site nav, hero,
-   section nav, body, footer — runs edge to edge on one gutter, so they
-   all share a left edge and the content uses the whole viewport. The
-   gutter is clamped so the text never touches the window edge and so
-   phones keep the 24px they already had. */
+/* The page box. Briefly full width on 2026-12-11 and put back the same
+   day: Amber was pointing at the column below the tabs, not at the page
+   container, and edge-to-edge was an overcorrection. The fix belongs on
+   .cst-body alone (see the measure block). */
 .page-case main .wrap,
 .page-case .site-nav .wrap,
 .page-case .site-foot .wrap,
-.page-case footer .wrap {
-  max-width: none;
-  padding-inline: clamp(24px, 4.4vw, 72px);
-}
+.page-case footer .wrap { max-width: min(1240px, 88vw); }
 .cst-hero { padding: calc(var(--nav-h) + 56px) 0 0; }
 /* 21px of text is half a tap target. The padding takes it to 45px and
    the negative top margin keeps it sitting exactly where it did, so the
