@@ -193,3 +193,118 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ---- D. The Expertise pattern, applied to the four work categories ------
+# Amber, 2026-12-11: "for the projects graphic, i'd like it more designed
+# like the expertise page". That graphic is the .xph cluster: overlapping
+# translucent circles with ringed glyphs and labels radiating off it.
+#
+# This reverses three "Do Not Include" lines from her original hero brief
+# (no text or category labels, no icons, no connector lines). Deliberate,
+# and noted here so the contradiction is visible rather than silently
+# resolved.
+#
+# ONE accent for all four rings, not one each. The Expertise chapters are
+# already one of the two colour-coded sets the system allows, and a
+# per-category accent here would be a third. The pastels do their work in
+# the cluster; the rings are all coral-deep.
+
+D_CSS = '''
+  .whd { display: block; width: 100%; height: auto; overflow: visible; }
+  .whd-cluster { mix-blend-mode: multiply; }
+  .whd-ring  { fill: var(--bg-raised); stroke: var(--coral-deep); stroke-width: 1.4; }
+  .whd-glyph { fill: none; stroke: var(--coral-deep); stroke-width: 1.5;
+               stroke-linecap: round; stroke-linejoin: round; }
+  .whd-link  { fill: none; stroke: var(--line); stroke-width: 1; }
+  .whd-t {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--muted);
+  }
+  .whd-t2 { fill: var(--ink); }
+  .whd-dot { fill: var(--coral-deep); }
+
+  @keyframes whd-in { from { opacity: 0; } to { opacity: 1; } }
+  .whd-node { animation: whd-in 600ms var(--ease) both; }
+  .whd-node:nth-of-type(1) { animation-delay: 120ms; }
+  .whd-node:nth-of-type(2) { animation-delay: 200ms; }
+  .whd-node:nth-of-type(3) { animation-delay: 280ms; }
+  .whd-node:nth-of-type(4) { animation-delay: 360ms; }
+  @media (prefers-reduced-motion: reduce) { .whd-node { animation: none; } }
+'''
+
+GLYPHS = {
+    # Rendered at 5x and redrawn once, per CLAUDE.md. The first set read
+    # as a bar chart (leadership), a scribble (client work) and code
+    # brackets (independent); only the merge mark survived.
+    #
+    # Leadership: a team. Three nodes joined, the lead one above.
+    'lead': ('<circle cx="12" cy="7.5" r="2.1"/><circle cx="7.5" cy="15.5" r="2.1"/>'
+             '<circle cx="16.5" cy="15.5" r="2.1"/>'
+             '<path d="M10.7 9.4 L8.8 13.6 M13.3 9.4 L15.2 13.6"/>'),
+    # Client work: partnership. Two rings that interlock rather than touch.
+    'client': '<circle cx="9.6" cy="12" r="4.4"/><circle cx="14.4" cy="12" r="4.4"/>',
+    # Systems: convergence. The one mark that worked first time.
+    'systems': '<path d="M12 12 l-4-3 M12 12 l4-3 M12 12 l0 5"/>',
+    # Independent: planting a flag. Own work, made alone.
+    'indep': '<path d="M8 5.5 V18.5 M8 6.4 h8.2 l-2 3.1 l2 3.1 H8"/>',
+}
+
+
+def node(cx, cy, glyph, l1, l2, anchor, lx, ly, link):
+    """A ringed glyph with a two-line label and a hairline back to the cluster."""
+    return (
+        f'<g class="whd-node">'
+        f'<path class="whd-link" d="{link}"/>'
+        f'<circle class="whd-ring" cx="{cx}" cy="{cy}" r="21"/>'
+        f'<g class="whd-glyph" transform="translate({cx - 12} {cy - 12})">'
+        f'{GLYPHS[glyph]}</g>'
+        f'<text class="whd-t" x="{lx}" y="{ly}" text-anchor="{anchor}">{l1}</text>'
+        f'<text class="whd-t whd-t2" x="{lx}" y="{ly + 19}" text-anchor="{anchor}">{l2}</text>'
+        f'</g>')
+
+
+def composition_d():
+    # The cluster: four overlapping discs, one per category, converging.
+    cluster = (
+        '<g class="whd-cluster">'
+        '<circle class="wh-blush"    cx="352" cy="196" r="96"/>'
+        '<circle class="wh-lavender" cx="438" cy="178" r="84"/>'
+        '<circle class="wh-peach"    cx="470" cy="262" r="92"/>'
+        '<circle class="wh-sage"     cx="372" cy="282" r="78"/>'
+        '</g>'
+        # the meeting point, marked the way .xph marks its intersections
+        '<circle class="whd-dot" cx="412" cy="230" r="3.5"/>')
+
+    nodes = (
+        node(150, 92, 'lead', 'LEADERSHIP', '+ GROWTH', 'start', 182, 88,
+             'M171 92 C 240 92, 280 140, 318 168'),
+        node(672, 92, 'client', 'CONSULTING', '+ CLIENT WORK', 'end', 640, 88,
+             'M651 92 C 586 92, 540 128, 504 170'),
+        node(150, 372, 'systems', 'SYSTEMS', '+ AI', 'start', 182, 368,
+             'M171 372 C 238 372, 286 344, 322 316'),
+        node(672, 372, 'indep', 'INDEPENDENT', '+ INDUSTRY', 'end', 640, 368,
+             'M651 372 C 590 372, 546 342, 512 312'),
+    )
+    return ('<svg class="whd" viewBox="0 0 820 460" role="img" '
+            'aria-label="Four kinds of work — leadership and growth, consulting '
+            'and client work, systems and AI, independent and industry — '
+            'overlapping at a shared centre" '
+            'xmlns="http://www.w3.org/2000/svg">\n      '
+            + cluster + '\n      ' + '\n      '.join(nodes) + '\n    </svg>')
+
+
+def build_d():
+    src = open(os.path.join(ROOT, 'projects.html'), encoding='utf-8').read()
+    old = re.search(r'<div class="hero-visual">.*?</div>', src, re.S)
+    src = (src[:old.start()] + '<div class="hero-visual">\n    '
+           + composition_d() + '\n        </div>' + src[old.end():])
+    src = src.replace('</head>', f'  <style>{CSS}{D_CSS}</style>\n</head>')
+    src = src.replace('<title>', '<title>[D] Expertise-style | ')
+    out = os.path.join(ROOT, 'mockups', 'work-hero-d.html')
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write(src)
+    print(f'wrote {out}')
