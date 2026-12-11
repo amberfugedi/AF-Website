@@ -66,9 +66,10 @@ for ink, fill in INKS.items():
 
     # Tee, Stanley/Stella Creator 2.0 (3169): front_dtg canvas at L is
     # 4200x5400 = 14 x 18 in; smaller sizes keep the same aspect. Left-chest
-    # wordmark 3.6 in wide, on the wearer's left (viewer's right).
+    # wordmark 4.5 in wide, on the wearer's left (viewer's right). At 3.6 in
+    # and 2.6 in down, the first mockups read it as a tag at the collar.
     write(f"tee-front-{ink}", 4200, 5400,
-          [place(myl, 4200 * 0.70, 2.6 * DPI, width_px=3.6 * DPI)], fill)
+          [place(myl, 4200 * 0.68, 3.4 * DPI, width_px=4.5 * DPI)], fill)
     # Back: the signature under the collar, 0.8 in tall.
     write(f"tee-back-{ink}", 4200, 5400,
           [place(af, 2100, 1.4 * DPI, height_px=0.8 * DPI)], fill)
