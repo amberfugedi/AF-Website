@@ -8853,8 +8853,19 @@ footer p,
 .cst-body .cst-calls,
 .cst-body .cst-ws,
 .cst-body .cst-ba-rows { max-width: var(--cst-measure); }
-/* text-wrap: balance keeps a heading that does wrap from leaving one
-   word on the second line. */
+/* text-wrap: pretty, overriding the global `h1, h2, h3 { text-wrap:
+   balance }`. Balance equalises the length of every line in a heading,
+   which makes it wrap NARROWER than its container: "Growth puts weight
+   on the parts of a function nobody looks at" ended at 907px while the
+   paragraph under it ran to 1293, a 386px gap (Amber, 2026-12-11:
+   "headline should be same width as paragraphs"). Pretty still avoids
+   a one-word last line but wraps at the container, so the heading and
+   the prose share an edge. Measured with Range rects, not the element
+   box — the box was always the full column, which is why the earlier
+   alignment check reported these as matching when they visibly did
+   not. Scoped to .cst-body: the rest of the site keeps balance. */
+.cst-body h2,
+.cst-body h3 { text-wrap: pretty; }
 /* --fs-h2, not --fs-h3. Every section heading on the site is 38/28:
    .section-title on the other twenty pages, .cst-h on the flagship.
    The seven generated case studies were the only pages at 28/22, a
@@ -8866,7 +8877,11 @@ footer p,
   line-height: 1.2;
   letter-spacing: -0.015em;
   margin-bottom: 14px;
-  text-wrap: balance;
+  /* pretty, not balance — see the note on .cst-body h2 above. This
+     declaration is more specific than that rule, so leaving it as
+     balance would have kept the seven generated pages narrow while
+     only the flagship was fixed. */
+  text-wrap: pretty;
 }
 /* max-width is set by the reading measure above, not reset to none here:
    this rule used to beat it and was why the column had no measure at
