@@ -561,8 +561,8 @@ PAGE = '''{head}  <main id="main">
           </dl>
         </aside>
       </div>
-    </header>
-{band}
+{band}    </header>
+
     <div class="wrap cst-body">
 {blocks}
     </div>
@@ -623,21 +623,26 @@ def render(c, nav, foot):
     band = ''
     if c.get('band'):
         rows, note = c['band']
-        lis = '\n'.join('            <li><span class="cm-fig">%s</span>'
-                        '<span class="cm-what">%s</span>%s</li>'
-                        % (f, w, ('<span class="cm-when">%s</span>' % wh) if wh else '')
+        # The same component the flagship uses, in the same place: the
+        # hero results strip. It used to be .cst-band, a rounded
+        # "Selected outcomes" panel sitting below the hero, so a reader
+        # moving between case studies met two different figure
+        # treatments doing one job (Amber, 2026-12-11: "you're not
+        # keeping the same design on all the pages"). One component now,
+        # and the figures are above the fold on every page that has
+        # them. The rows carry the same three fields either way, so no
+        # content moves.
+        lis = '\n'.join('            <li><span class="cst-res-n">%s</span>'
+                        '<span class="cst-res-w">%s</span>%s</li>'
+                        % (f, w, ('<span class="cst-res-when">%s</span>' % wh) if wh else '')
                         for f, w, wh in rows)
-        # A contained panel, like related work. It used to be a
-        # full-bleed white wash with a hairline top and bottom, which cut
-        # the page gradient in two (Amber, 2026-12-10).
-        band = ('\n    <section class="cst-band" aria-labelledby="band-title">\n'
-                '      <div class="wrap">\n'
-                '        <div class="cst-band-panel reveal">\n'
-                '          <h2 class="cst-band-head" id="band-title">Selected outcomes</h2>\n'
-                '          <ul class="case-metrics">\n%s\n          </ul>\n'
-                '          <p class="cm-note">%s</p>\n'
+        band = ('\n      <div class="wrap">\n'
+                '        <div class="cst-results cst-results-hero reveal"'
+                ' aria-label="Selected outcomes">\n'
+                '          <ul class="cst-results-list">\n%s\n          </ul>\n'
+                '          <p class="cst-res-note">%s</p>\n'
                 '        </div>\n'
-                '      </div>\n    </section>\n' % (lis, note))
+                '      </div>\n' % (lis, note))
     related = '\n'.join(REL % r for r in c['related'])
 
     # The sticky rail, where the page has enough sections to navigate.
