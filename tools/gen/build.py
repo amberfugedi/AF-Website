@@ -214,8 +214,18 @@ CASES.append(dict(
     # This page names no employer, so the rule the figures travel under
     # -- never beside a named company -- still holds. Wording is the
     # flagship's, unchanged.
-    band=([('80%', 'of new customers sourced by marketing', '2026 to date'),
-           ('80% / 50%', 'more paid search conversions, at half the cost per conversion', '')],
+    # The revenue figures belong on the revenue page (Amber, 2026-12-11:
+    # "i'm not sure this is the right stats to showcase"). 421% and 2.6x
+    # are demand generation turning into revenue, which is this page's
+    # whole argument; they had been sitting on the flagship, which is
+    # about org design and investment planning. The paid search pair
+    # moved the other way: it is channel efficiency, not a revenue
+    # connection, and it left two different 80% figures in one strip.
+    # No figure now appears on both case studies.
+    band=([('421%', 'year-over-year growth in marketing-sourced new customer bookings',
+            'through October 15, 2026, against the equivalent 2025 period'),
+           ('2.6x', 'median marketing-sourced new customer booking value', '2025 to 2026'),
+           ('80%', 'of new customers sourced by marketing', '2026 to date')],
           'The results came from the whole team and the wider business working toward the '
           'same targets.'),
     blocks=[
