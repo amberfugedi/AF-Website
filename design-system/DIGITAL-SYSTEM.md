@@ -617,9 +617,17 @@ the template re-implements an existing component.
 **Width and rhythm.** Prose and `.cst-calls` run the full column; the
 calls carried a `72ch` cap that stopped them two thirds of the way
 across while the paragraphs above them ran on, and it is gone
-(2026-12-10). The quote card is the exception and keeps the site's
-640px measure, because at full column width a sentence in it reads as
-an empty slab. The gap between any two body blocks is one value,
+(2026-12-10). The quote card runs the full column too, as of
+2026-12-11 (Amber: "this white box should be the full container quote
+design"). It had kept the site's 640px measure, and the reason given
+here was sound — at full column width a sentence in it reads as an
+empty slab — so widening the box was not the whole change. Inside
+`.cst-body` the blockquote moves to the display face at `--fs-h3`,
+which fills the box and lands the quote near 80 characters per line,
+tighter than the body around it. That contrast is what makes it read
+as a pull quote rather than another paragraph in a border. Everywhere
+else on the site the quote card is unchanged and still 640px.
+The gap between any two body blocks is one value,
 `.cst-body > * + *`; a block that wants more sets its own and the
 margins collapse to the larger.
 

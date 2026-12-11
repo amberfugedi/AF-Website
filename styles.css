@@ -8765,7 +8765,27 @@ footer p,
    site, so it keeps the same measure: 640px, as on .case-body and
    .hw-people. Run across the full column it reads as an empty slab with
    a sentence in it. */
-.cst-body .quote-card { max-width: 640px; }
+/* Full container width (Amber, 2026-12-11: "this white box should be
+   the full container quote design"). It was 640px, and DIGITAL-SYSTEM
+   recorded the reason: at full column width a sentence in it reads as
+   an empty slab. That failure mode is real, so widening the box alone
+   is not the change — the quote has to grow to fill it. The blockquote
+   goes to the display face at --fs-h3, which is the same step up the
+   site already uses when a quote is the moment rather than a sidebar
+   (.case-lead-quote). At 1192px that lands the quote at about 80
+   characters per line, tighter than the body around it, which is what
+   makes it read as a pull quote instead of another paragraph in a
+   border. */
+.cst-body .quote-card { max-width: none; }
+.cst-body .quote-card blockquote {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.cst-body .quote-card { padding: clamp(32px, 3.4vw, 48px) clamp(28px, 3.2vw, 44px); }
 
 /* The reading measure. The column is .wrap, 1120px less 48px of padding,
    so body prose ran 1072px wide — 129 to 132 characters per line at
