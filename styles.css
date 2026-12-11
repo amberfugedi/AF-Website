@@ -2614,6 +2614,76 @@ a.bld-item .bld-item-arrow {
   .card-wide p           { grid-area: copy; margin-bottom: 0; }
   .card-wide .arrow-link { grid-area: link; align-self: center; white-space: nowrap; }
 }
+/* The lead card in a category carries one extra line: what the work
+   covered. It is meta, so it reads at the label grade in muted ink,
+   and it needs its own grid area or .card-wide would auto-place it
+   into the middle of the named layout. */
+.card-scope {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-eyebrow);
+  line-height: 1.5;
+}
+@media (min-width: 860px) {
+  .card-wide { grid-template-areas: 'head link' 'title link' 'copy link' 'scope link'; }
+  .card-wide .card-scope { grid-area: scope; }
+}
+
+/* ---- Category figures strip ----
+   Three numerals above the cards on a category that has them. Same
+   grade and the same three-part structure as .cst-results-list on the
+   case studies — numeral, what it is, when — because it is the same
+   component doing the same job; it carries the pf- prefix because the
+   hub owns this copy of it. The period stamp is not optional: every
+   approved figure travels with its period (2026-11-18). */
+.pf-stats { margin: 0 0 clamp(30px, 3.4vw, 44px); }
+.pf-stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.pf-stats-list > li { padding: clamp(22px, 2.4vw, 30px) clamp(18px, 2vw, 28px); }
+.pf-stats-list > li + li { border-left: 1px solid var(--line); }
+.pf-stat-n {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--coral-deep);
+}
+.pf-stat-w { display: block; margin-top: 12px; color: var(--ink); font-size: var(--fs-body); line-height: 1.45; }
+.pf-stat-when { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-eyebrow); line-height: 1.4; }
+@media (max-width: 760px) {
+  .pf-stats-list { grid-template-columns: 1fr; }
+  .pf-stats-list > li + li { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* ---- Category bridge ----
+   One line at the end of a category naming what a reader there most
+   likely wants next, and the service page that answers it. A signpost
+   to something that already exists, not a new offer. */
+.pf-bridge {
+  margin-top: clamp(26px, 3vw, 40px);
+  padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.4vw, 30px);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.pf-bridge p { margin: 0; color: var(--ink); }
+.pf-bridge .arrow-link { flex: 0 0 auto; }
+
 /* Two up, not the three .card-grid gives by default: there are four
    cards, and three columns leaves a single orphan on the second row.
    Two also lets these titles breathe, which the three-column width
