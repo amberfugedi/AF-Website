@@ -2568,6 +2568,20 @@ a.bld-item .bld-item-arrow {
     .wh-g > * { animation: none; }
   }
 
+  /* GONE BELOW 900, where .hero-split stops being two columns. Beside
+     the words the graphic is part of the hero; stacked above them it is
+     300px of decoration between a reader and the first sentence, on the
+     screen that can least afford it (Amber, 2026-12-11: "remove from
+     mobile"). The wrapper goes too, not just the svg, or its grid gap
+     stays behind. The second rule is the fallback for a browser
+     without :has — there the svg still goes and only the 26px gap is
+     left. Scoped to the Work hub's graphic: About's portrait and the
+     course covers are content, and they stay. */
+  @media (max-width: 900px) {
+    .hero-visual:has(.wh) { display: none; }
+    .wh { display: none; }
+  }
+
 /* ---- Featured work on the Work hub ----
    One wide card over a 2x2 grid. The wide card is the flagship, and it
    is wide because it is the one a reader should land on if they read
