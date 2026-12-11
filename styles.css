@@ -2576,6 +2576,11 @@ a.bld-item .bld-item-arrow {
    Deliberately outside the filter: no data-cat, so main.js leaves it
    alone and the strip stays put while the categories below swap. */
 .pf-featured { padding-top: clamp(30px, 3.4vw, 46px); }
+/* [hidden] loses to `.card { display: flex }`, the same way it loses to
+   `section { display: ... }` on the hub and lost to `.card` on the home
+   page. Written here with the filter rather than discovered after. */
+.pf-featured[hidden] { display: none; }
+.pf-featured .card[hidden] { display: none; }
 .pf-featured-head {
   display: flex;
   align-items: flex-end;

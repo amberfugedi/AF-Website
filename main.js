@@ -267,6 +267,10 @@
        matched by data-cat rather than by identity so the two controls
        cannot disagree about which tab is current. */
     var routers = [].slice.call(document.querySelectorAll(".pf-router a[data-cat]"));
+    var featured = document.querySelector(".pf-featured");
+    var featCards = featured
+      ? [].slice.call(featured.querySelectorAll("[data-cat]"))
+      : [];
     var apply = function (cat) {
       tabs.forEach(function (a) {
         if (a.getAttribute("data-cat") === cat) a.setAttribute("aria-current", "true");
@@ -275,6 +279,22 @@
       cats.forEach(function (s) {
         s.hidden = cat !== "all" && s.getAttribute("data-cat") !== cat;
       });
+      /* The featured strip filters card by card, not as a block. It used
+         to sit outside the filter entirely, so choosing "Consulting and
+         client work" left leadership and systems case studies on screen
+         above the results, which is the opposite of what a filter is for
+         (Amber, 2026-12-11: "all case studies shouldn't show if their tab
+         isn't clicked"). When nothing in it matches, the whole strip goes
+         with its heading rather than leaving a title over an empty row. */
+      if (featured) {
+        var shown = 0;
+        featCards.forEach(function (c) {
+          var hide = cat !== "all" && c.getAttribute("data-cat") !== cat;
+          c.hidden = hide;
+          if (!hide) shown++;
+        });
+        featured.hidden = shown === 0;
+      }
     };
     tabs.concat(routers).forEach(function (a) {
       a.addEventListener("click", function (e) {
