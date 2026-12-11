@@ -8760,7 +8760,13 @@ footer p,
    flush against it, which is what Amber saw on 2026-12-10. Adjacent
    sibling margins collapse here, so a block that wants more (the
    reflection, the evidence button) still gets its own figure. */
-.cst-body > * + * { margin-top: clamp(38px, 4.2vw, 56px); }
+/* .cst-flow is named here too. The flagship's chapters moved inside it
+   when the sticky rail went in (2026-12-11); without this the rhythm
+   rule stopped reaching them and every chapter ran flush into the
+   next. The seven generated pages have no .cst-flow and are unaffected
+   either way. */
+.cst-body > * + *,
+.cst-flow > * + * { margin-top: clamp(38px, 4.2vw, 56px); }
 /* The quote card is the same component here as everywhere else on the
    site, so it keeps the same measure: 640px, as on .case-body and
    .hw-people. Run across the full column it reads as an empty slab with
@@ -9388,6 +9394,98 @@ footer p,
 /* ---- 4. Sticky section navigation ---- */
 /* Only on the long cases. It sits under the site header, so its own
    top offset is --nav-h and every target carries scroll-margin. */
+/* ---- The reading layout: a sticky rail beside the column ----
+   From 1080px up the case study is two columns: a narrow rail that
+   holds the section list and one CTA, and the reading column beside
+   it. Below that it collapses to one column and the nav goes back to
+   the horizontal sticky bar it has always been.
+
+   This is the fix for the problem Amber kept naming and I kept missing
+   (2026-12-11, and the Stitch layout she sent is where it came from).
+   The column has to be narrower than the page for prose to be
+   readable, which left a dead strip beside every section. Putting the
+   nav and the CTA in that strip means the whitespace is doing work:
+   the reader can see where they are and jump, the horizontal bar stops
+   eating a full band across the page, and the reading measure stops
+   looking like an empty second column.
+
+   The rail reuses .cst-nav, so the scrollspy in main.js keeps working
+   untouched — it keys off .cst-nav a[href^='#'] and aria-current, and
+   neither changes here. */
+.cst-layout { display: block; }
+.cst-rail-label, .cst-rail-cta { display: none; }
+
+@media (min-width: 1080px) {
+  .cst-layout {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: clamp(40px, 4.4vw, 72px);
+    align-items: start;
+  }
+  .cst-rail {
+    position: sticky;
+    /* Clears the site nav; the second sticky bar no longer exists here. */
+    top: calc(var(--nav-h) + 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .cst-rail-label, .cst-rail-cta { display: block; }
+  .cst-rail-label {
+    margin: 0 0 14px;
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  /* The rail is not a bar: no background, no blur, no border, and the
+     current item is marked with a left rule rather than an underline. */
+  .cst-rail .cst-nav {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 0;
+    margin-top: 0;
+  }
+  .cst-rail .cst-nav ul {
+    display: block;
+    overflow: visible;
+    border-left: 1px solid var(--line);
+  }
+  .cst-rail .cst-nav a {
+    display: block;
+    white-space: normal;
+    padding: 7px 0 7px 14px;
+    margin-left: -1px;
+    border-bottom: 0;
+    border-left: 2px solid transparent;
+  }
+  .cst-rail .cst-nav a[aria-current] {
+    border-bottom-color: transparent;
+    border-left-color: var(--coral-deep);
+  }
+  .cst-rail-cta {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    background: var(--bg-raised);
+  }
+  .cst-rail-q {
+    margin: 0 0 10px;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .cst-rail-cta .arrow-link { font-size: var(--fs-small); }
+  /* The 58px allowance is for the horizontal section bar, which does
+     not exist at this width — the rail replaced it. Left as it was, a
+     jump from the rail lands the heading 58px lower than the nav. */
+  .cst-chapter { scroll-margin-top: calc(var(--nav-h) + 24px); }
+}
+
 .cst-nav {
   position: sticky;
   top: var(--nav-h);
