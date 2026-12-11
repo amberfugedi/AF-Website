@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction F &#8212; the brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.cx-flag { background: var(--ink); color: var(--bg); margin: 0;
+  font-family: var(--font-body); font-size: 13px; line-height: 1.5; padding: 10px 20px; text-align: center; }
+.cx-flag a { color: var(--butter, #FCE4C4); }
+.cx-flag strong { letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; }
+main { padding-bottom: 60px; }
+/* styles.css carries a global `section { padding: 104px 0 }`. Each
+   concept owns its own vertical rhythm, so it is reset here rather than
+   fought with in three places. */
+main section { padding: 0; }
+
+.dx { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.dx-eyebrow { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.dx-eyebrow-coral { color: var(--coral-deep); }
+.dx-h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1);
+  line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); margin: 14px 0 0;
+  text-wrap: balance; }
+.dx-deck { font-size: var(--fs-intro); line-height: 1.55; color: var(--body);
+  margin: 20px 0 0; max-width: 36em; }
+.dx-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2);
+  line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin: 10px 0 0;
+  text-wrap: balance; }
+.dx-h2 em { font-style: italic; }
+.dx-h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4);
+  line-height: 1.24; color: var(--ink); margin: 0; }
+.dx-p { font-size: var(--fs-body); line-height: 1.68; color: var(--body); margin: 0; }
+.dx-p + .dx-p { margin-top: 16px; }
+.dx-p strong { color: var(--ink); font-weight: 600; }
+.dx-sec { padding: clamp(46px, 5.4vw, 86px) 0 0; }
+.dx-measure { max-width: 68ch; }
+.dx-small { font-size: var(--fs-small); line-height: 1.55; color: var(--muted); }
+.dx-link { display: inline-block; font-size: var(--fs-small); font-weight: 600;
+  color: var(--coral-deep); text-decoration: underline;
+  text-decoration-color: rgba(184, 53, 74, 0.34); text-underline-offset: 4px; }
+
+/* ---------- shared: the engagement meta on a rule ---------- */
+.dx-meta { border-left: 1px solid var(--line); padding-left: clamp(20px, 2vw, 28px); margin: 0; }
+.dx-meta > div { margin-top: 16px; }
+.dx-meta dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.dx-meta dd { font-size: var(--fs-small); font-weight: 500; line-height: 1.45; color: var(--ink);
+  margin: 4px 0 0; }
+
+/* ---------- shared: figures ---------- */
+.dx-fig-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--ink);
+  line-height: 1; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem); }
+.dx-fig-w { font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.dx-fig-t { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+
+/* ========== F: the brief ========== */
+/* Her reference's results panel: one container, hairline dividers, and
+   the caveat inside it rather than floating underneath. */
+.f-res { background: rgba(255, 255, 255, 0.52); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(22px, 2.4vw, 32px); margin-top: clamp(28px, 3vw, 40px); }
+.f-res-head { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--line); }
+.f-res-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 22px; }
+.f-res-grid > div { padding: 0 clamp(14px, 1.6vw, 24px); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px; }
+.f-res-grid > div:first-child { border-left: 0; padding-left: 0; }
+.f-res-note { font-size: var(--fs-small); line-height: 1.6; color: var(--muted); margin: 22px 0 0; }
+/* Her numbered circle badges, sitting on the rule. */
+.f-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px);
+  border-top: 1px solid var(--line); margin: clamp(32px, 3.6vw, 48px) 0 0; padding: 0;
+  list-style: none; }
+.f-rail li { position: relative; padding-top: 34px; }
+.f-rail-dot { position: absolute; top: -14px; left: 0; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--lavender-mark); color: #FFF; display: grid;
+  place-items: center; font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  box-shadow: 0 0 0 4px var(--bg); }
+.f-split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 64px);
+  align-items: start; }
+/* Her asymmetric work grid: two wide, three narrow. */
+.f-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(26px, 3vw, 40px); }
+.f-card { grid-column: span 2; background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: 16px; padding: clamp(22px, 2.2vw, 30px); display: flex; flex-direction: column;
+  min-width: 0; }
+.f-card-wide { grid-column: span 3; }
+.f-card-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep);
+  margin-bottom: 12px; display: block; }
+.f-card .dx-h3 { margin-bottom: 12px; }
+.f-card .dx-p { font-size: 1rem; line-height: 1.6; }
+/* Her comparison: one panel, both columns labelled, a direction marker. */
+.f-cmp { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 4px clamp(20px, 2.4vw, 32px); margin-top: clamp(26px, 3vw, 40px); }
+.f-cmp-head, .f-cmp-row { display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.f-cmp-row:last-child { border-bottom: 0; }
+.f-cmp-head span { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.f-cmp-row > span { font-size: var(--fs-body); line-height: 1.5; color: var(--muted); }
+.f-cmp-row > span:last-child { color: var(--ink); font-weight: 600; display: flex; gap: 12px; }
+.f-cmp-row i { color: var(--coral-deep); font-style: normal; flex: none; }
+/* Her dark reflection band. */
+.f-reflect { background: var(--ink); border-radius: var(--radius);
+  padding: clamp(44px, 5vw, 76px) clamp(26px, 3.4vw, 56px); text-align: center;
+  margin-top: clamp(40px, 5vw, 76px); }
+.f-reflect .dx-eyebrow { color: rgba(251, 213, 228, 0.9); }
+.f-reflect p + p { margin-top: 18px; }
+.f-reflect-q { font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.25rem); line-height: 1.26; color: var(--on-ink);
+  margin: 16px auto 0; max-width: 46ch; text-wrap: balance; }
+.f-duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 3.4vw, 52px);
+  margin-top: clamp(26px, 3vw, 40px); }
+.f-duo ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.f-duo li { border-top: 1px solid var(--line); padding: 11px 0; font-size: var(--fs-body);
+  color: var(--body); }
+
+/* ========== G: the narrative ========== */
+.g-col { max-width: 72ch; }
+.g-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 4vw, 64px);
+  align-items: start; padding-top: clamp(40px, 5vw, 72px); }
+.g-lede-n { font-family: var(--font-display); font-weight: 500;
+  font-variant-numeric: tabular-nums; font-size: clamp(3rem, 2.2rem + 3vw, 4.75rem);
+  line-height: 0.96; letter-spacing: -0.03em; color: var(--ink); margin: 0; }
+.g-ws { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; counter-reset: g; }
+.g-ws > li { display: grid; grid-template-columns: 3.5rem 1fr; gap: clamp(16px, 2vw, 28px);
+  padding: clamp(22px, 2.4vw, 32px) 0; border-top: 1px solid var(--line); }
+.g-ws-n { font-family: var(--font-display); font-weight: 400;
+  font-variant-numeric: tabular-nums; font-size: var(--fs-h3); line-height: 1.1;
+  color: var(--coral-deep); }
+.g-ws .dx-h3 { margin-bottom: 12px; }
+.g-break { margin-top: clamp(32px, 3.6vw, 48px); }
+.g-figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 28px); }
+.g-figs > div { display: flex; flex-direction: column; gap: 8px; }
+.g-ba { list-style: none; margin: clamp(24px, 2.8vw, 36px) 0 0; padding: 0; max-width: 860px; }
+.g-ba li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px);
+  padding: 15px 0; border-top: 1px solid var(--line); font-size: var(--fs-body);
+  line-height: 1.5; }
+.g-ba li > span:first-child { color: var(--muted); }
+.g-ba li > span:last-child { color: var(--ink); font-weight: 600; }
+.g-ba-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px);
+  font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.g-duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 3.4vw, 52px);
+  margin-top: clamp(24px, 2.8vw, 36px); }
+.g-duo ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.g-duo li { border-top: 1px solid var(--line); padding: 11px 0; font-size: var(--fs-body);
+  color: var(--body); }
+.g-quote { max-width: 46ch; margin: clamp(40px, 5vw, 72px) auto 0; text-align: center; }
+.g-quote p { font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.25rem); line-height: 1.26; color: var(--ink);
+  margin: 0; text-wrap: balance; }
+.g-quote p + p { margin-top: 18px; font-size: var(--fs-intro); color: var(--body);
+  font-family: var(--font-body); line-height: 1.5; }
+
+/* ========== H: the dossier ========== */
+/* One column of prose with a margin column of evidence beside it. */
+.h-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 4vw, 72px);
+  align-items: start; }
+.h-margin { position: sticky; top: calc(var(--nav-h) + 24px); }
+.h-margin .dx-eyebrow { margin-bottom: 14px; }
+.h-note { border-top: 1px solid var(--line); padding: 14px 0 0; margin-top: 14px; }
+.h-note dt { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.h-note dd { font-size: var(--fs-small); line-height: 1.45; color: var(--ink); margin: 4px 0 0; }
+.h-body { max-width: 70ch; }
+.h-chapter + .h-chapter { margin-top: clamp(40px, 4.6vw, 72px); }
+.h-ws { list-style: none; margin: clamp(22px, 2.6vw, 34px) 0 0; padding: 0; }
+.h-ws > li { padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid var(--line); }
+.h-ws-k { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+.h-ws-n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--coral-deep); }
+.h-figs { display: grid; gap: 20px; }
+.h-figs > div { border-top: 1px solid var(--line); padding-top: 14px; display: flex;
+  flex-direction: column; gap: 6px; }
+.h-figs .dx-fig-n { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
+.h-ba { list-style: none; margin: clamp(22px, 2.6vw, 34px) 0 0; padding: 0; }
+.h-ba li { padding: 15px 0; border-top: 1px solid var(--line); font-size: var(--fs-body);
+  line-height: 1.5; color: var(--ink); display: flex; gap: 14px; }
+.h-ba li i { color: var(--coral-deep); font-style: normal; flex: none; }
+.h-ba li s { color: var(--muted); text-decoration-color: rgba(82, 75, 67, 0.4); }
+.h-duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 44px);
+  margin-top: clamp(22px, 2.6vw, 34px); }
+.h-duo ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.h-duo li { border-top: 1px solid var(--line); padding: 10px 0; font-size: var(--fs-body);
+  color: var(--body); }
+.h-quote { border-left: 2px solid var(--lavender-mark); padding-left: clamp(20px, 2.4vw, 32px);
+  margin-top: clamp(36px, 4vw, 60px); }
+.h-quote p { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h3);
+  line-height: 1.3; color: var(--ink); margin: 0; }
+.h-quote p + p { margin-top: 14px; font-size: var(--fs-body); font-family: var(--font-body);
+  color: var(--body); line-height: 1.6; }
+
+@media (max-width: 1000px) {
+  .f-res-grid { grid-template-columns: 1fr 1fr; gap: 26px 0; }
+  .f-res-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .f-card, .f-card-wide { grid-column: span 3; }
+  .g-figs { grid-template-columns: 1fr 1fr; }
+  .h-grid { grid-template-columns: 1fr; }
+  .h-margin { position: static; }
+}
+@media (max-width: 860px) {
+  .f-split, .f-duo, .g-duo, .h-duo { grid-template-columns: 1fr; gap: 24px; }
+  .f-rail { grid-template-columns: 1fr; border-top: 0; gap: 22px; }
+  .f-rail li { padding: 0 0 0 40px; border-left: 1px solid var(--line); }
+  .f-rail-dot { top: 0; left: -14px; }
+  .f-cmp-head, .f-cmp-row { grid-template-columns: 1fr; gap: 8px; }
+  .f-cmp-head span:first-child { display: none; }
+  .g-hero { grid-template-columns: 1fr; gap: 30px; }
+  .g-ba li, .g-ba-head { grid-template-columns: 1fr; gap: 6px; }
+  .g-ws > li { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 620px) {
+  .f-res-grid, .g-figs { grid-template-columns: 1fr; gap: 24px; }
+  .f-res-grid > div { border-left: 0; padding-left: 0; }
+  .f-card, .f-card-wide { grid-column: span 6; }
+}
+
+</style>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="cx-flag"><strong>Direction F</strong> Amber&#8217;s CSS reference, rebuilt on our tokens: results panel, numbered rail, asymmetric work grid, labelled comparison, dark reflection.</p>
+  <div class="aura" aria-hidden="true">
+    <span class="aura-blob aura-blob-1"></span>
+    <span class="aura-blob aura-blob-2"></span>
+    <span class="aura-blob aura-blob-3"></span>
+    <span class="aura-blob aura-blob-4"></span>
+  </div>
+  <!-- ============ SHARED NAV — keep in sync across all pages ============
+       Only the aria-current="page" attribute changes per page. -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/expertise">Expertise</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/projects" aria-current="true">Work</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="work-menu" aria-label="Show work categories"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Work</span>
+          <ul class="nav-drop-menu" id="work-menu">
+            <li><a href="/projects#in-house">Marketing leadership &amp; growth</a></li>
+            <li><a href="/projects#client-work">Consulting &amp; client work</a></li>
+            <li><a href="/projects#builds">Systems, technology &amp; AI</a></li>
+            <li><a href="/projects#independent">Independent &amp; industry</a></li>
+          </ul>
+        </li>
+        <li><a href="/my-approach">My Approach</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Services</span>
+          <ul class="nav-drop-menu" id="services-menu">
+            <li><a href="/services/consulting">Consulting</a></li>
+            <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+            <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+            <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+          </ul>
+        </li>
+        <li class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="shop-menu">Shop<span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Shop</span>
+          <ul class="nav-drop-menu" id="shop-menu">
+            <li><a href="/courses">Courses</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+        <!-- Student login pulled 2026-08-22: learn.amberfugedi.com returns 502. Restore per TODO.md. -->
+        <li class="nav-note" aria-hidden="true"><span>Have something in mind?</span></li>
+        <li><a class="nav-cta" href="/about#contact">Let's talk</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- ============ /SHARED NAV ============ -->
+<main id="main">
+    <section class="dx">
+      <div class="f-split" style="padding-top:clamp(40px,5vw,72px)">
+        <div>
+          <a class="cst-back" href="/projects">All case studies</a>
+          <p class="dx-eyebrow dx-eyebrow-coral">Marketing leadership &amp; growth</p>
+          <h1 class="dx-h1">Building a marketing function for its next stage of growth</h1>
+          <p class="dx-deck">A marketing team can be good at its work and still be built for the size the business used to be. This is the part underneath the campaigns: the roles, the operating model, the way performance is read, and the investment behind all of it.</p>
+        </div>
+      <dl class="dx-meta">
+        <div><dt>Context</dt><dd>Senior in-house marketing leadership</dd></div>
+        <div><dt>Role</dt><dd>Owner of the marketing function</dd></div>
+        <div><dt>Progression</dt><dd>Promoted twice in just over two years, to ownership of the whole function</dd></div>
+        <div><dt>Focus</dt><dd>Organizational design, operating model, marketing intelligence, investment planning</dd></div>
+      </dl>
+      </div>
+      <div class="f-res">
+        <div class="f-res-head">
+          <span class="dx-eyebrow">Selected outcomes</span>
+          <span class="dx-eyebrow">Dec 2023 &#8211; present</span>
+        </div>
+        <div class="f-res-grid">
+        <div>
+          <span class="dx-fig-n">421%</span>
+          <span class="dx-fig-w">year-over-year growth in marketing-sourced new customer bookings</span>
+          <span class="dx-fig-t">through October 15, 2026, against the equivalent 2025 period</span>
+        </div>
+        <div>
+          <span class="dx-fig-n">2.6x</span>
+          <span class="dx-fig-w">median marketing-sourced new customer booking value</span>
+          <span class="dx-fig-t">2025 to 2026</span>
+        </div>
+        <div>
+          <span class="dx-fig-n">119%</span>
+          <span class="dx-fig-w">more organic MQLs</span>
+          <span class="dx-fig-t">2025</span>
+        </div>
+        <div>
+          <span class="dx-fig-n">30%</span>
+          <span class="dx-fig-w">forecast year-over-year reduction in professional services spending</span>
+          <span class="dx-fig-t">2026 forecast</span>
+        </div>
+        </div>
+        <p class="f-res-note">Selected marketing performance and investment outcomes. The results came from the whole team and the wider business working toward the same targets.</p>
+      </div>
+    </section>
+
+    <section class="dx dx-sec"><div class="f-split">
+      <div><p class="dx-eyebrow">The context</p><h2 class="dx-h2">A growing business outgrows the shape its marketing was built for, and it usually happens while the campaigns are <em>still working.</em></h2></div>
+      <div>      <p class="dx-p">What lags is the structure underneath: roles drawn for an earlier size of company, operating knowledge living in individual heads, and a record of what has been spent and what it returned sitting in several places at once.</p>
+      <p class="dx-p">None of that is a failure. It is what happens when a function keeps delivering while the business around it changes shape. <strong>The question is never how to fix marketing.</strong> It is what marketing needs to become so the next stage of growth does not have to wait for it.</p></div>
+    </div></section>
+
+    <section class="dx dx-sec"><div class="f-split">
+      <div><p class="dx-eyebrow">Leadership</p><h2 class="dx-h2">Evolving the marketing function</h2></div>
+      <div>      <p class="dx-p">I joined in December 2023 as Director of Demand Generation, initially focused on acquisition strategy, pipeline generation and marketing performance.</p>
+      <p class="dx-p">As the organization evolved, my responsibilities expanded to encompass the broader marketing function. This required reevaluating how the team was structured, how resources were allocated, how performance was measured and how marketing supported the company&#8217;s commercial objectives.</p>
+      <p class="dx-p"><strong>The challenge was not simply to produce more marketing. It was to build a function capable of supporting the business through changing priorities and resource constraints.</strong></p>
+      <p class="dx-p">That meant balancing immediate revenue needs with longer-term investments in people, processes, technology and marketing infrastructure.</p>
+      <p class="dx-p">I was promoted twice in just over two years, to Director of Growth Marketing and Enablement and then to Vice President, and I serve on the Executive Leadership Team, contributing to corporate strategy, annual business planning and board-level discussions.</p></div>
+    </div>
+      <ol class="f-rail">
+        <li>
+          <span class="f-rail-dot" aria-hidden="true">1</span>
+          <span class="dx-eyebrow">Dec 2023</span>
+          <span class="dx-h3" style="margin-top:6px;display:block">Director of Demand Generation</span>
+          <span class="dx-small" style="display:block;margin-top:8px">Acquisition strategy, pipeline generation and marketing performance.</span>
+        </li>
+        <li>
+          <span class="f-rail-dot" aria-hidden="true">2</span>
+          <span class="dx-eyebrow">2025</span>
+          <span class="dx-h3" style="margin-top:6px;display:block">Director of Growth Marketing &amp; Enablement</span>
+          <span class="dx-small" style="display:block;margin-top:8px">The brief widens from demand generation to the function around it.</span>
+        </li>
+        <li>
+          <span class="f-rail-dot" aria-hidden="true">3</span>
+          <span class="dx-eyebrow">2026</span>
+          <span class="dx-h3" style="margin-top:6px;display:block">Vice President, Growth Marketing &amp; Enablement</span>
+          <span class="dx-small" style="display:block;margin-top:8px">Ownership of the whole function, and a seat on the Executive Leadership Team.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="dx dx-sec">
+      <p class="dx-eyebrow">What I built</p>
+      <h2 class="dx-h2">Five workstreams, and what each one turned on</h2>
+      <div class="f-grid">
+        <article class="f-card f-card-wide">
+          <span class="f-card-n">01</span>
+          <h3 class="dx-h3">Marketing strategy and business alignment</h3>
+          <p class="dx-p"><strong>Start from the business plan, not the marketing plan.</strong> The first question was where the company intended to be, and what it would need from marketing to get there.</p>
+          <p class="dx-p">The marketing plan came second, and it was shorter for it.</p>
+        </article>
+        <article class="f-card f-card-wide">
+          <span class="f-card-n">02</span>
+          <h3 class="dx-h3">Organizational design and team development</h3>
+          <p class="dx-p"><strong>I drew the roles the function would need at the next stage, then worked out which of them existed, which could be grown into, and which had to be brought in.</strong> It is tempting to hire for the work in front of you instead.</p>
+          <p class="dx-p">People develop inside roles that have somewhere to go, rather than leaving to find the next step.</p>
+        </article>
+        <article class="f-card">
+          <span class="f-card-n">03</span>
+          <h3 class="dx-h3">Marketing operations and the operating model</h3>
+          <p class="dx-p"><strong>I designed the operating model and put it in place with the team&#8217;s marketing operations specialist, so the person who would run it every day shaped the thing they were going to work inside.</strong> A model written alone is a document.</p>
+          <p class="dx-p">Objectives, the work beneath them and ownership sit in one place. That is what makes it possible to prioritize work, hand it over, or stop it on purpose, and it gives a new person a clear place to start from.</p>
+        </article>
+        <article class="f-card">
+          <span class="f-card-n">04</span>
+          <h3 class="dx-h3">Marketing intelligence and performance</h3>
+          <p class="dx-p"><strong>I designed and built the application that brought years of marketing data and reporting into one place, so a quarter could be read against the same quarter two years back directly.</strong> Numbers that take a week to assemble do not get used.</p>
+          <p class="dx-p">Performance became something a leader could open and trust, with the history beside it and no question about how current it is, so conversations started from the evidence rather than from assembling it.</p>
+        </article>
+        <article class="f-card">
+          <span class="f-card-n">05</span>
+          <h3 class="dx-h3">Investment and planning</h3>
+          <p class="dx-p"><strong>I build the analysis underneath the marketing budget: benchmarking against previous years, modelling how different allocations would perform, running scenarios against the revenue target, and taking a recommendation to the leaders who weigh it.</strong> Years of investment and performance history were already there to learn from, so the next year&#8217;s budget could be built on what the business had already learned.</p>
+          <p class="dx-p">A marketing decision can then be weighed the way any other commercial one is. That matters more than it sounds: marketing budgets get cut when nobody outside marketing can explain them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="dx dx-sec"><div class="f-split">
+      <div><p class="dx-eyebrow">What changed</p><h2 class="dx-h2">What changed</h2></div>
+      <div>      <p class="dx-p">Selected marketing performance and investment outcomes. The results came from the whole team and the wider business working toward the same targets.</p>
+      <p class="dx-p">Two things sit behind those figures and are worth separating out. <strong>Marketing programs sourced 80% of new customers in 2026 to date</strong>, which is the number that decides whether a marketing function is a cost centre or a commercial one. And in paid search, <strong>conversions rose 80% while cost per conversion came down 50%</strong>, which is the same budget doing roughly four times the work.</p>
+      <p class="dx-p">I direct the annual marketing budget, including resource allocation, forecasting and scenario-based financial planning. The professional services forecast above came out of that work rather than out of a cut: <strong>knowing what a thing returns is what makes it safe to stop paying for it.</strong></p></div>
+    </div>
+      <div class="f-cmp">
+        <div class="f-cmp-head"><span>The starting point</span><span>The direction</span></div>
+        <div class="f-cmp-row">
+          <span>Roles drawn for an earlier size of company</span>
+          <span><i aria-hidden="true">&rarr;</i>Roles drawn for the stage the business is heading into</span>
+        </div>
+        <div class="f-cmp-row">
+          <span>Operating knowledge living in individual heads</span>
+          <span><i aria-hidden="true">&rarr;</i>One operating model the team helped shape and can hand on</span>
+        </div>
+        <div class="f-cmp-row">
+          <span>A record of spend and return sitting in several places</span>
+          <span><i aria-hidden="true">&rarr;</i>Performance in one place, with the age of every figure visible</span>
+        </div>
+        <div class="f-cmp-row">
+          <span>A marketing plan written first</span>
+          <span><i aria-hidden="true">&rarr;</i>A marketing plan written from the business plan, and shorter for it</span>
+        </div>
+        <div class="f-cmp-row">
+          <span>Investment argued case by case</span>
+          <span><i aria-hidden="true">&rarr;</i>An investment case in the same language as every other commercial one</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dx dx-sec"><div class="f-split">
+      <div><p class="dx-eyebrow">Why it matters</p><h2 class="dx-h2">Growth puts weight on the parts of a function <em>nobody looks at.</em></h2></div>
+      <div>      <p class="dx-p">More pipeline means more handoffs. More people means more places for context to go missing. A new segment means the old definitions stop fitting. The work that makes a function hold at the next stage is almost never the campaign work, which is exactly why it gets deferred.</p>
+      <p class="dx-p">That is the argument for doing it early. <strong>A function rebuilt while things are going well is a planning exercise.</strong> The same work started once growth has already outpaced the structure is a rescue, and it costs a year.</p></div>
+    </div></section>
+
+    <section class="dx dx-sec"><div class="f-split">
+      <div><p class="dx-eyebrow">Leading it</p><h2 class="dx-h2">Leading the function. Staying close to the work.</h2></div>
+      <div>      <p class="dx-p">I serve on the executive leadership team, contributing to corporate strategy, annual business planning and board-level discussions. Sitting in the rooms where the rest of the business makes its plans is the part that changes how the job is done: marketing decisions made next to the commercial ones are different decisions.</p>
+      <p class="dx-p">Where the function is going, and what it costs.</p>
+      <p class="dx-p">Close enough to know whether any of it is landing.</p>
+      <p class="dx-p">These are not two jobs. When the resources, tools or processes do not exist yet, the person setting the direction is often the fastest person to build the first version of them, and the direction gets better for having been near the work. The performance view is the clearest case: it did not exist, so I built it rather than wait for capacity to appear.</p></div>
+    </div>
+      <div class="f-duo">
+        <div>
+          <h3 class="dx-h3">Strategic leadership</h3>
+          <p class="dx-small" style="margin-top:6px">Where the function is going, and what it costs.</p>
+          <ul><li>Business planning and prioritization</li><li>Budget allocation and scenario planning</li><li>Executive alignment</li><li>Team leadership and role design</li></ul>
+        </div>
+        <div>
+          <h3 class="dx-h3">Hands-on execution</h3>
+          <p class="dx-small" style="margin-top:6px">Close enough to know whether any of it is landing.</p>
+          <ul><li>Demand generation</li><li>Positioning and messaging</li><li>Campaign development and websites</li><li>Sales enablement and marketing systems</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="dx">
+      <div class="f-reflect">
+        <p class="dx-eyebrow">The reflection</p>
+        <p class="f-reflect-q">I used to measure a year by what marketing produced. I measure it now by what the function can do that it could not do before, and by how many of the people in it are ready for a job bigger than the one they have.</p>
+        <p class="f-reflect-q">Most of my attention goes to the conditions around the work rather than the work itself.</p>
+      </div>
+    </section>
+
+    <section class="cst-related" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="cst-rel-panel reveal">
+          <p class="cst-rel-eyebrow">Related work</p>
+          <h2 class="cst-rel-h" id="rel-title">Explore more case studies.</h2>
+          <ul class="cst-rel-grid">
+            <li><a href="/projects/demand-generation-to-revenue"><span class="cst-rel-tag">Marketing leadership &amp; growth</span><span class="cst-rel-name">Connecting demand generation to revenue</span><span class="cst-rel-what">The commercial half of the same job: marketing and sales working to one outcome.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+            <li><a href="/projects/business-intelligence"><span class="cst-rel-tag">Systems, technology &amp; AI</span><span class="cst-rel-name">Building the reporting the business plans from</span><span class="cst-rel-what">The reporting the planning work runs on, and the application behind it.</span><span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>
+          </ul>
+          <p class="cst-rel-all"><a href="/projects">View all case studies<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pre-footer CTA ============ -->
+    <section class="cta-band-wrap" aria-label="Get in touch">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>Let&#8217;s figure out what <span class="tab-em tab-butter">comes next.</span></h2>
+          <p>Share what you&#8217;re trying to accomplish, what feels unclear, or where you need support.</p>
+          <a class="btn btn-arrow" href="/about#contact">Let&#8217;s talk</a>
+        </div>
+      </div>
+    </section>
+
+
+</main>
+  <!-- ============ SHARED FOOTER — keep in sync across all pages ============
+       Brand block, three labelled link columns, then a bottom bar.
+       404.html carries this same markup with a leading slash on every
+       internal href; everything else is relative. -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+          <p>Marketing strategy, fractional leadership, workflow and AI, and practical courses. Based in Connecticut.</p>
+        </div>
+
+        <div class="footer-cols">
+          <nav class="footer-col" aria-labelledby="ft-work">
+            <p class="footer-head" id="ft-work">What I do</p>
+            <ul>
+              <li><a href="/expertise">Expertise</a></li>
+              <li><a href="/projects">Work</a></li>
+              <li><a href="/my-approach">My Approach</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-svc">
+            <p class="footer-head" id="ft-svc">Services</p>
+            <ul>
+              <li><a href="/services/consulting">Consulting</a></li>
+              <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+              <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+              <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+              <li><a href="/services">All services</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-shop">
+            <p class="footer-head" id="ft-shop">Shop</p>
+            <ul>
+              <li><a href="/courses">Courses</a></li>
+              <!-- Student login pulled 2026-08-22: subdomain returns 502. Restore per TODO.md. -->
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-talk">
+            <p class="footer-head" id="ft-talk">Get in touch</p>
+            <ul>
+              <li><a href="/about">About Amber</a></li>
+              <li><a href="/about#contact">Start a conversation</a></li>
+              <li><a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/amberfugedi" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>© <span id="year">2026</span> Amber Fugedi · Connecticut, USA</p>
+        <p class="footer-legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============ /SHARED FOOTER ============ -->
+<script src="/main.js" defer></script>
+</body>
+</html>
