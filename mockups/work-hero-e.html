@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FDF9F5">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <title>[E] Refined abstract | Work | Leadership, Consulting and Systems Case Studies</title>
+  <meta name="description" content="A portfolio of marketing work by Amber Fugedi: leadership and growth case studies, consulting and client engagements, internal systems and AI applications, and independent projects.">
+  <link rel="canonical" href="https://www.amberfugedi.com/projects">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.amberfugedi.com/projects">
+  <meta property="og:title" content="Work | Leadership, Consulting and Systems Case Studies">
+  <meta property="og:description" content="A portfolio of marketing work by Amber Fugedi: leadership and growth case studies, consulting and client engagements, internal systems and AI applications, and independent projects.">
+  <meta property="og:image" content="https://www.amberfugedi.com/og-image-v3.jpg">
+  <meta property="og:image:alt" content="Amber Fugedi, senior marketing leader and consultant. Leading, consulting, building.">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:site_name" content="Amber Fugedi">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Work | Leadership, Consulting and Systems Case Studies">
+  <meta name="twitter:description" content="A portfolio of marketing work by Amber Fugedi: leadership and growth case studies, consulting and client engagements, internal systems and AI applications, and independent projects.">
+  <meta name="twitter:image" content="https://www.amberfugedi.com/og-image-v3.jpg">
+  <meta name="twitter:image:alt" content="Amber Fugedi, senior marketing leader and consultant. Leading, consulting, building.">
+
+  <!-- Fonts: preconnect + async load so nothing render-blocks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  </noscript>
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Structured data: Person + ProfessionalService -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.amberfugedi.com/#amber",
+        "name": "Amber Fugedi",
+        "jobTitle": ["VP of Growth Marketing & Enablement", "Marketing Consultant"],
+        "url": "https://www.amberfugedi.com/",
+        "sameAs": ["https://www.linkedin.com/in/amberfugedi"],
+        "worksFor": { "@type": "Organization", "name": "PERQ" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.amberfugedi.com/#service",
+        "name": "Amber Fugedi Marketing",
+        "founder": { "@id": "https://www.amberfugedi.com/#amber" },
+        "url": "https://www.amberfugedi.com/",
+        "areaServed": "United States",
+        "address": { "@type": "PostalAddress", "addressRegion": "CT", "addressCountry": "US" }
+      }
+    ]
+  }
+  </script>
+  <noscript><style>.reveal{opacity:1;transform:none}.glyph .stroke{stroke-dashoffset:0}.glyph .fill{opacity:1}.squiggle{transform:none}.reveal .tab-em::before,.reveal .tab-em::after{opacity:1;transform:none}</style></noscript>
+  <style>
+  /* ---- Work hero graphic ----
+     mix-blend-mode: multiply is what makes the overlaps read as one
+     composition rather than as stacked stickers: two pastels crossing
+     deepen into a third colour instead of the top one simply winning.
+     It also keeps every overlap lighter than its darkest parent, so
+     nothing in here approaches text contrast territory.
+
+     No background, no card, no border, no shadow: the graphic sits
+     directly in the hero gradient. */
+  .wh { display: block; width: 100%; height: auto; overflow: visible; }
+  .wh-g { mix-blend-mode: multiply; }
+  .wh-blush    { fill: var(--blush); }
+  .wh-lavender { fill: var(--lavender); }
+  .wh-peach    { fill: var(--peach); }
+  .wh-sage     { fill: var(--sage); }
+  .wh-butter   { fill: #FBEDBF; }
+  /* Coral is a brand colour but it is a FILL at full strength, and
+     against four pastels under multiply it stopped reading as part of
+     the same set and started reading as an error. Composition C uses
+     blush for its second circle instead; coral stays out of these
+     graphics entirely. (2026-12-11) */
+  .wh-blush-2  { fill: var(--blush); }
+
+  /* The pieces settle into place once, then stop. No loop, no parallax,
+     no hover: the composition is the point and the motion is only there
+     to say the parts arrived separately. 520ms on the site's own ease,
+     staggered 70ms, which is inside the existing motion budget. */
+  @keyframes wh-settle {
+    from { opacity: 0; transform: translate(0, 16px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+  }
+  .wh-g > * {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: wh-settle 520ms var(--ease) both;
+  }
+  .wh-g > *:nth-child(1) { animation-delay: 0ms; }
+  .wh-g > *:nth-child(2) { animation-delay: 70ms; }
+  .wh-g > *:nth-child(3) { animation-delay: 140ms; }
+  .wh-g > *:nth-child(4) { animation-delay: 210ms; }
+  .wh-g > *:nth-child(5) { animation-delay: 280ms; }
+  .wh-g > *:nth-child(6) { animation-delay: 350ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wh-g > * { animation: none; }
+  }
+
+  .whe { display: block; width: 100%; height: auto; overflow: visible; }
+  .whe-forms { mix-blend-mode: multiply; }
+  /* Hairlines sit ABOVE the blended forms, so they stay crisp instead of
+     darkening wherever two fills cross. */
+  .whe-line { fill: none; stroke: var(--ink); stroke-opacity: 0.16; stroke-width: 1; }
+  .whe-dot  { fill: var(--coral-deep); }
+  .whe-dot-s { fill: var(--ink); opacity: 0.3; }
+  .whe-faint { fill: none; stroke: var(--ink); stroke-opacity: 0.07; stroke-width: 1; }
+
+  @keyframes whe-in { from { opacity: 0; transform: translate(0, 14px); }
+                      to   { opacity: 1; transform: none; } }
+  .whe-forms > *, .whe-marks > * {
+    transform-box: fill-box; transform-origin: 50% 50%;
+    animation: whe-in 560ms var(--ease) both;
+  }
+  .whe-forms > *:nth-child(1) { animation-delay: 0ms; }
+  .whe-forms > *:nth-child(2) { animation-delay: 80ms; }
+  .whe-forms > *:nth-child(3) { animation-delay: 160ms; }
+  .whe-forms > *:nth-child(4) { animation-delay: 240ms; }
+  .whe-forms > *:nth-child(5) { animation-delay: 320ms; }
+  .whe-marks > * { animation-delay: 420ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .whe-forms > *, .whe-marks > * { animation: none; }
+  }
+</style>
+</head>
+<body class="page-sub">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="aura" aria-hidden="true">
+    <span class="aura-blob aura-blob-1"></span>
+    <span class="aura-blob aura-blob-2"></span>
+    <span class="aura-blob aura-blob-3"></span>
+    <span class="aura-blob aura-blob-4"></span>
+  </div>
+
+  <!-- ============ SHARED NAV — keep in sync across all pages ============
+       Only the aria-current="page" attribute changes per page. -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/expertise">Expertise</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/projects" aria-current="page">Work</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="work-menu" aria-label="Show work categories"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Work</span>
+          <ul class="nav-drop-menu" id="work-menu">
+            <li><a href="/projects#in-house">Leadership &amp; growth</a></li>
+            <li><a href="/projects#client-work">Consulting &amp; client work</a></li>
+            <li><a href="/projects#builds">Systems, technology &amp; AI</a></li>
+            <li><a href="/projects#independent">Independent &amp; industry</a></li>
+          </ul>
+        </li>
+        <li><a href="/my-approach">My Approach</a></li>
+        <li class="nav-drop">
+          <a class="nav-drop-btn nav-drop-link" href="/services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"><span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Services</span>
+          <ul class="nav-drop-menu" id="services-menu">
+            <li><a href="/services/consulting">Consulting</a></li>
+            <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+            <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+            <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+          </ul>
+        </li>
+        <li class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="shop-menu">Shop<span class="nav-caret" aria-hidden="true"></span></button>
+          <span class="nav-group-label">Shop</span>
+          <ul class="nav-drop-menu" id="shop-menu">
+            <li><a href="/courses">Courses</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+        <!-- Student login pulled 2026-08-22: learn.amberfugedi.com returns 502. Restore per TODO.md. -->
+        <li class="nav-note" aria-hidden="true"><span>Have something in mind?</span></li>
+        <li><a class="nav-cta" href="/about#contact">Let's talk</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- ============ /SHARED NAV ============ -->
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="wrap hero-split">
+        <div class="head-copy">
+          <h1>Projects shaped around <span class="tab-em tab-blush">different needs.</span></h1>
+          <p class="section-lede">Every project looks different. The goal doesn&#8217;t. From leading marketing teams to building products of my own, the work reflects different ways of helping businesses move forward.</p>
+          <!-- SITUATION ROUTER. A sentence, not a second control strip: the
+               tab bar below already filters, and what this adds is the
+               translation from "which of Amber's four categories am I" to
+               "what is my situation". Added after a persona pass (2026-11-20,
+               Amber: "I don't want a small business to get overwhelmed")
+               found that a small business owner has to work out for
+               themselves that "Consulting and client work" means them.
+               Each link is a real anchor to a real section, so it works
+               without JavaScript; main.js upgrades them into filters. -->
+          <p class="pf-router">Start from where you are:
+            <a href="#client-work" data-cat="client">running a small business</a>,
+            <a href="#in-house" data-cat="leadership">leading a marketing function</a>,
+            or <a href="#builds" data-cat="systems">looking at systems and AI</a>.</p>
+        </div>
+        <!-- An abstract brand graphic, not a portfolio grid. The two
+             cropped client homepages that used to sit here overweighted
+             website design in a body of work that is mostly leadership,
+             consulting, systems and independent builds, and they named
+             two clients in a hero that is about range (Amber,
+             2026-12-11). Composition A of three: interlocking arch,
+             circle, quarter disc and planes on brand tokens, multiply
+             blended so the overlaps deepen into a third colour. The
+             styles and the other two compositions are in
+             tools/gen/workhero.py. -->
+        <div class="hero-visual">
+    <svg class="whe" viewBox="56 14 474 346" role="img" aria-label="Abstract composition of overlapping arches, circles and planes" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="gBlush" x1="70" y1="70" x2="240" y2="350" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDE4EE"/><stop offset="1" stop-color="#F8C2D9"/></linearGradient><linearGradient id="gLav" x1="130" y1="90" x2="350" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6E1FA"/><stop offset="1" stop-color="#CFC6F0"/></linearGradient><linearGradient id="gPeach" x1="360" y1="30" x2="520" y2="180" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDEEDA"/><stop offset="1" stop-color="#FAD6AB"/></linearGradient><linearGradient id="gSage" x1="330" y1="200" x2="520" y2="350" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6F5E1"/><stop offset="1" stop-color="#C9E8C0"/></linearGradient><linearGradient id="gButter" x1="256" y1="195" x2="405" y2="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEF6DC"/><stop offset="1" stop-color="#F7E6A8"/></linearGradient></defs>
+      <g class="whe-forms"><path fill="url(#gBlush)" d="M70 340 V152.5 A82.5 82.5 0 0 1 235 152.5 V340 Z"/><circle fill="url(#gLav)" cx="236" cy="196" r="112"/><path fill="url(#gPeach)" d="M366 176 H514 A148 148 0 0 1 366 28 Z"/><path fill="url(#gSage)" d="M404 196 H442 A74 74 0 0 1 516 270 V346 H330 V270 A74 74 0 0 1 404 196 Z"/><circle fill="url(#gButter)" cx="330" cy="268" r="74"/></g>
+      <g class="whe-marks"><circle class="whe-faint" cx="236" cy="196" r="150"/><circle class="whe-line" cx="236" cy="196" r="112"/><circle class="whe-line" cx="330" cy="268" r="74"/><circle class="whe-dot" cx="348" cy="196.2" r="3.6"/><circle class="whe-dot-s" cx="265.4" cy="304.1" r="2.6"/><circle class="whe-dot-s" cx="235" cy="308" r="2.6"/></g>
+    </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- CATEGORY TABS. Real anchor links first: with JavaScript off they
+         jump to the section, which is why every category is a real
+         <section id>. main.js upgrades them into filters in place. Do not
+         turn these into buttons — that trades a working no-JS page for a
+         semantic that gains nothing here. -->
+    <nav class="anchor-nav pf-tabs" id="all" aria-label="Filter work by category">
+      <div class="wrap">
+        <ul>
+          <li><a href="#all" data-cat="all" aria-current="true">All work</a></li>
+          <li><a href="#in-house" data-cat="leadership">Leadership &amp; growth</a></li>
+          <li><a href="#client-work" data-cat="client">Consulting &amp; client work</a></li>
+          <li><a href="#builds" data-cat="systems">Systems, technology &amp; AI</a></li>
+          <li><a href="#independent" data-cat="independent">Independent &amp; industry</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============ Featured work ============
+         A curated five above the categorised sections, so a reader who
+         does not know which category they are gets the strongest work
+         without choosing first. It sits OUTSIDE the filter: it carries
+         no data-cat, so filtering to one category leaves it in place as
+         the page's standing introduction rather than flickering in and
+         out. Every card here also appears in its own category below;
+         that repetition is the point of a highlights strip.
+         (Amber, 2026-12-11, from a Stitch layout.) -->
+    <section class="pf-featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="pf-featured-head reveal">
+          <div>
+            <p class="pf-featured-eyebrow">Curated highlights</p>
+            <h2 class="section-title" id="featured-title">Selected work across leadership, clients and systems</h2>
+          </div>
+          <p class="pf-featured-all"><a class="arrow-link" href="#in-house">Browse the full archive</a></p>
+        </div>
+
+        <article class="card card-wide reveal" data-cat="leadership">
+          <span class="card-head"><span class="card-tag">In-house &middot; B2B SaaS</span><span class="card-chip">119% organic MQLs &middot; 30% spend reduction</span></span>
+          <h3>Building a marketing function for its next stage of growth</h3>
+          <p>The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</p>
+          <a class="arrow-link" href="/projects/marketing-function-next-stage">Read the case study</a>
+        </article>
+
+        <div class="card-grid pf-featured-grid">
+          <article class="card reveal" data-cat="leadership">
+            <span class="card-head"><span class="card-tag">In-house &middot; Revenue alignment</span><span class="card-chip">421% YoY bookings</span></span>
+            <h3>Connecting demand generation to revenue</h3>
+            <p>Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</p>
+            <a class="arrow-link" href="/projects/demand-generation-to-revenue">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="1" data-cat="client">
+            <span class="card-head"><span class="card-tag">Client &middot; Document technology</span><span class="card-chip">115% pipeline</span></span>
+            <h3>Repositioning a technology company and rebuilding demand generation</h3>
+            <p>A decades-old document technology business moving toward intelligent automation, with marketing rebuilt around who it was now selling to.</p>
+            <a class="arrow-link" href="/projects/scan-optics">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="2" data-cat="leadership">
+            <span class="card-head"><span class="card-tag">Leadership &middot; Organizational</span><span class="card-chip">Team independence</span></span>
+            <h3>Building a culture team designed to sustain itself</h3>
+            <p>Organizational leadership outside marketing: chairs with real ownership, quarterly objectives, and a team that kept running without me.</p>
+            <a class="arrow-link" href="/projects/culture-team">Read the case study</a>
+          </article>
+          <article class="card reveal" data-cat="client">
+            <span class="card-head"><span class="card-tag">Client &middot; Financial services</span><span class="card-chip">Eight years</span></span>
+            <h3>MembersFirst CT Federal Credit Union</h3>
+            <p>From in-house marketing to an ongoing strategic partnership, guiding digital acquisition, member communications and agency execution.</p>
+            <a class="arrow-link" href="/projects/membersfirst-credit-union">Read the case study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="in-house" data-cat="leadership" aria-labelledby="inhouse-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="inhouse-title">Leadership and growth</h2>
+        <p class="section-lede reveal">I enjoy building teams, brands, and marketing functions that can grow with the business.</p>
+
+        <!-- The two anonymized leadership case studies lead the page. They
+             are the only entries with the featured treatment; everything
+             else is a row, which is what keeps the hub from reading as a
+             wall of equal cards. -->
+        <ul class="pf-feat reveal">
+          <li>
+            <!-- id="operating-system" and id="investment-planning" moved here
+                 with the content on 2026-12-10: the operations case merged into
+                 this one, so the old anchors have to land somewhere true. -->
+            <span class="pf-alias" id="operating-system" aria-hidden="true"></span>
+            <span class="pf-alias" id="investment-planning" aria-hidden="true"></span>
+            <a href="/projects/marketing-function-next-stage">
+              <span class="pf-kicker">Case study</span>
+              <span class="pf-name">Building a marketing function for its next stage of growth</span>
+              <span class="pf-what">The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</span>
+              <span class="pf-fig">119% more organic MQLs, on a 30% forecast reduction in professional services spend</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="/projects/demand-generation-to-revenue">
+              <span class="pf-kicker">Case study</span>
+              <span class="pf-name">Connecting demand generation to revenue</span>
+              <span class="pf-what">Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</span>
+              <span class="pf-fig">421% year-over-year growth in marketing-sourced new customer bookings</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="/projects/culture-team">
+              <span class="pf-kicker">Case study</span>
+              <span class="pf-name">Building a culture team designed to sustain itself</span>
+              <span class="pf-what">Organizational leadership outside marketing: turning an employee-led culture initiative into a cross-functional team with chairs, quarterly objectives and the structure to run without me.</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+          <li id="scanoptics">
+            <a href="/projects/scan-optics">
+              <span class="pf-kicker">Case study</span>
+              <span class="pf-name">Repositioning a technology company and rebuilding demand generation</span>
+              <span class="pf-what">A decades-old document technology business moving toward intelligent automation, with the marketing rebuilt around who it was now selling to.</span>
+              <span class="pf-fig">115% more opportunity creation, 2021 to 2023</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="pf-rows reveal">
+          <li id="stormwaterone">
+            <a href="/projects/stormwaterone">
+              <span class="pf-tag">eLearning &middot; Marketing Director</span>
+              <span class="pf-name">StormwaterONE</span>
+              <span class="pf-what">Lead generation, nurture automation and a webinar program that became a top lead source.</span>
+              <span class="pf-fig">95% more qualified leads on roughly a third less paid spend</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="client-work" data-cat="client" aria-labelledby="client-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="client-title">Consulting and client work</h2>
+        <p class="section-lede reveal">Sometimes businesses need another team member. Sometimes they need another perspective. Often, they need someone willing to do both.</p>
+
+        <ul class="pf-rows reveal">
+          <li id="membersfirst">
+            <a href="/projects/membersfirst-credit-union">
+              <span class="pf-tag">Financial Services</span>
+              <span class="pf-name">MembersFirst CT Federal Credit Union</span>
+              <span class="pf-what">From in-house marketing to an ongoing strategic partnership, guiding digital acquisition, member communications and agency execution for a community credit union.</span>
+              <span class="pf-fig">Eight years, in-house then an external partnership</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+          <li id="robert-james">
+            <a href="/projects/robert-james-restoration">
+              <span class="pf-tag">Restoration Services</span>
+              <span class="pf-name">Robert James Restoration</span>
+              <span class="pf-what">Brand, website, social media and consulting on where AI genuinely supports the business.</span>
+              <span class="pf-fig">Nine years on the same foundation</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+          <li id="a2-exteriors">
+            <a href="/projects/a2-exteriors">
+              <span class="pf-tag">Pressure Washing</span>
+              <span class="pf-name">A2 Exteriors</span>
+              <span class="pf-what">A brand built from the ground up and carried onto the print local service work actually runs on.</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Smaller engagements stay here as entries rather than becoming
+             thin standalone pages. The lightbox does the showing, which is
+             why these rows are not whole-row links. -->
+        <div class="more-sites reveal">
+          <h3 class="more-title">Other client work</h3>
+          <ul class="more-list">
+            <li>
+              <span class="case-tag">Aesthetics</span>
+              <span class="more-name">Amethyst Aesthetics</span>
+              <!-- {{ADJUST}} Amethyst Aesthetics is the clearest example on
+                   the site of the "no idea where to start" client this
+                   whole practice is aimed at, and it can carry a full
+                   case study page instead of a list row. Needs from Amber:
+                   what the plan covered, and what happened after. -->
+              <span class="more-scope">A marketing plan for a new solo practice, built from nothing.</span>
+            </li>
+            <li>
+              <span class="case-tag">Chiropractic</span>
+              <span class="more-name">Active Chiropractor</span>
+              <span class="more-scope">Paid advertising.</span>
+            </li>
+            <li>
+              <span class="case-tag">Bridal Retail</span>
+              <a class="art-open" href="/full-andreas-home.webp" data-caption="The Andrea&#8217;s Bridal and Alterations homepage." data-more="[[&quot;/full-andreas-about.webp&quot;,&quot;The Andrea&#8217;s Bridal and Alterations about page.&quot;]]">Andrea&#8217;s Bridal and Alterations</a>
+              <span class="more-scope">Website design and build.</span>
+            </li>
+            <li>
+              <span class="case-tag">Technology Services</span>
+              <a class="art-open" href="/full-nutmeg-home.webp" data-caption="The Nutmeg Technologies homepage." data-more="[[&quot;/full-nutmeg-work.webp&quot;,&quot;The Nutmeg Technologies services page.&quot;]]">Nutmeg Technologies</a>
+              <span class="more-scope">Website design and build.</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="section-foot-link inline-cta reveal">Working on something similar? <a class="arrow-link" href="/about#contact">Let&#8217;s talk</a></p>
+      </div>
+    </section>
+
+    <section id="builds" data-cat="systems" aria-labelledby="builds-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="builds-title">Systems, technology and AI</h2>
+        <p class="section-lede reveal">Applications and operating tools built inside the businesses I have worked for and for clients, in their environments and owned by them.</p>
+
+        <ul class="pf-rows reveal">
+          <li id="business-intelligence">
+            <a href="/projects/business-intelligence">
+              <span class="pf-tag">Business intelligence &middot; Application development</span>
+              <span class="pf-name">Building the reporting the business plans from</span>
+              <span class="pf-what">Years of marketing performance brought into one place, so a quarter can be read against the same quarter two years back and the planning starts from evidence.</span>
+              <span class="pf-fig">Includes a short demo of an illustrative mock-up</span>
+              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- A curated showcase, not three more pages. Each of these is a
+             one-line description of an application owned by the employer
+             or client it was built for; there is no verified detail to
+             publish beyond what it does, and inventing some to fill a
+             template would be the wrong answer. -->
+        <div class="pf-show reveal">
+          <h3 class="more-title">AI-assisted business applications</h3>
+          <p class="pf-show-note">Practical AI built for employers and clients, inside their environments and owned by them.</p>
+          <ul class="more-list">
+            <li>
+              <span class="case-tag">Content</span>
+              <span class="more-name">Content Engine</span>
+              <span class="more-scope">Supporting content development and review for a client marketing team.</span>
+            </li>
+            <li>
+              <span class="case-tag">Communications</span>
+              <span class="more-name">Messaging Agent</span>
+              <span class="more-scope">Supporting on-brand business communications at speed.</span>
+            </li>
+            <li>
+              <span class="case-tag">Sales</span>
+              <span class="more-name">AI Sales Assistant</span>
+              <span class="more-scope">Making the information a sales team needs easier to reach.</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="section-foot-link inline-cta reveal">This kind of work as a service: <a class="arrow-link" href="/services/workflow-ai">Workflow and AI</a></p>
+      </div>
+    </section>
+
+    <section id="independent" data-cat="independent" aria-labelledby="indep-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="indep-title">Independent and industry projects</h2>
+        <p class="section-lede reveal">Work I own, built on my own time, and work made with peers across the industry.</p>
+
+        <div class="pf-show reveal">
+          <h3 class="more-title">Industry work and activations</h3>
+          <p class="pf-show-note">Public work with peers across the industry: communities, programming, and experiences built for conferences.</p>
+          <ul class="more-list">
+            <li>
+              <span class="case-tag">Conference</span>
+              <a href="https://apartmentalize.netlify.app/" target="_blank" rel="noopener">Conference Tarot Draw <span class="bld-item-arrow" aria-hidden="true">&#8599;</span></a>
+              <span class="more-scope">A digital tarot experience with 950 card draws at a three-day industry conference.</span>
+            </li>
+            <li>
+              <span class="case-tag">Campaign</span>
+              <span class="more-name">Brand awareness webinar series</span>
+              <span class="more-scope">A seven-webinar brand awareness campaign across the multifamily industry.</span>
+            </li>
+            <li>
+              <span class="case-tag">Sponsorship</span>
+              <span class="more-name">Multifamily Media Network podcast</span>
+              <span class="more-scope">A six-episode industry podcast series we sponsored.</span>
+            </li>
+            <li>
+              <span class="case-tag">Community</span>
+              <a href="https://thesecretmarketingsociety.netlify.app" target="_blank" rel="noopener">The Secret Marketing Society <span class="bld-item-arrow" aria-hidden="true">&#8599;</span></a>
+              <span class="more-scope">Co-founded with three partner companies. An industry community and conference activation built on peer collaboration rather than vendor marketing.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pf-show reveal">
+          <h3 class="more-title">Products</h3>
+          <p class="pf-show-note">Independent products I own and built on my own time.</p>
+          <ul class="bld-items pf-items">
+            <li id="the-log"><details class="bld-d">
+              <summary class="bld-item">
+                <span class="bld-item-body"><span class="bld-item-name">The Log</span>
+                <span class="bld-item-desc">A fitness app combining workout, nutrition, and weight tracking with AI coaching.</span></span>
+                <span class="bld-toggle"><span class="tg-a">Watch the teaser</span><span class="tg-b">Close teaser</span><span class="case-chev" aria-hidden="true">&#8595;</span></span>
+              </summary>
+              <div class="bld-body">
+                <video class="bld-video" controls preload="none" width="1280" height="720"
+                  poster="/the-log-poster.webp">
+                  <source src="/the-log.mp4" type="video/mp4">
+                  A teaser for The Log, a fitness tracker with an AI coach. Your browser cannot play this video.
+                </video>
+              </div>
+            </details></li>
+            <li><div class="bld-item">
+              <span class="bld-item-body"><span class="bld-item-name">Digital Template Shop</span>
+              <span class="bld-item-desc">A digital product shop with more than 500 sales.</span></span>
+            </div></li>
+          </ul>
+        </div>
+
+        <div class="pf-show reveal">
+          <h3 class="more-title">Courses and resources</h3>
+          <p class="pf-show-note">Practical courses and guides built for specific audiences.</p>
+          <ul class="more-list">
+            <li>
+              <span class="case-tag">Course</span>
+              <a href="/courses/build-your-marketing-foundation">Build Your Marketing Foundation</a>
+              <span class="more-scope">An eight-module marketing course for service businesses.</span>
+            </li>
+            <li>
+              <span class="case-tag">Guide</span>
+              <a href="https://glastonbury-minors-parent-guide.netlify.app/" target="_blank" rel="noopener">Youth Baseball Parent Guide <span class="bld-item-arrow" aria-hidden="true">&#8599;</span></a>
+              <span class="more-scope">A season-long guide for parents of a 9&#8211;10U youth baseball team.</span>
+            </li>
+            <li>
+              <span class="case-tag">Guide</span>
+              <a href="https://autumn-2026-trip.netlify.app/" target="_blank" rel="noopener">Spain Travel Guide <span class="bld-item-arrow" aria-hidden="true">&#8599;</span></a>
+              <span class="more-scope">An AI travel agent for planning a Spain trip around the vibe someone wants.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pre-footer CTA ============ -->
+    <section class="cta-band-wrap" aria-label="Get in touch">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>Let's figure out what <span class="tab-em tab-butter">comes next.</span></h2>
+          <p>Share what you're trying to accomplish, what feels unclear, or where you need support.</p>
+          <a class="btn btn-arrow" href="/about#contact">Let's talk</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ SHARED FOOTER — keep in sync across all pages ============
+       Brand block, three labelled link columns, then a bottom bar.
+       404.html carries this same markup with a leading slash on every
+       internal href; everything else is relative. -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="96" height="96"><span class="brand-name">Amber Fugedi</span></a>
+          <p>Marketing strategy, fractional leadership, workflow and AI, and practical courses. Based in Connecticut.</p>
+        </div>
+
+        <div class="footer-cols">
+          <nav class="footer-col" aria-labelledby="ft-work">
+            <p class="footer-head" id="ft-work">What I do</p>
+            <ul>
+              <li><a href="/expertise">Expertise</a></li>
+              <li><a href="/projects">Work</a></li>
+              <li><a href="/my-approach">My Approach</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-svc">
+            <p class="footer-head" id="ft-svc">Services</p>
+            <ul>
+              <li><a href="/services/consulting">Consulting</a></li>
+              <li><a href="/services/fractional-leadership">Fractional leadership</a></li>
+              <li><a href="/services/workflow-ai">Workflow and AI</a></li>
+              <li><a href="/services/mentorship-advisory">Mentorship and advisory</a></li>
+              <li><a href="/services">All services</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-shop">
+            <p class="footer-head" id="ft-shop">Shop</p>
+            <ul>
+              <li><a href="/courses">Courses</a></li>
+              <!-- Student login pulled 2026-08-22: subdomain returns 502. Restore per TODO.md. -->
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-labelledby="ft-talk">
+            <p class="footer-head" id="ft-talk">Get in touch</p>
+            <ul>
+              <li><a href="/about">About Amber</a></li>
+              <li><a href="/about#contact">Start a conversation</a></li>
+              <li><a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/amberfugedi" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>© <span id="year">2026</span> Amber Fugedi · Connecticut, USA</p>
+        <p class="footer-legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============ /SHARED FOOTER ============ -->
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

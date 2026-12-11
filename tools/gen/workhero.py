@@ -308,3 +308,110 @@ def build_d():
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write(src)
     print(f'wrote {out}')
+
+
+# ---- E. A, built properly -----------------------------------------------
+# Amber, 2026-12-11: "i didnt mean same graphic". D copied the Expertise
+# composition almost literally. What she was pointing at is how much
+# CRAFT is in .xph, not its shapes: soft gradients inside each form,
+# layered translucency, hairline rings, small accent dots where things
+# meet, a faint ring behind for depth.
+#
+# So this is A's language, which her original brief asked for (abstract,
+# no labels, no icons, no connector lines), built to that standard
+# instead of five flat fills.
+
+E_CSS = '''
+  .whe { display: block; width: 100%; height: auto; overflow: visible; }
+  .whe-forms { mix-blend-mode: multiply; }
+  /* Hairlines sit ABOVE the blended forms, so they stay crisp instead of
+     darkening wherever two fills cross. */
+  .whe-line { fill: none; stroke: var(--ink); stroke-opacity: 0.16; stroke-width: 1; }
+  .whe-dot  { fill: var(--coral-deep); }
+  .whe-dot-s { fill: var(--ink); opacity: 0.3; }
+  .whe-faint { fill: none; stroke: var(--ink); stroke-opacity: 0.07; stroke-width: 1; }
+
+  @keyframes whe-in { from { opacity: 0; transform: translate(0, 14px); }
+                      to   { opacity: 1; transform: none; } }
+  .whe-forms > *, .whe-marks > * {
+    transform-box: fill-box; transform-origin: 50% 50%;
+    animation: whe-in 560ms var(--ease) both;
+  }
+  .whe-forms > *:nth-child(1) { animation-delay: 0ms; }
+  .whe-forms > *:nth-child(2) { animation-delay: 80ms; }
+  .whe-forms > *:nth-child(3) { animation-delay: 160ms; }
+  .whe-forms > *:nth-child(4) { animation-delay: 240ms; }
+  .whe-forms > *:nth-child(5) { animation-delay: 320ms; }
+  .whe-marks > * { animation-delay: 420ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .whe-forms > *, .whe-marks > * { animation: none; }
+  }
+'''
+
+
+def _grad(gid, c1, c2, x1, y1, x2, y2):
+    return (f'<linearGradient id="{gid}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+            f'gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{c1}"/>'
+            f'<stop offset="1" stop-color="{c2}"/></linearGradient>')
+
+
+def composition_e():
+    # Brand pastels, each paired with a slightly deeper mix of itself so a
+    # form has light in it rather than one flat value.
+    defs = ('<defs>'
+            + _grad('gBlush', '#FDE4EE', '#F8C2D9', 70, 70, 240, 350)
+            + _grad('gLav', '#E6E1FA', '#CFC6F0', 130, 90, 350, 300)
+            + _grad('gPeach', '#FDEEDA', '#FAD6AB', 360, 30, 520, 180)
+            + _grad('gSage', '#E6F5E1', '#C9E8C0', 330, 200, 520, 350)
+            + _grad('gButter', '#FEF6DC', '#F7E6A8', 256, 195, 405, 340)
+            + '</defs>')
+
+    forms = ('<g class="whe-forms">'
+             # arch
+             '<path fill="url(#gBlush)" d="M70 340 V152.5 A82.5 82.5 0 0 1 235 152.5 V340 Z"/>'
+             # circle
+             '<circle fill="url(#gLav)" cx="236" cy="196" r="112"/>'
+             # quarter disc
+             '<path fill="url(#gPeach)" d="M366 176 H514 A148 148 0 0 1 366 28 Z"/>'
+             # rounded plane
+             '<path fill="url(#gSage)" d="M404 196 H442 A74 74 0 0 1 516 270 V346 H330 V270 '
+             'A74 74 0 0 1 404 196 Z"/>'
+             # small circle
+             '<circle fill="url(#gButter)" cx="330" cy="268" r="74"/>'
+             '</g>')
+
+    # The detail layer. Every dot is a COMPUTED crossing of two forms, not
+    # a dot placed where one looked nice: the first pass scattered three
+    # of them at points nothing actually met, which is decoration pretending
+    # to be structure and reads as exactly that.
+    #   (348.0, 196.2) and (265.4, 304.1)  lavender circle x butter circle
+    #   (235, 308)                          lavender circle x arch right edge
+    # The echo ring is concentric with the lavender circle rather than
+    # floating free, so it reads as that form having a wider orbit.
+    marks = ('<g class="whe-marks">'
+             '<circle class="whe-faint" cx="236" cy="196" r="150"/>'
+             '<circle class="whe-line" cx="236" cy="196" r="112"/>'
+             '<circle class="whe-line" cx="330" cy="268" r="74"/>'
+             '<circle class="whe-dot" cx="348" cy="196.2" r="3.6"/>'
+             '<circle class="whe-dot-s" cx="265.4" cy="304.1" r="2.6"/>'
+             '<circle class="whe-dot-s" cx="235" cy="308" r="2.6"/>'
+             '</g>')
+
+    return ('<svg class="whe" viewBox="56 14 474 346" role="img" '
+            'aria-label="Abstract composition of overlapping arches, circles and planes" '
+            'xmlns="http://www.w3.org/2000/svg">\n      '
+            + defs + '\n      ' + forms + '\n      ' + marks + '\n    </svg>')
+
+
+def build_e():
+    src = open(os.path.join(ROOT, 'projects.html'), encoding='utf-8').read()
+    old = re.search(r'<div class="hero-visual">.*?</div>', src, re.S)
+    src = (src[:old.start()] + '<div class="hero-visual">\n    '
+           + composition_e() + '\n        </div>' + src[old.end():])
+    src = src.replace('</head>', f'  <style>{CSS}{E_CSS}</style>\n</head>')
+    src = src.replace('<title>', '<title>[E] Refined abstract | ')
+    out = os.path.join(ROOT, 'mockups', 'work-hero-e.html')
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write(src)
+    print(f'wrote {out}')
