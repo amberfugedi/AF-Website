@@ -2510,6 +2510,53 @@ a.bld-item .bld-item-arrow {
   white-space: nowrap;
 }
 
+/* ---- Work hero graphic ----
+     mix-blend-mode: multiply is what makes the overlaps read as one
+     composition rather than as stacked stickers: two pastels crossing
+     deepen into a third colour instead of the top one simply winning.
+     It also keeps every overlap lighter than its darkest parent, so
+     nothing in here approaches text contrast territory.
+
+     No background, no card, no border, no shadow: the graphic sits
+     directly in the hero gradient. */
+  .wh { display: block; width: 100%; height: auto; overflow: visible; }
+  .wh-g { mix-blend-mode: multiply; }
+  .wh-blush    { fill: var(--blush); }
+  .wh-lavender { fill: var(--lavender); }
+  .wh-peach    { fill: var(--peach); }
+  .wh-sage     { fill: var(--sage); }
+  .wh-butter   { fill: #FBEDBF; }
+  /* Coral is a brand colour but it is a FILL at full strength, and
+     against four pastels under multiply it stopped reading as part of
+     the same set and started reading as an error. Composition C uses
+     blush for its second circle instead; coral stays out of these
+     graphics entirely. (2026-12-11) */
+  .wh-blush-2  { fill: var(--blush); }
+
+  /* The pieces settle into place once, then stop. No loop, no parallax,
+     no hover: the composition is the point and the motion is only there
+     to say the parts arrived separately. 520ms on the site's own ease,
+     staggered 70ms, which is inside the existing motion budget. */
+  @keyframes wh-settle {
+    from { opacity: 0; transform: translate(0, 16px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+  }
+  .wh-g > * {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: wh-settle 520ms var(--ease) both;
+  }
+  .wh-g > *:nth-child(1) { animation-delay: 0ms; }
+  .wh-g > *:nth-child(2) { animation-delay: 70ms; }
+  .wh-g > *:nth-child(3) { animation-delay: 140ms; }
+  .wh-g > *:nth-child(4) { animation-delay: 210ms; }
+  .wh-g > *:nth-child(5) { animation-delay: 280ms; }
+  .wh-g > *:nth-child(6) { animation-delay: 350ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wh-g > * { animation: none; }
+  }
+
 /* ---- Featured work on the Work hub ----
    One wide card over a 2x2 grid. The wide card is the flagship, and it
    is wide because it is the one a reader should land on if they read
