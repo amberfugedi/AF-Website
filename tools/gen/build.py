@@ -574,6 +574,80 @@ CASES.append(dict(
     cta=CTA_HIRE,
 ))
 
+# ---- 10. Core Values Team ------------------------------------------------
+# Organizational leadership outside marketing. Anonymous by instruction:
+# no company, no logos, no dates or years, no employee names, no
+# confidential feedback. Evergreen, so it carries no figures either.
+#
+# What is NOT here, because Amber's brief says to verify it before it is
+# described publicly and no documentation was available: the number of
+# chairs and their named areas, who built the reading application, named
+# examples of initiatives run without her, and any engagement, survey or
+# participation numbers. Each of those is written qualitatively instead
+# of guessed at. (2026-12-11)
+CASES.append(dict(
+    slug='culture-team',
+    crumb='Building a culture team designed to sustain itself',
+    title='Building a Culture Team Designed to Sustain Itself | Organizational Leadership',
+    desc='Turning an employee-led culture initiative into a strategic, cross-functional team with clear ownership, quarterly objectives and a stronger connection to the business. Organizational leadership, distributed decision-making and building a team that runs without its founder.',
+    eyebrow=LEAD_CAT,
+    h1='Building a culture team designed to sustain itself',
+    intro='Transforming an employee-led culture initiative into a strategic, cross-functional team with clear ownership, measurable objectives and a stronger connection to the business.',
+    meta=[('Role', 'Director, Core Values Team'),
+          ('Context', 'B2B technology organization'),
+          ('Scope', 'Company-wide, cross-functional leadership'),
+          ('Focus', 'Organizational development, employee experience, strategic planning, leadership development')],
+    lead='The outcome I care about is that it kept running without me at the centre of it.',
+    anon=True,
+    blocks=[
+        sec('What was already working',
+            'The culture initiative I inherited was doing something real. People across the company had somewhere to connect with colleagues outside their own function, and that is harder to build than it sounds. Volunteers were giving their own time to it and the programs people liked were genuinely liked.',
+            'What it did not have was a reason to exist that anyone could state in a sentence, or a way of deciding what to do next that was not just what had been done last time. There was no line between the work and what the company was trying to be, no objectives to point at, and no owner for any given program other than whoever had picked it up.',
+            'That is a structural gap, not a failure of effort. A volunteer group with goodwill and no structure runs on the energy of whoever is most willing that quarter, which makes it fragile in a way nobody notices until that person is busy.',
+            nav='The starting point'),
+        sec('Giving it a direction',
+            'The first thing was a purpose the team could agree on and repeat. Not a mission statement exercise: a short answer to what this team is for, which then makes it possible to say no to things.',
+            'From there the work got objectives. Quarterly, few enough to remember, and connected to what the organization was actually trying to do rather than to a calendar of occasions. That changed the planning conversation from what should we run next month to what are we trying to move this quarter, which is a different question and produces different programs.',
+            'I also established a direct line between the team and executive leadership, so what the team was learning about the employee experience reached the people who could act on it, and so the team’s priorities were visible rather than assumed.',
+            'Some existing programs did not survive that review. Deciding which ones created meaningful value, and saying so, was the least comfortable part of the job and the one that made the rest possible.',
+            nav='Direction'),
+        calls('Building it to run without me', [
+            ('Chairs with real ownership',
+             'I established chair positions with defined areas of responsibility, and gave them decision-making authority inside those areas rather than a task list. A chair who has to check every decision is an assistant, and the point was to create leadership opportunities for people outside their formal job roles.'),
+            ('Accountability without supervision',
+             'Initiative ownership was explicit: each program had someone whose job it was, with action items tracked and reviewed on a regular cadence. The structure does the supervising, which is what makes it possible for the person who set it up to step back.'),
+            ('Operating discipline',
+             'Quarterly objectives, a meeting cadence people could plan around, centralized documentation and shared planning resources, so that running a program was a repeatable process rather than a fresh invention each time. Prioritization was part of it: a team that will run anything runs everything badly.'),
+            ('Treated as a program, not a side project',
+             'The team’s work moved into Notion, alongside the rest of the company’s planning and tracking, rather than living in a separate set of documents nobody else opened. That one move did more for its legitimacy than anything I said about it.'),
+        ], nav='Building it'),
+        sec('Listening on purpose',
+            'A culture team that guesses at what people want is just a committee with a budget. The team built a loop: engagement and satisfaction surveys, feedback gathered during onboarding while it is still fresh, and the ongoing input that comes from being visible across functions.',
+            'The part that mattered was what happened next. Aggregated themes went to executive leadership, so employee insight reached decisions rather than stopping at the team, and those themes set program priorities for the following quarter. Feedback that only circulates inside the group that collected it teaches people not to bother giving it.',
+            nav='Listening'),
+        sec('Programs as examples, not a calendar',
+            'The programs covered recognition, professional development, knowledge sharing, appreciation, onboarding, core values education, cross-functional engagement and community involvement. Listing them is less useful than what they had in common, which is that each one was chosen against the quarter’s objectives and owned by a named person.',
+            'One is worth describing because of what it demonstrates. A reading program could have been a recurring email and a spreadsheet. Instead it became a small piece of software with a shared reading feed, a leaderboard and support for running multiple seasons, so the second season cost almost nothing to start and the thing kept its own history. That is the difference between running an initiative and building infrastructure around one.',
+            nav='Programs'),
+        sec('Where culture meets the schedule',
+            'Company-wide meeting time is genuinely scarce, and culture programming competes for it against things with harder deadlines. The honest version of this is that both sides of that argument are right.',
+            'What we landed on was a compromise rather than a win: culture kept a regular, lighter presence in the company-wide forum, which is what keeps it from disappearing, and moved the deeper core values work into dedicated time of its own, where it could actually go somewhere. Protecting a smaller amount of the right kind of time turned out to be worth more than defending a larger claim on the wrong kind.',
+            nav='Alignment'),
+        sec('What independence looked like',
+            'This is the part I would point at. Chairs planned and ran initiatives inside their areas without routing decisions through me. Programs continued on their own cadence whether or not I was involved in a given cycle. People who had not led anything before were leading, and were being asked to by their colleagues rather than by me.',
+            'The structure is what made that possible: documented processes, defined ownership, a planning rhythm and a place where all of it lived. None of those are impressive on their own. Together they mean the team does not depend on any one person continuing to pay attention, including the person who set it up.',
+            'I think that is the actual test of this kind of leadership. Not whether something runs well while you are driving it, but whether it still runs when you are not.',
+            nav='Independence'),
+    ],
+    related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+              'Building a marketing function for its next stage of growth',
+              'The same approach applied to a marketing organization: structure, ownership and a function built to outlast the person who built it.'),
+             ('/projects/business-intelligence', 'Systems, technology &amp; AI',
+              'Building the reporting the business plans from',
+              'Another case of building the infrastructure around the work rather than just doing the work.')],
+    cta=CTA_HIRE,
+))
+
 
 
 # ---------- render -------------------------------------------------------
