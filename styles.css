@@ -6753,8 +6753,45 @@ footer {
 /* July 2026: copy above, principles in TWO columns below, rather
    than a narrow copy rail beside one tall stack. Same hairlines,
    same marks, roughly half the height. */
+/* Copy left, quote beside it, principles across the full width below.
+   It was display: block, so the quote fell underneath the copy and the
+   right half of the section sat empty down to the principles (Amber,
+   2026-12-11, from a Stitch layout: "the way the quote is built into
+   the section"). Putting the testimonial in that column makes it part
+   of the argument rather than a postscript to it, and the section stops
+   reading as a narrow column with nothing beside it.
+
+   Below 900px it goes back to stacking, where the quote following the
+   copy is the right order to read in. */
 .hw-people { display: block; }
 .hw-people-copy { max-width: 68ch; }
+
+@media (min-width: 900px) {
+  .hw-people {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 400px);
+    gap: clamp(32px, 4vw, 72px);
+    align-items: start;
+  }
+  .hw-people-copy { grid-column: 1; grid-row: 1; }
+  .hw-people > .quote-card {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;   /* it is the column now, not a block inside one */
+    margin-top: 0;
+  }
+  /* The grid's row gap already pays for the space above the principles.
+     Leaving their own margin-top on top of it stacked ~140px of nothing
+     between the quote and the first principle.
+
+     .hw-people .hw-principles, not the bare class: the base rule is
+     declared LATER in this file and at equal specificity the later rule
+     wins whatever media query it sits in. Written bare, this override
+     computed 64.8px instead of 0. Third time today in this stylesheet
+     (.cst-chapter, .cst-sec, now this), so: when overriding inside a
+     media query, check where the base rule sits. */
+  .hw-people .hw-principles { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+}
 /* :not(.sec-n) because the numeral is a <p> too, and this rule at
    (0,2,1) was quietly beating .sec-n at (0,1,0) — the one grey
    numeral on a page of coral ones. */
