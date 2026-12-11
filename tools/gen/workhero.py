@@ -115,9 +115,13 @@ def lens(x1, y1, x2, y2, bulge, cls):
 
 def svg(title, shapes):
     body = '\n        '.join(shapes)
-    # 600x380 is 1.58:1, between the 3:2 and 16:10 the brief asked for,
-    # and wider than the reference, which was portrait.
-    return (f'<svg class="wh" viewBox="0 0 600 380" role="img" '
+    # The viewBox is the shapes' own bounding box plus a small margin,
+    # not the 600x380 drawing area. Drawn full-canvas the composition
+    # carried about 26% empty margin: breathing room at desktop, wasted
+    # width on a phone, where it made the graphic look under-scaled
+    # against a 342px column (Amber, 2026-12-11: mobile needs to be
+    # wider). 474x346 is 1.37:1; the container still sets the size.
+    return (f'<svg class="wh" viewBox="56 14 474 346" role="img" '
             f'aria-label="{title}" xmlns="http://www.w3.org/2000/svg">\n'
             f'      <g class="wh-g">\n        {body}\n      </g>\n    </svg>')
 

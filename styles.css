@@ -2498,7 +2498,7 @@ a.bld-item .bld-item-arrow {
    third colour-coded set and the cap is two (the offers, the Expertise
    chapters), so the category lives in the words, not the colour. */
 .card-chip {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -2508,6 +2508,17 @@ a.bld-item .bld-item-arrow {
   border-radius: 999px;
   padding: 5px 11px;
   white-space: nowrap;
+}
+
+/* On a phone the tag and the chip cannot share a row. The chip is
+   nowrap so a long one ("119% organic MQLs · 30% spend reduction")
+   pushed past the card edge and was clipped, while the tag beside it
+   squeezed to four lines. Stacked, each gets the full column and the
+   chip may wrap. (2026-12-11, found rendering /projects at 390.) */
+@media (max-width: 560px) {
+  .card-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .card-head .card-tag { min-height: 0; margin-bottom: 0; }
+  .card-chip { white-space: normal; }
 }
 
 /* ---- Work hero graphic ----

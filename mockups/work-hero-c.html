@@ -9,14 +9,14 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <title>[C] Architectural | Work | Marketing Leadership, Consulting and Systems Case Studies</title>
+  <title>[C] Architectural | Work | Leadership, Consulting and Systems Case Studies</title>
   <meta name="description" content="A portfolio of marketing work by Amber Fugedi: leadership and growth case studies, consulting and client engagements, internal systems and AI applications, and independent projects.">
   <link rel="canonical" href="https://www.amberfugedi.com/projects">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.amberfugedi.com/projects">
-  <meta property="og:title" content="Work | Marketing Leadership, Consulting and Systems Case Studies">
+  <meta property="og:title" content="Work | Leadership, Consulting and Systems Case Studies">
   <meta property="og:description" content="A portfolio of marketing work by Amber Fugedi: leadership and growth case studies, consulting and client engagements, internal systems and AI applications, and independent projects.">
   <meta property="og:image" content="https://www.amberfugedi.com/og-image-v3.jpg">
   <meta property="og:image:alt" content="Amber Fugedi, senior marketing leader and consultant. Leading, consulting, building.">
@@ -26,7 +26,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Work | Marketing Leadership, Consulting and Systems Case Studies">
+  <meta name="twitter:title" content="Work | Leadership, Consulting and Systems Case Studies">
   <meta name="twitter:description" content="A portfolio of marketing work by Amber Fugedi: leadership and growth case studies, consulting and client engagements, internal systems and AI applications, and independent projects.">
   <meta name="twitter:image" content="https://www.amberfugedi.com/og-image-v3.jpg">
   <meta name="twitter:image:alt" content="Amber Fugedi, senior marketing leader and consultant. Leading, consulting, building.">
@@ -143,7 +143,7 @@
           <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="work-menu" aria-label="Show work categories"><span class="nav-caret" aria-hidden="true"></span></button>
           <span class="nav-group-label">Work</span>
           <ul class="nav-drop-menu" id="work-menu">
-            <li><a href="/projects#in-house">Marketing leadership &amp; growth</a></li>
+            <li><a href="/projects#in-house">Leadership &amp; growth</a></li>
             <li><a href="/projects#client-work">Consulting &amp; client work</a></li>
             <li><a href="/projects#builds">Systems, technology &amp; AI</a></li>
             <li><a href="/projects#independent">Independent &amp; industry</a></li>
@@ -198,13 +198,18 @@
             <a href="#in-house" data-cat="leadership">leading a marketing function</a>,
             or <a href="#builds" data-cat="systems">looking at systems and AI</a>.</p>
         </div>
-        <!-- Two cropped builds, not a portfolio grid: the hero states the
-             range, the page below does the showing. -->
-        <!-- Named, not anonymous texture. Both of these are sites she
-             built, and a reader can only read them as work if the work
-             says whose it is. -->
+        <!-- An abstract brand graphic, not a portfolio grid. The two
+             cropped client homepages that used to sit here overweighted
+             website design in a body of work that is mostly leadership,
+             consulting, systems and independent builds, and they named
+             two clients in a hero that is about range (Amber,
+             2026-12-11). Composition A of three: interlocking arch,
+             circle, quarter disc and planes on brand tokens, multiply
+             blended so the overlaps deepen into a third colour. The
+             styles and the other two compositions are in
+             tools/gen/workhero.py. -->
         <div class="hero-visual">
-    <svg class="wh" viewBox="0 0 600 380" role="img" aria-label="Abstract composition of arches on a shared baseline" xmlns="http://www.w3.org/2000/svg">
+    <svg class="wh" viewBox="56 14 474 346" role="img" aria-label="Abstract composition of arches on a shared baseline" xmlns="http://www.w3.org/2000/svg">
       <g class="wh-g">
         <path class="wh-blush" d="M62 340 V174.0 A56.0 56.0 0 0 1 174 174.0 V340 Z"/>
         <path class="wh-lavender" d="M186 340 V136.0 A74.0 74.0 0 0 1 334 136.0 V340 Z"/>
@@ -227,7 +232,7 @@
       <div class="wrap">
         <ul>
           <li><a href="#all" data-cat="all" aria-current="true">All work</a></li>
-          <li><a href="#in-house" data-cat="leadership">Marketing leadership &amp; growth</a></li>
+          <li><a href="#in-house" data-cat="leadership">Leadership &amp; growth</a></li>
           <li><a href="#client-work" data-cat="client">Consulting &amp; client work</a></li>
           <li><a href="#builds" data-cat="systems">Systems, technology &amp; AI</a></li>
           <li><a href="#independent" data-cat="independent">Independent &amp; industry</a></li>
@@ -235,9 +240,64 @@
       </div>
     </nav>
 
+    <!-- ============ Featured work ============
+         A curated five above the categorised sections, so a reader who
+         does not know which category they are gets the strongest work
+         without choosing first. It sits OUTSIDE the filter: it carries
+         no data-cat, so filtering to one category leaves it in place as
+         the page's standing introduction rather than flickering in and
+         out. Every card here also appears in its own category below;
+         that repetition is the point of a highlights strip.
+         (Amber, 2026-12-11, from a Stitch layout.) -->
+    <section class="pf-featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="pf-featured-head reveal">
+          <div>
+            <p class="pf-featured-eyebrow">Curated highlights</p>
+            <h2 class="section-title" id="featured-title">Selected work across leadership, clients and systems</h2>
+          </div>
+          <p class="pf-featured-all"><a class="arrow-link" href="#in-house">Browse the full archive</a></p>
+        </div>
+
+        <article class="card card-wide reveal">
+          <span class="card-head"><span class="card-tag">In-house &middot; B2B SaaS</span><span class="card-chip">119% organic MQLs &middot; 30% spend reduction</span></span>
+          <h3>Building a marketing function for its next stage of growth</h3>
+          <p>The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</p>
+          <a class="arrow-link" href="/projects/marketing-function-next-stage">Read the case study</a>
+        </article>
+
+        <div class="card-grid pf-featured-grid">
+          <article class="card reveal">
+            <span class="card-head"><span class="card-tag">In-house &middot; Revenue alignment</span><span class="card-chip">421% YoY bookings</span></span>
+            <h3>Connecting demand generation to revenue</h3>
+            <p>Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</p>
+            <a class="arrow-link" href="/projects/demand-generation-to-revenue">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <span class="card-head"><span class="card-tag">Client &middot; Document technology</span><span class="card-chip">115% pipeline</span></span>
+            <h3>Repositioning a technology company and rebuilding demand generation</h3>
+            <p>A decades-old document technology business moving toward intelligent automation, with marketing rebuilt around who it was now selling to.</p>
+            <a class="arrow-link" href="/projects/scan-optics">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <span class="card-head"><span class="card-tag">Leadership &middot; Organizational</span><span class="card-chip">Team independence</span></span>
+            <h3>Building a culture team designed to sustain itself</h3>
+            <p>Organizational leadership outside marketing: chairs with real ownership, quarterly objectives, and a team that kept running without me.</p>
+            <a class="arrow-link" href="/projects/culture-team">Read the case study</a>
+          </article>
+          <article class="card reveal">
+            <span class="card-head"><span class="card-tag">Client &middot; Financial services</span><span class="card-chip">Eight years</span></span>
+            <h3>MembersFirst CT Federal Credit Union</h3>
+            <p>From in-house marketing to an ongoing strategic partnership, guiding digital acquisition, member communications and agency execution.</p>
+            <a class="arrow-link" href="/projects/membersfirst-credit-union">Read the case study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="in-house" data-cat="leadership" aria-labelledby="inhouse-title">
       <div class="wrap">
-        <h2 class="section-title reveal" id="inhouse-title">Marketing leadership and growth</h2>
+        <h2 class="section-title reveal" id="inhouse-title">Leadership and growth</h2>
         <p class="section-lede reveal">I enjoy building teams, brands, and marketing functions that can grow with the business.</p>
 
         <!-- The two anonymized leadership case studies lead the page. They
