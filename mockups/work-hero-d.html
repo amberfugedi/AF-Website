@@ -252,35 +252,37 @@
     <nav class="anchor-nav pf-tabs" id="all" aria-label="Filter work by category">
       <div class="wrap">
         <ul>
-          <li><a href="#all" data-cat="all" aria-current="true">All work</a></li>
+          <li><a href="#featured" data-cat="featured" aria-current="true">Featured</a></li>
           <li><a href="#in-house" data-cat="leadership">Leadership &amp; growth</a></li>
-          <li><a href="#client-work" data-cat="client">Consulting &amp; client work</a></li>
-          <li><a href="#builds" data-cat="systems">Systems, technology &amp; AI</a></li>
+          <li><a href="#client-work" data-cat="client">Consulting &amp; client</a></li>
+          <li><a href="#builds" data-cat="systems">Systems &amp; AI</a></li>
           <li><a href="#independent" data-cat="independent">Independent &amp; industry</a></li>
+          <li><a href="#all" data-cat="all">All work</a></li>
         </ul>
       </div>
     </nav>
 
     <!-- ============ Featured work ============
-         A curated five above the categorised sections, so a reader who
-         does not know which category they are gets the strongest work
-         without choosing first. It sits OUTSIDE the filter: it carries
-         no data-cat, so filtering to one category leaves it in place as
-         the page's standing introduction rather than flickering in and
-         out. Every card here also appears in its own category below;
-         that repetition is the point of a highlights strip.
-         (Amber, 2026-12-11, from a Stitch layout.) -->
-    <section class="pf-featured" aria-labelledby="featured-title">
+         The curated five ARE the landing view: "Featured" is the default
+         tab, and the four categorised sections below stay closed until a
+         reader opens one (Amber, 2026-12-11: "i also dont want to show
+         all work, i want it listed as featured"). So this is a sixth
+         filter state rather than a strip above the filter — it carries
+         data-cat="featured" and hides as a block when any other tab is
+         chosen. Every card here also appears in its own category below;
+         that repetition is the point of a highlights view.
+         Following the Stitch layout Amber sent, 2026-12-11. -->
+    <section class="pf-featured" id="featured" data-cat="featured" aria-labelledby="featured-title">
       <div class="wrap">
         <div class="pf-featured-head reveal">
           <div>
             <p class="pf-featured-eyebrow">Curated highlights</p>
             <h2 class="section-title" id="featured-title">Selected work across leadership, clients and systems</h2>
           </div>
-          <p class="pf-featured-all"><a class="arrow-link" href="#in-house">Browse the full archive</a></p>
+          <p class="pf-featured-all"><a class="arrow-link" href="#all" data-cat="all">Browse the full archive</a></p>
         </div>
 
-        <article class="card card-wide reveal" data-cat="leadership">
+        <article class="card card-wide reveal">
           <span class="card-head"><span class="card-tag">In-house &middot; B2B SaaS</span><span class="card-chip">119% organic MQLs &middot; 30% spend reduction</span></span>
           <h3>Building a marketing function for its next stage of growth</h3>
           <p>The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</p>
@@ -288,25 +290,25 @@
         </article>
 
         <div class="card-grid pf-featured-grid">
-          <article class="card reveal" data-cat="leadership">
+          <article class="card reveal">
             <span class="card-head"><span class="card-tag">In-house &middot; Revenue alignment</span><span class="card-chip">421% YoY bookings</span></span>
             <h3>Connecting demand generation to revenue</h3>
             <p>Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</p>
             <a class="arrow-link" href="/projects/demand-generation-to-revenue">Read the case study</a>
           </article>
-          <article class="card reveal" data-delay="1" data-cat="client">
+          <article class="card reveal" data-delay="1">
             <span class="card-head"><span class="card-tag">Client &middot; Document technology</span><span class="card-chip">115% pipeline</span></span>
             <h3>Repositioning a technology company and rebuilding demand generation</h3>
             <p>A decades-old document technology business moving toward intelligent automation, with marketing rebuilt around who it was now selling to.</p>
             <a class="arrow-link" href="/projects/scan-optics">Read the case study</a>
           </article>
-          <article class="card reveal" data-delay="2" data-cat="leadership">
+          <article class="card reveal" data-delay="2">
             <span class="card-head"><span class="card-tag">Leadership &middot; Organizational</span><span class="card-chip">Team independence</span></span>
             <h3>Building a culture team designed to sustain itself</h3>
             <p>Organizational leadership outside marketing: chairs with real ownership, quarterly objectives, and a team that kept running without me.</p>
             <a class="arrow-link" href="/projects/culture-team">Read the case study</a>
           </article>
-          <article class="card reveal" data-cat="client">
+          <article class="card reveal">
             <span class="card-head"><span class="card-tag">Client &middot; Financial services</span><span class="card-chip">Eight years</span></span>
             <h3>MembersFirst CT Federal Credit Union</h3>
             <p>From in-house marketing to an ongoing strategic partnership, guiding digital acquisition, member communications and agency execution.</p>
@@ -318,67 +320,77 @@
 
     <section id="in-house" data-cat="leadership" aria-labelledby="inhouse-title">
       <div class="wrap">
+        <p class="pf-featured-eyebrow reveal">In-house leadership</p>
         <h2 class="section-title reveal" id="inhouse-title">Leadership and growth</h2>
         <p class="section-lede reveal">I enjoy building teams, brands, and marketing functions that can grow with the business.</p>
 
-        <!-- The two anonymized leadership case studies lead the page. They
-             are the only entries with the featured treatment; everything
-             else is a row, which is what keeps the hub from reading as a
-             wall of equal cards. -->
-        <ul class="pf-feat reveal">
-          <li>
-            <!-- id="operating-system" and id="investment-planning" moved here
-                 with the content on 2026-12-10: the operations case merged into
-                 this one, so the old anchors have to land somewhere true. -->
-            <span class="pf-alias" id="operating-system" aria-hidden="true"></span>
-            <span class="pf-alias" id="investment-planning" aria-hidden="true"></span>
-            <a href="/projects/marketing-function-next-stage">
-              <span class="pf-kicker">Case study</span>
-              <span class="pf-name">Building a marketing function for its next stage of growth</span>
-              <span class="pf-what">The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</span>
-              <span class="pf-fig">119% more organic MQLs, on a 30% forecast reduction in professional services spend</span>
-              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="/projects/demand-generation-to-revenue">
-              <span class="pf-kicker">Case study</span>
-              <span class="pf-name">Connecting demand generation to revenue</span>
-              <span class="pf-what">Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</span>
-              <span class="pf-fig">421% year-over-year growth in marketing-sourced new customer bookings</span>
-              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="/projects/culture-team">
-              <span class="pf-kicker">Case study</span>
-              <span class="pf-name">Building a culture team designed to sustain itself</span>
-              <span class="pf-what">Organizational leadership outside marketing: turning an employee-led culture initiative into a cross-functional team with chairs, quarterly objectives and the structure to run without me.</span>
-              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
-            </a>
-          </li>
-          <li id="scanoptics">
-            <a href="/projects/scan-optics">
-              <span class="pf-kicker">Case study</span>
-              <span class="pf-name">Repositioning a technology company and rebuilding demand generation</span>
-              <span class="pf-what">A decades-old document technology business moving toward intelligent automation, with the marketing rebuilt around who it was now selling to.</span>
-              <span class="pf-fig">115% more opportunity creation, 2021 to 2023</span>
-              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
-            </a>
-          </li>
-        </ul>
+        <!-- Three figures over the cards, from the Stitch layout Amber sent
+             2026-12-11. The numerals, the descriptors and the period stamps
+             are the same ones the case studies carry, taken whole: a figure
+             on this page and the same figure inside its case study must not
+             be two different claims. Every period label stays attached, per
+             the 2026-11-18 approval. -->
+        <div class="pf-stats reveal" aria-label="Selected outcomes">
+          <ul class="pf-stats-list">
+            <li><span class="pf-stat-n">119%</span><span class="pf-stat-w">more organic marketing qualified
+              leads</span><span class="pf-stat-when">2025</span></li>
+            <li><span class="pf-stat-n">421%</span><span class="pf-stat-w">year-over-year growth in
+              marketing-sourced new customer bookings</span><span class="pf-stat-when">through October 15,
+              2026, against the equivalent 2025 period</span></li>
+            <li><span class="pf-stat-n">115%</span><span class="pf-stat-w">more opportunity creation at
+              Scan-Optics</span><span class="pf-stat-when">2021&#8211;2023</span></li>
+          </ul>
+        </div>
 
-        <ul class="pf-rows reveal">
-          <li id="stormwaterone">
-            <a href="/projects/stormwaterone">
-              <span class="pf-tag">eLearning &middot; Marketing Director</span>
-              <span class="pf-name">StormwaterONE</span>
-              <span class="pf-what">Lead generation, nurture automation and a webinar program that became a top lead source.</span>
-              <span class="pf-fig">95% more qualified leads on roughly a third less paid spend</span>
-              <span class="pf-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span>
-            </a>
-          </li>
-        </ul>
+        <!-- id="operating-system" and id="investment-planning" moved here
+             with the content on 2026-12-10: the operations case merged into
+             this one, so the old anchors have to land somewhere true. They
+             sit OUTSIDE the card because .card-wide is a grid with named
+             areas and an unplaced child would auto-place into the layout. -->
+        <span class="pf-alias" id="operating-system" aria-hidden="true"></span>
+        <span class="pf-alias" id="investment-planning" aria-hidden="true"></span>
+        <article class="card card-wide reveal">
+          <span class="card-head"><span class="card-tag">In-house &middot; B2B SaaS</span><span class="card-chip">119% organic MQLs &middot; 30% spend reduction</span></span>
+          <h3>Building a marketing function for its next stage of growth</h3>
+          <p>The part underneath the campaigns: roles, the operating model, how performance is read, and the investment behind it.</p>
+          <p class="card-scope">Scope: org design &middot; operating rhythm &middot; reporting &middot; budget</p>
+          <a class="arrow-link" href="/projects/marketing-function-next-stage">Read the case study</a>
+        </article>
+
+        <div class="card-grid pf-featured-grid">
+          <article class="card reveal">
+            <span class="card-head"><span class="card-tag">In-house &middot; Revenue alignment</span><span class="card-chip">421% YoY bookings</span></span>
+            <h3>Connecting demand generation to revenue</h3>
+            <p>Working with Sales toward one commercial outcome instead of two parallel ones, and spending against what it shows.</p>
+            <a class="arrow-link" href="/projects/demand-generation-to-revenue">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <span class="card-head"><span class="card-tag">Cross-functional leadership</span><span class="card-chip">Culture &amp; operations</span></span>
+            <h3>Building a culture team designed to sustain itself</h3>
+            <p>Organizational leadership outside marketing: turning an employee-led culture initiative into a cross-functional team with chairs, quarterly objectives and the structure to run without me.</p>
+            <a class="arrow-link" href="/projects/culture-team">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="2" id="scanoptics">
+            <span class="card-head"><span class="card-tag">B2B repositioning &middot; Scan-Optics</span><span class="card-chip">115% opportunity creation</span></span>
+            <h3>Repositioning a technology company and rebuilding demand generation</h3>
+            <p>A decades-old document technology business moving toward intelligent automation, with the marketing rebuilt around who it was now selling to.</p>
+            <a class="arrow-link" href="/projects/scan-optics">Read the case study</a>
+          </article>
+          <article class="card reveal" data-delay="3" id="stormwaterone">
+            <span class="card-head"><span class="card-tag">eLearning &middot; Marketing Director</span><span class="card-chip">95% more qualified leads</span></span>
+            <h3>StormwaterONE</h3>
+            <p>Lead generation, nurture automation and a webinar program that became a top lead source, on roughly a third less paid spend.</p>
+            <a class="arrow-link" href="/projects/stormwaterone">Read the case study</a>
+          </article>
+        </div>
+
+        <!-- The section ends by naming what a reader in this category is
+             most likely to want next. The service exists at that URL; this
+             is a signpost, not a new offer. -->
+        <aside class="pf-bridge reveal">
+          <p>Looking for someone to step in and lead your marketing function?</p>
+          <a class="arrow-link" href="/services/fractional-leadership">Explore fractional leadership</a>
+        </aside>
       </div>
     </section>
 

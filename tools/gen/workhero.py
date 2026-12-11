@@ -186,13 +186,22 @@ def build(letter, graphic, label):
 
 
 def main():
+    """Every composition, A to F.
+
+    D, E and F are defined BELOW this function — the entry point used to
+    sit here, in the middle of the file, so running this script wrote
+    only A, B and C and said nothing about the other three. They were
+    built by calling their functions by hand, which meant a mockup on
+    disk could be older than its generator and nobody would see it. The
+    `if __name__` guard now lives at the end of the file, where it can
+    see all six.
+    """
     build('A', A, 'Interlocking')
     build('B', B, 'Fluid')
     build('C', C, 'Architectural')
-
-
-if __name__ == '__main__':
-    main()
+    build_d()
+    build_e()
+    build_f()
 
 
 # ---- D. The Expertise pattern, applied to the four work categories ------
@@ -415,3 +424,80 @@ def build_e():
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write(src)
     print(f'wrote {out}')
+
+
+# ---- F. Different shapes, one shared centre -----------------------------
+# Amber, 2026-12-11: "and does it connect and tell a story". It did not.
+# A and E are five arbitrary forms; the dots mark real crossings, so the
+# composition is internally consistent, but it says nothing. D said
+# something and got there by copying Expertise's labelled nodes.
+#
+# The page's own lede is the story: "Every project looks different. The
+# goal doesn't." So: FOUR forms, one per category, each a different
+# shape, arranged so all four contain one common region, and that shared
+# centre is the only marked point. No labels, no icons, no connectors.
+# The structure carries it.
+
+def _contains_all(px, py):
+    """Guard: every form must actually contain the shared point."""
+    import math
+    return {
+        # Each form CONTAINS the core but has its mass pointing a
+        # different way, so four things still read as four. The first
+        # arrangement had them concentric and heavily stacked, which
+        # went muddy and let the sage plane swallow the rest.
+        'circle':  math.hypot(px - 240, py - 150) <= 95,
+        'arch':    250 <= px <= 400 and (
+                      py >= 165 or math.hypot(px - 325, py - 165) <= 75),
+        'quarter': px >= 190 and py <= 320 and math.hypot(px - 190, py - 320) <= 170,
+        'plane':   280 <= px <= 430 and 180 <= py <= 320,
+    }
+
+
+def composition_f():
+    cx, cy = 300, 200
+    bad = [k for k, v in _contains_all(cx, cy).items() if not v]
+    assert not bad, 'these forms do not contain the shared centre: %s' % bad
+
+    defs = ('<defs>'
+            + _grad('fLav', '#E6E1FA', '#CFC6F0', 145, 55, 335, 245)
+            + _grad('fBlush', '#FDE4EE', '#F8C2D9', 250, 90, 400, 330)
+            + _grad('fPeach', '#FDEEDA', '#FAD6AB', 190, 150, 360, 320)
+            + _grad('fSage', '#E6F5E1', '#C9E8C0', 280, 180, 430, 320)
+            + '</defs>')
+
+    forms = ('<g class="whe-forms">'
+             '<path fill="url(#fPeach)" d="M190 320 H360 A170 170 0 0 0 190 150 Z"/>'
+             '<circle fill="url(#fLav)" cx="240" cy="150" r="95"/>'
+             '<path fill="url(#fBlush)" d="M250 330 V165 A75 75 0 0 1 400 165 V330 Z"/>'
+             '<path fill="url(#fSage)" d="M280 180 H360 A70 70 0 0 1 430 250 V320 H280 Z"/>'
+             '</g>')
+
+    # One soft ring and one dot. The earlier pair of concentric rings read
+    # as a crosshair rather than as a meeting point.
+    marks = (f'<g class="whe-marks">'
+             f'<circle class="whe-line" cx="{cx}" cy="{cy}" r="30"/>'
+             f'<circle class="whe-dot" cx="{cx}" cy="{cy}" r="4.2"/>'
+             f'</g>')
+
+    return ('<svg class="whe" viewBox="140 45 310 300" role="img" '
+            'aria-label="Four different shapes overlapping at one shared centre" '
+            'xmlns="http://www.w3.org/2000/svg">\n      '
+            + defs + '\n      ' + forms + '\n      ' + marks + '\n    </svg>')
+
+
+def build_f():
+    src = open(os.path.join(ROOT, 'projects.html'), encoding='utf-8').read()
+    old = re.search(r'<div class="hero-visual">.*?</div>', src, re.S)
+    src = (src[:old.start()] + '<div class="hero-visual">\n    '
+           + composition_f() + '\n        </div>' + src[old.end():])
+    src = src.replace('</head>', f'  <style>{CSS}{E_CSS}</style>\n</head>')
+    src = src.replace('<title>', '<title>[F] Shared centre | ')
+    out = os.path.join(ROOT, 'mockups', 'work-hero-f.html')
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write(src)
+    print(f'wrote {out}')
+
+
+if __name__ == '__main__':
+    main()
