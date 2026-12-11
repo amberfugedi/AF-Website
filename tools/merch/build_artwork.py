@@ -74,9 +74,9 @@ for ink, fill in INKS.items():
           [place(af, 2100, 1.4 * DPI, height_px=0.8 * DPI)], fill)
 
     # Crewneck, Stanley/Stella Changer 2.0 (2674): front_dtg canvas at L+
-    # 3600x4110 = 12 x 13.7 in. Centred chest wordmark, 7 in wide.
+    # 3600x4110 = 12 x 13.7 in. Centred chest wordmark, 8.5 in wide.
     write(f"crew-front-{ink}", 3600, 4110,
-          [place(myl, 1800, 3.0 * DPI, width_px=7.0 * DPI)], fill)
+          [place(myl, 1800, 3.2 * DPI, width_px=8.5 * DPI)], fill)
 
     # Inside neck label (DTF), 600x600 = 2 x 2 in. Replaces the tear-away
     # brand label: signature, collection line, address.
@@ -85,8 +85,10 @@ for ink, fill in INKS.items():
            place(myl_caps, 300, 400, width_px=420),
            place(url, 300, 470, width_px=420)], fill)
 
-    # Mugs (blueprint 478). Sublimation wrap; each half is one face.
+    # Mugs (blueprint 478). Sublimation wrap; the handle sits on the seam
+    # (x = 0 and 1), so the two faces centre near 0.22 and 0.78. At 0.36 of
+    # the wrap the wordmark curled into the handle in the back view.
     for oz, (W, H) in {"11oz": (2475, 1155), "15oz": (2475, 1275)}.items():
         write(f"mug-{oz}-{ink}", W, H,
-              [place(myl, W * 0.75, H / 2, width_px=W * 0.36),
-               place(af, W * 0.25, H / 2, height_px=H * 0.30)], fill)
+              [place(myl, W * 0.77, H / 2, width_px=W * 0.30),
+               place(af, W * 0.23, H / 2, height_px=H * 0.30)], fill)
