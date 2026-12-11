@@ -2759,6 +2759,9 @@ a.bld-item .bld-item-arrow {
    ("See the Scanoptics demand generation rebuild") a normal space let
    the arrow drop to a line of its own. */
 .arrow-link::after { content: "\00a0→"; }
+/* A link that opens a new tab says so with ↗ rather than →, instead
+   of the markup adding a second glyph beside the first. */
+.arrow-link[target="_blank"]::after { content: "\00a0\2197"; }
 .arrow-link:hover { background-size: 100% 2px; }
 
 /* ============ Testimonials ============ */
@@ -4589,7 +4592,11 @@ section[aria-labelledby="chapters-title"] { padding-top: clamp(72px, 8vw, 104px)
    measured 91x34 at 390px. Inline text links inside prose are exempt from
    the 24px minimum in WCAG 2.2 2.5.8 and are left alone; standalone
    controls are not, and get the full 44px. */
-.plat-all summary {
+/* .pf-more is the Work hub's "the rest of it" disclosure, on the same
+   control as .plat-all rather than a second one: same grade, same
+   rotating marker, same 44px target. One role, one control. */
+.plat-all summary,
+.pf-more > summary {
   display: inline-flex; align-items: center; gap: 7px;
   cursor: pointer; list-style: none;
   font-family: var(--font-body); font-weight: 600;
@@ -4597,10 +4604,28 @@ section[aria-labelledby="chapters-title"] { padding-top: clamp(72px, 8vw, 104px)
   padding: 6px 0;
   min-height: 44px;
 }
-.plat-all summary::-webkit-details-marker { display: none; }
-.plat-all .pa-sign { display: inline-block; width: 0.72em; text-align: center; font-weight: 600; }
-.plat-all[open] .pa-sign { transform: rotate(90deg); }
-.plat-all summary:hover { color: #96263C; }
+.plat-all summary::-webkit-details-marker,
+.pf-more > summary::-webkit-details-marker { display: none; }
+.plat-all .pa-sign,
+.pf-more .pa-sign {
+  display: inline-block; width: 0.72em; text-align: center; font-weight: 600;
+  transition: transform 0.2s var(--ease);
+}
+.plat-all[open] .pa-sign,
+.pf-more[open] .pa-sign { transform: rotate(90deg); }
+.plat-all summary:hover,
+.pf-more > summary:hover { color: #96263C; }
+.plat-all summary:focus-visible,
+.pf-more > summary:focus-visible {
+  outline: 2px solid var(--coral-deep); outline-offset: 4px; border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plat-all .pa-sign, .pf-more .pa-sign { transition: none; }
+}
+.pf-more { margin-top: clamp(30px, 3.4vw, 44px); }
+/* The panel inside already carries .more-sites' 44px, so the open
+   disclosure does not need its own top gap as well. */
+.pf-more > .more-sites { margin-top: 10px; }
 .plat-grid {
   display: grid;
   /* three across so six groups resolve to two even rows */
@@ -5041,7 +5066,12 @@ section[aria-labelledby="chapters-title"] { padding-top: clamp(72px, 8vw, 104px)
   background-position: 0 100%;
   transition: background-size 0.2s var(--ease);
 }
-.more-list a::after { content: " \2197"; }
+/* The arrow means "this opens somewhere else", so only a new-tab link
+   earns one. It used to go on every link in the list, which put a ↗
+   on an internal course page and a second ↗ on the three rows that
+   also carried the glyph in their markup. One arrow, and only where
+   it is true. (2026-12-11) */
+.more-list a[target="_blank"]::after { content: " \2197"; }
 /* Rows for engagements with no artifact to open: the name reads at the
    same weight as a linked one, in ink rather than coral so it doesn't
    promise a click. The scope line does the work the lightbox does on

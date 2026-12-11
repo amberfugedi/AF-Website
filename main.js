@@ -235,8 +235,17 @@
       if (!id) return;
       var art = document.getElementById(id);
       if (!art) return;
-      var d = art.querySelector(".case-d, .bld-d");
-      if (!d && art.matches && art.matches(".case-d, .bld-d")) d = art;
+      /* SELF OR DIRECT CHILD ONLY. This used to be a bare
+         querySelector, which searches the whole subtree — so
+         /projects#independent, a link the nav's Work menu actually
+         serves, reached into the section, found the first disclosure
+         anywhere inside it and opened The Log's teaser video on
+         arrival. A hash that names a row opens that row; a hash that
+         names a section is not a request to open anything in it.
+         (2026-12-11, found rendering the rebuilt Work hub.) */
+      var d = art.matches && art.matches(".case-d, .bld-d")
+        ? art
+        : art.querySelector(":scope > .case-d, :scope > .bld-d");
       if (!d) return;
       d.setAttribute("open", "");
       /* Opening it changes the page height above and below the anchor,
