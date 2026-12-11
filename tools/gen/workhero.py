@@ -202,6 +202,7 @@ def main():
     build_d()
     build_e()
     build_f()
+    build_g()
 
 
 # ---- D. The Expertise pattern, applied to the four work categories ------
@@ -494,6 +495,146 @@ def build_f():
     src = src.replace('</head>', f'  <style>{CSS}{E_CSS}</style>\n</head>')
     src = src.replace('<title>', '<title>[F] Shared centre | ')
     out = os.path.join(ROOT, 'mockups', 'work-hero-f.html')
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write(src)
+    print(f'wrote {out}')
+
+
+
+
+# ---- G. A linked chain -------------------------------------------------
+# Amber, 2026-12-11: "did you animate it and make it feel connected?"
+# The honest answer about A was no. A animates — each form fades and
+# rises 16px on a 70ms stagger — but five arbitrary forms arranged for
+# balance animate into five arbitrary forms. Motion cannot make an
+# unconnected composition feel connected; it only makes it arrive.
+#
+# So G puts the connection in the GEOMETRY first and lets the motion
+# state it. Four forms, one per work category, each a different shape.
+# Every form overlaps the next, so the chain is continuous: no form is
+# an island and you cannot remove one without breaking the link either
+# side. The chain climbs left to right, and under multiply each overlap
+# darkens into a third colour, so the links are the most saturated
+# parts of the drawing — the connections are literally what you see.
+#
+# The motion is the same budget as A, re-aimed: one 560ms settle, once,
+# no loop, no hover, no parallax. The difference is direction. Each
+# form enters from its OWN side, away from the chain, and slides into
+# contact; left to right on a 90ms stagger, so the chain assembles
+# rather than fading up in place. Reduced motion renders it finished.
+#
+# No ring, no dot, no marked centre. E and F both put a mark where the
+# forms met and it read as a target pin. The overlap already is the
+# mark.
+
+G_CSS = '''
+  .whg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* multiply ON THE CHILDREN, not on the group. On the group it blends
+     the finished drawing against the page and the forms inside still
+     composite over each other normally — so the first pass of this
+     composition had four opaque shapes and not one visible link, which
+     is the whole idea. Per-child, every overlap deepens into a third
+     colour, and the links become the most saturated parts of the
+     drawing. (A, B and C carry the same bug; they are mockups.) */
+  .whg-g > * { mix-blend-mode: multiply; }
+
+  @keyframes whg-link {
+    from { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+    to   { opacity: 1; transform: none; }
+  }
+  .whg-g > * {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: whg-link 560ms var(--ease) both;
+  }
+  .whg-g > *:nth-child(1) { --dx: -30px; --dy:  16px; animation-delay:   0ms; }
+  .whg-g > *:nth-child(2) { --dx: -16px; --dy:  22px; animation-delay:  90ms; }
+  .whg-g > *:nth-child(3) { --dx:  16px; --dy:  22px; animation-delay: 180ms; }
+  .whg-g > *:nth-child(4) { --dx:  30px; --dy: -16px; animation-delay: 270ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whg-g > * { animation: none; }
+  }
+'''
+
+
+def _links(forms):
+    """Guard: every form must overlap the next one, or it is not a chain.
+
+    Boxes are the forms' bounding boxes, which is a weaker test than the
+    real outlines — two boxes can meet where the shapes do not. Each
+    pair below is checked by hand against the geometry as well; this
+    catches the case where an edit moves a form and silently breaks the
+    chain, which is the failure the drawing cannot survive.
+    """
+    broken = []
+    for (an, a), (bn, b) in zip(forms, forms[1:]):
+        ox = min(a[2], b[2]) - max(a[0], b[0])
+        oy = min(a[3], b[3]) - max(a[1], b[1])
+        if ox <= 0 or oy <= 0:
+            broken.append(f'{an}-{bn} (x {ox:.0f}, y {oy:.0f})')
+    return broken
+
+
+def composition_g():
+    # ONE RHYTHM, not four placements. Each form is ~150 across, the
+    # step is 105 so every link is a 45-wide overlap, and each form sits
+    # 28 higher than the one before it. The first pass placed them by
+    # eye and it read as four shapes that happened to touch: the sizes
+    # and the gaps were all different, so there was no chain to follow.
+    forms = [
+        ('circle',  (58, 170, 208, 320)),
+        ('arch',    (163, 142, 313, 292)),
+        ('quarter', (268, 114, 418, 264)),
+        ('plane',   (373, 86, 523, 236)),
+    ]
+    broken = _links(forms)
+    assert not broken, 'chain is broken between: %s' % ', '.join(broken)
+
+    # FLAT TOKENS, NO GRADIENTS, and the order chosen by two things.
+    #
+    # First, what the overlaps make. Multiply across four hues produces
+    # a third colour at every link and not all of them are the brand's:
+    # blush x peach came out salmon, peach x sage came out khaki. The
+    # adjacent pairs here are peach x lavender (#D7BEBC), lavender x
+    # blush (#D7B1DB) and blush x sage (#D6C8BD) — inside the family,
+    # each lighter than its darkest parent, and peach never meets sage.
+    #
+    # Second, the hero gradient it sits on, which is cool on the left
+    # and warm on the right. Peach on the right disappeared into it:
+    # the last link had no edge. So the warm form takes the cool end
+    # and the cool form takes the warm end, and all four stay legible.
+    #
+    # The gradients inside the forms went with the first decision: the
+    # links are the only colour events in the drawing, which is the
+    # whole argument, and a gradient under them made the products
+    # unpredictable.
+    g = ('<g class="whg-g">'
+         # 1. circle — the foot of the climb
+         '<circle fill="var(--peach)" cx="133" cy="245" r="75"/>'
+         # 2. arch — dome on straight legs
+         '<path fill="var(--lavender)" d="M163 292 V217 A75 75 0 0 1 313 217 V292 Z"/>'
+         # 3. quarter disc — one right angle, one curve
+         '<path fill="var(--blush)" d="M268 264 V114 A150 150 0 0 1 418 264 Z"/>'
+         # 4. plane — the only straight-sided form, rounded where it
+         #    turns away from the chain
+         '<path fill="var(--sage)" d="M373 236 V156 A70 70 0 0 1 443 86 H523 V236 Z"/>'
+         '</g>')
+
+    return ('<svg class="whg" viewBox="44 64 489 291" role="img" '
+            'aria-label="Four overlapping shapes linked in a rising chain" '
+            'xmlns="http://www.w3.org/2000/svg">\n      '
+            + g + '\n    </svg>')
+
+
+def build_g():
+    src = open(os.path.join(ROOT, 'projects.html'), encoding='utf-8').read()
+    old = re.search(r'<div class="hero-visual">.*?</div>', src, re.S)
+    src = (src[:old.start()] + '<div class="hero-visual">\n    '
+           + composition_g() + '\n        </div>' + src[old.end():])
+    src = src.replace('</head>', f'  <style>{CSS}{G_CSS}</style>\n</head>')
+    src = src.replace('<title>', '<title>[G] Linked chain | ')
+    out = os.path.join(ROOT, 'mockups', 'work-hero-g.html')
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write(src)
     print(f'wrote {out}')
