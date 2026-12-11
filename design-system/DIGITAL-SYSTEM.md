@@ -561,6 +561,38 @@ When a page is retired into another, its anchor goes with it:
 existing links still land somewhere. The URL itself 301s in
 `_redirects`.
 
+### The hero is an executive summary
+
+Set 2026-12-11, after the MembersFirst hero repeated itself across the
+introduction, the lead line and the details list. **The hero answers
+what this was and what came of it. It is not the opening paragraph of
+a long-form article**, and the body below it is where the substance
+lives. Removing copy from a hero should let it get shorter; do not
+backfill the space with whitespace or a graphic.
+
+- **One headline**, written around the accomplishment rather than the
+  client or the discipline.
+- **An introduction of 30 to 50 words.** Under 30 tends to restate the
+  headline; over 50 is the first body section in the wrong place.
+- **Three or four detail fields.** Four is the ceiling. Drop a field
+  the introduction has already established: MembersFirst lost its Role
+  field because the introduction and the Engagement field both said it.
+- **One featured outcome**, where there is a supported one. The
+  figures strip is that outcome; it is not a second place to restate
+  the introduction.
+- **No lead line unless it carries a distinctive insight.** Scan-Optics
+  and StormwaterONE both had one that repeated a figure already in
+  their own strip, and both were removed. The two that remain earn it:
+  robert-james on nine years of continuity, culture-team on the team
+  continuing without her.
+- **No word doing duty twice.** If a phrase is in the introduction and
+  again in the details list, one of them is decoration.
+
+The standard is enforceable by reading the generated hero, not the
+source: run the hero audit over `work-*.html` and compare introduction
+length, field count, lead presence and words shared between the
+introduction and the detail values.
+
 ### The case study framework
 
 One template, `cst-*`, and **every block is optional except the head**.
