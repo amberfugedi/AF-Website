@@ -8792,8 +8792,26 @@ footer p,
    inverted (Amber, 2026-12-11, and the verification printed it: every
    other page reported matching right edges and the flagship reported
    none, because it has no .cst-sec holding both a heading and a
-   paragraph). Any new section wrapper has to be added here too. */
-.cst-body { --cst-measure: 760px; }
+   paragraph). Any new section wrapper has to be added here too.
+
+   2026-12-11, Amber: "just make the container full width". The measure
+   is off and the case study column runs edge to edge. Her call, made
+   after seeing the 760px version — the readability cost is recorded
+   above, and --cst-measure is the single switch that brings it back.
+   The text now fills whatever width the viewport gives it, so there is
+   no unused strip and no phantom second column. */
+.cst-body { --cst-measure: none; }
+/* Full width, with a gutter that grows with the viewport so the text
+   never touches the edge.
+
+   The gutter has to go on EVERY wrap on the page, not just .cst-body.
+   Widening the body alone put its left edge at 72px while the site nav,
+   the hero and the section nav stayed on the 1240px box and started at
+   124 — three different left edges down the page, which is worse than
+   the whitespace it was meant to fix. The rule that set those lives
+   further down (.page-case main/.site-nav/.site-foot/footer .wrap) and
+   is overridden there, not here, so the whole page moves together. */
+.page-case main .wrap.cst-body { max-width: none; }
 .cst-body .cst-sec > p,
 .cst-body .cst-sec > h2,
 .cst-body .cst-sec > h3,
@@ -9250,10 +9268,21 @@ footer p,
 /* Case study pages run wider than the 1120 default, the way About and
    Expertise already do. The nav and footer go with them, so the
    breadcrumb lines up with the logo instead of sitting 40px inside it. */
+/* Full width on case study pages (Amber, 2026-12-11: "just make the
+   container full width"). This was min(1240px, 88vw), which at 1440
+   left 200px of unused page either side while the prose inside it was
+   capped narrower still. Now every wrap on the page — site nav, hero,
+   section nav, body, footer — runs edge to edge on one gutter, so they
+   all share a left edge and the content uses the whole viewport. The
+   gutter is clamped so the text never touches the window edge and so
+   phones keep the 24px they already had. */
 .page-case main .wrap,
 .page-case .site-nav .wrap,
 .page-case .site-foot .wrap,
-.page-case footer .wrap { max-width: min(1240px, 88vw); }
+.page-case footer .wrap {
+  max-width: none;
+  padding-inline: clamp(24px, 4.4vw, 72px);
+}
 .cst-hero { padding: calc(var(--nav-h) + 56px) 0 0; }
 /* 21px of text is half a tap target. The padding takes it to 45px and
    the negative top margin keeps it sitting exactly where it did, so the
