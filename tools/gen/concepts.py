@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, 'mockups')
 
 # ---------------------------------------------------------------- content
 
-EYEBROW = 'Marketing leadership &amp; growth'
+EYEBROW = 'Leadership &amp; growth'
 H1 = 'Building a marketing function for its next stage of growth'
 DECK = ('A marketing team can be good at its work and still be built for the size the business '
         'used to be. This is the part underneath the campaigns: the roles, the operating model, '

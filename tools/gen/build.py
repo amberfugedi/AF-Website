@@ -23,6 +23,37 @@ OUT = ROOT
 
 # ---------- block helpers -------------------------------------------------
 
+def ba(was_head, now_head, rows):
+    """The before/after comparison, the same component the flagship uses."""
+    lis = '\n'.join(
+        '            <li>\n'
+        '              <span class="cst-was"><span>%s</span></span>\n'
+        '              <span class="cst-now"><span>%s</span></span>\n'
+        '            </li>' % (w, n) for w, n in rows)
+    return ('        <div class="cst-ba">\n'
+            '          <div class="cst-ba-head" aria-hidden="true">\n'
+            '            <span>%s</span>\n            <span>%s</span>\n'
+            '          </div>\n'
+            '          <ul class="cst-ba-rows">\n%s\n          </ul>\n'
+            '        </div>' % (was_head, now_head, lis))
+
+
+def path(stages):
+    """A development pathway: labelled stages on one line.
+
+    Deliberately not boxes and arrows. It is the same family as the
+    flagship's mandate rail: stages on a shared rule, read left to
+    right, stacked on a phone. It shows a route that existed, not a
+    sequence every person completed, so the copy beside it does the
+    qualifying and the graphic stays quiet. (2026-12-11)
+    """
+    lis = '\n'.join(
+        '            <li><span class="cst-path-n" aria-hidden="true"></span>'
+        '<span class="cst-path-t">%s</span></li>' % s for s in stages)
+    return ('        <ol class="cst-path" aria-label="How the opportunities '
+            'built on each other">\n%s\n        </ol>' % lis)
+
+
 def attrib(text):
     """A quiet attribution line at the foot of the body.
 
@@ -187,7 +218,7 @@ ANON_NOTE = (
 
 # ---------- the cases -----------------------------------------------------
 
-LEAD_CAT = 'Marketing Leadership &amp; Growth'
+LEAD_CAT = 'Leadership &amp; Growth'
 CLIENT_CAT = 'Consulting &amp; Client Work'
 SYS_CAT = 'Systems, Technology &amp; AI'
 
@@ -268,7 +299,7 @@ CASES.append(dict(
             'The quieter outcome is that marketing stops having to justify itself every quarter. When the number it reports is a number the business already uses, the conversation moves on to what to do next.'),
         reflect('The marketing was never the hard part. The hard part was getting two functions to agree on what good looks like, and then being willing to be measured against it. I would rather own a smaller number that the business believes than a larger one it argues with.'),
     ],
-    related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+    related=[('/projects/marketing-function-next-stage', 'Leadership &amp; growth',
               'Building a marketing function for its next stage of growth',
               'The organizational half of the same job: roles, operating model and the intelligence behind them.'),
              ('/projects/business-intelligence', 'Systems, technology &amp; AI',
@@ -325,10 +356,10 @@ CASES.append(dict(
             'Opportunity creation grew 115% and inbound leads 47% across 2021 to 2023.',
             'The repositioning, the infrastructure and the programs all landed in that window, so the figures belong to the whole of it. I would not claim the targeting work alone produced them. <strong>The honest version is that the programs had a clearer audience to aim at, the business had a clearer thing to sell, and the reporting made it possible to keep funding both while the market caught up.</strong>'),
     ],
-    related=[('/projects/stormwaterone', 'Marketing leadership &amp; growth',
+    related=[('/projects/stormwaterone', 'Leadership &amp; growth',
               'StormwaterONE',
               'The same demand generation question under a budget that had to come down rather than go up.'),
-             ('/projects/demand-generation-to-revenue', 'Marketing leadership &amp; growth',
+             ('/projects/demand-generation-to-revenue', 'Leadership &amp; growth',
               'Connecting demand generation to revenue',
               'Where the work with Sales goes next: shared definitions and one commercial number.')],
     cta=CTA_HIRE,
@@ -383,10 +414,10 @@ CASES.append(dict(
         quote('&#8220;She has directly impacted the company&#8217;s sales and profit margin.&#8221;',
               'AP', 'Alisa P.', 'Instructional Designer, StormwaterONE', tint='q-sage'),
     ],
-    related=[('/projects/scan-optics', 'Marketing leadership &amp; growth',
+    related=[('/projects/scan-optics', 'Leadership &amp; growth',
               'Scan-Optics',
               'Demand generation rebuilt around a repositioning, with an outbound team and a CRM behind it.'),
-             ('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+             ('/projects/marketing-function-next-stage', 'Leadership &amp; growth',
               'Building a marketing function for its next stage of growth',
               'Building the function itself, rather than the channels inside one.')],
     cta=CTA_HIRE,
@@ -456,7 +487,7 @@ CASES.append(dict(
     related=[('/projects/robert-james-restoration', 'Consulting &amp; client work',
               'Robert James Restoration',
               'The other long client relationship: nine years as the marketing function for an owner-run business.'),
-             ('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+             ('/projects/marketing-function-next-stage', 'Leadership &amp; growth',
               'Building a marketing function for its next stage of growth',
               'What the same leadership looks like with a department rather than an agency behind it.')],
     cta=CTA_CONSULT,
@@ -561,10 +592,10 @@ CASES.append(dict(
         sec('Ownership and what is shown here',
             'The application was built inside an employer and is owned by them. The demonstration above is an illustrative mock-up built for this site: the company, the screens and the figures in it are invented, and no part of it reproduces the original.', nav='Ownership'),
     ],
-    related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+    related=[('/projects/marketing-function-next-stage', 'Leadership &amp; growth',
               'Building a marketing function for its next stage of growth',
               'The rebuild this reporting was built to serve.'),
-             ('/projects/demand-generation-to-revenue', 'Marketing leadership &amp; growth',
+             ('/projects/demand-generation-to-revenue', 'Leadership &amp; growth',
               'Connecting demand generation to revenue',
               'The commercial question the reporting had to answer.')],
     cta=CTA_HIRE,
@@ -585,57 +616,54 @@ CASES.append(dict(
     slug='culture-team',
     crumb='Building a culture team designed to sustain itself',
     title='Building a Culture Team Designed to Sustain Itself | Organizational Leadership',
-    desc='Turning an employee-led culture initiative into a strategic, cross-functional team with clear ownership, quarterly objectives and a stronger connection to the business. Organizational leadership, distributed decision-making and building a team that runs without its founder.',
+    desc='Transforming an employee-led culture initiative into a strategic, cross-functional team: clearer direction, distributed leadership, and professional development opportunities for the people on it.',
     eyebrow=LEAD_CAT,
     h1='Building a culture team designed to sustain itself',
-    intro='Transforming an employee-led culture initiative into a strategic, cross-functional team with clear ownership, measurable objectives and a stronger connection to the business.',
+    intro='As Director of the Core Values Team, I transformed an employee-led culture initiative into a strategic, cross-functional team focused on improving employee satisfaction, strengthening company culture and creating meaningful opportunities for professional development.',
     meta=[('Role', 'Director, Core Values Team'),
           ('Context', 'B2B technology organization'),
           ('Scope', 'Company-wide, cross-functional leadership'),
-          ('Focus', 'Organizational development, employee experience, strategic planning, leadership development')],
-    lead='The outcome I care about is that it kept running without me at the centre of it.',
+          ('Focus', 'Organizational development, employee experience and talent development')],
     anon=True,
+    qual=[('Employee satisfaction', 'Improved employee satisfaction and employee experience.'),
+          ('Career advancement', 'Greater visibility, cross-training and opportunities for growth, including promotions.'),
+          ('Company morale', 'Improved company-wide morale and stronger cross-functional connections.'),
+          ('Team independence', 'A team able to plan, decide and execute on its own.')],
     blocks=[
-        sec('What was already working',
-            'The culture initiative I inherited was doing something real. People across the company had somewhere to connect with colleagues outside their own function, and that is harder to build than it sounds. Volunteers were giving their own time to it and the programs people liked were genuinely liked.',
-            'What it did not have was a reason to exist that anyone could state in a sentence, or a way of deciding what to do next that was not just what had been done last time. There was no line between the work and what the company was trying to be, no objectives to point at, and no owner for any given program other than whoever had picked it up.',
-            'That is a structural gap, not a failure of effort. A volunteer group with goodwill and no structure runs on the energy of whoever is most willing that quarter, which makes it fragile in a way nobody notices until that person is busy.',
-            nav='The starting point'),
-        sec('Giving it a direction',
-            'The first thing was a purpose the team could agree on and repeat. Not a mission statement exercise: a short answer to what this team is for, which then makes it possible to say no to things.',
-            'From there the work got objectives. Quarterly, few enough to remember, and connected to what the organization was actually trying to do rather than to a calendar of occasions. That changed the planning conversation from what should we run next month to what are we trying to move this quarter, which is a different question and produces different programs.',
-            'I also established a direct line between the team and executive leadership, so what the team was learning about the employee experience reached the people who could act on it, and so the team’s priorities were visible rather than assumed.',
-            'Some existing programs did not survive that review. Deciding which ones created meaningful value, and saying so, was the least comfortable part of the job and the one that made the rest possible.',
-            nav='Direction'),
-        calls('Building it to run without me', [
-            ('Chairs with real ownership',
-             'I established chair positions with defined areas of responsibility, and gave them decision-making authority inside those areas rather than a task list. A chair who has to check every decision is an assistant, and the point was to create leadership opportunities for people outside their formal job roles.'),
-            ('Accountability without supervision',
-             'Initiative ownership was explicit: each program had someone whose job it was, with action items tracked and reviewed on a regular cadence. The structure does the supervising, which is what makes it possible for the person who set it up to step back.'),
-            ('Operating discipline',
-             'Quarterly objectives, a meeting cadence people could plan around, centralized documentation and shared planning resources, so that running a program was a repeatable process rather than a fresh invention each time. Prioritization was part of it: a team that will run anything runs everything badly.'),
-            ('Treated as a program, not a side project',
-             'The team’s work moved into Notion, alongside the rest of the company’s planning and tracking, rather than living in a separate set of documents nobody else opened. That one move did more for its legitimacy than anything I said about it.'),
-        ], nav='Building it'),
-        sec('Listening on purpose',
-            'A culture team that guesses at what people want is just a committee with a budget. The team built a loop: engagement and satisfaction surveys, feedback gathered during onboarding while it is still fresh, and the ongoing input that comes from being visible across functions.',
-            'The part that mattered was what happened next. Aggregated themes went to executive leadership, so employee insight reached decisions rather than stopping at the team, and those themes set program priorities for the following quarter. Feedback that only circulates inside the group that collected it teaches people not to bother giving it.',
-            nav='Listening'),
-        sec('Programs as examples, not a calendar',
-            'The programs covered recognition, professional development, knowledge sharing, appreciation, onboarding, core values education, cross-functional engagement and community involvement. Listing them is less useful than what they had in common, which is that each one was chosen against the quarter’s objectives and owned by a named person.',
-            'One is worth describing because of what it demonstrates. A reading program could have been a recurring email and a spreadsheet. Instead it became a small piece of software with a shared reading feed, a leaderboard and support for running multiple seasons, so the second season cost almost nothing to start and the thing kept its own history. That is the difference between running an initiative and building infrastructure around one.',
-            nav='Programs'),
-        sec('Where culture meets the schedule',
-            'Company-wide meeting time is genuinely scarce, and culture programming competes for it against things with harder deadlines. The honest version of this is that both sides of that argument are right.',
-            'What we landed on was a compromise rather than a win: culture kept a regular, lighter presence in the company-wide forum, which is what keeps it from disappearing, and moved the deeper core values work into dedicated time of its own, where it could actually go somewhere. Protecting a smaller amount of the right kind of time turned out to be worth more than defending a larger claim on the wrong kind.',
-            nav='Alignment'),
-        sec('What independence looked like',
-            'This is the part I would point at. Chairs planned and ran initiatives inside their areas without routing decisions through me. Programs continued on their own cadence whether or not I was involved in a given cycle. People who had not led anything before were leading, and were being asked to by their colleagues rather than by me.',
-            'The structure is what made that possible: documented processes, defined ownership, a planning rhythm and a place where all of it lived. None of those are impressive on their own. Together they mean the team does not depend on any one person continuing to pay attention, including the person who set it up.',
-            'I think that is the actual test of this kind of leadership. Not whether something runs well while you are driving it, but whether it still runs when you are not.',
-            nav='Independence'),
+        sec('The opportunity',
+            'The culture initiative I inherited was doing something valuable. People across the company had a place to connect with colleagues outside their own function, volunteers were giving real time to it, and the programs people liked were well liked.',
+            'I saw an opportunity to build on that foundation. What the team did not yet have was a stated purpose, measurable objectives, defined ownership of its programs, or a clear connection to company values and business priorities. Adding those would let the same effort go further.',
+            nav='The opportunity'),
+        sec('Building a strategic culture function',
+            'I started with a purpose the team could state and agree on, which made it possible to decide what the team should and should not take on. From there the work got <strong>quarterly objectives tied to company values and organizational priorities</strong> rather than to a calendar of occasions.',
+            'I created <strong>chair positions with defined areas of responsibility and real decision-making authority</strong>, and made initiative ownership explicit so every program had someone accountable for it. A consistent planning and meeting cadence, centralized documentation and shared resources meant running a program became repeatable rather than reinvented each time. The team\u2019s work moved into Notion alongside the rest of the company\u2019s planning, which made it visible as an established program.',
+            'I also reviewed the existing programs against the new objectives and prioritized by what employees needed and what the team could resource. That review is what freed up the time for everything else.',
+            nav='The function'),
+        ba('Starting point', 'Capabilities established', [
+            ('Activity-led planning', 'Quarterly strategic objectives'),
+            ('Informal initiative ownership', 'Defined leadership responsibilities'),
+            ('Individual program coordination', 'Repeatable programs and processes'),
+            ('Volunteer participation', 'Employee-led decision-making'),
+            ('Employee connection', 'Employee experience and professional development'),
+        ]),
+        sec('Creating opportunities beyond job descriptions',
+            'One of my priorities was giving people room to develop skills and gain visibility beyond their everyday responsibilities. Chair positions, initiative ownership and cross-functional collaboration gave team members a way to lead projects, make decisions, work with colleagues outside their departments and take part in cross-training.',
+            '<strong>The team became a platform for professional development.</strong> Members gained greater organizational visibility, developed new skills, participated in cross-training and, in some cases, moved into new roles or earned promotions. Several people showed capabilities that their existing roles had not called for, which is useful information for an organization to have about its own people.',
+            nav='People development'),
+        path(['Leadership opportunities', 'Greater visibility', 'Cross-functional learning',
+              'Professional development', 'Career advancement']),
+        sec('Connecting employees and leadership',
+            'The team built a more intentional way of understanding what employees needed: engagement and satisfaction surveys, anonymous feedback, and insight gathered during onboarding while it was still fresh. Recurring themes were aggregated and taken to executive leadership, then translated into the following quarter\u2019s priorities.',
+            'The programs followed from that. Recognition and appreciation, professional development, knowledge sharing, onboarding, core values education, cross-functional engagement and community involvement, each owned by a named person and chosen against the quarter\u2019s objectives. A reading program is a good example of building something reusable: it became a small application with a shared reading feed, a leaderboard and support for multiple seasons, so later seasons cost almost nothing to run.',
+            'Company-wide meeting time is scarce and culture programming competes for it. I worked with leadership on a compromise: culture kept a regular, lighter presence in the company-wide forum, and the deeper core values work moved into dedicated time of its own where it had room to go somewhere.',
+            nav='Employees and leadership'),
+        sec('What changed',
+            '<strong>Employee satisfaction increased and overall company morale improved.</strong> Team members gained greater organizational visibility, developed new skills, took part in cross-training, and some went on to receive promotions. These were outcomes observed over the same period rather than results the team can claim sole credit for.',
+            '<strong>Chairs planned and executed initiatives independently within their areas.</strong> Programs continued on their established cadence without my direct involvement, supported by documented processes, defined ownership and a planning rhythm the team ran itself.',
+            'What I am most proud of is not the programs we created. It is the people who grew through them, and the team\u2019s ability to keep going without me in every decision.',
+            nav='What changed'),
     ],
-    related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
+    related=[('/projects/marketing-function-next-stage', 'Leadership &amp; growth',
               'Building a marketing function for its next stage of growth',
               'The same approach applied to a marketing organization: structure, ownership and a function built to outlast the person who built it.'),
              ('/projects/business-intelligence', 'Systems, technology &amp; AI',
@@ -727,6 +755,21 @@ def render(c, nav, foot):
     anon_b = ''
     meta = '\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % kv for kv in c['meta'])
     band = ''
+    # Qualitative outcomes: the same slot and the same rhythm as the
+    # figures strip, without numerals. Four confirmed outcomes with a
+    # short label and one line each. Used where the outcomes are real
+    # but the figures are confidential or do not exist, which is the
+    # whole situation on the culture team case. (2026-12-11)
+    if c.get('qual'):
+        lis = '\n'.join(
+            '            <li><span class="cst-q-label">%s</span>'
+            '<span class="cst-q-what">%s</span></li>' % (lab, what)
+            for lab, what in c['qual'])
+        band = ('\n      <div class="wrap">\n'
+                '        <div class="cst-results cst-results-hero cst-qual reveal"'
+                ' aria-label="Outcomes">\n'
+                '          <ul class="cst-results-list">\n%s\n          </ul>\n'
+                '        </div>\n      </div>\n' % lis)
     if c.get('band'):
         rows, note = c['band']
         # The same component the flagship uses, in the same place: the

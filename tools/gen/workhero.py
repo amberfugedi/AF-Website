@@ -37,7 +37,12 @@ CSS = '''
   .wh-peach    { fill: var(--peach); }
   .wh-sage     { fill: var(--sage); }
   .wh-butter   { fill: #FBEDBF; }
-  .wh-coral    { fill: var(--coral); opacity: 0.55; }
+  /* Coral is a brand colour but it is a FILL at full strength, and
+     against four pastels under multiply it stopped reading as part of
+     the same set and started reading as an error. Composition C uses
+     blush for its second circle instead; coral stays out of these
+     graphics entirely. (2026-12-11) */
+  .wh-blush-2  { fill: var(--blush); }
 
   /* The pieces settle into place once, then stop. No loop, no parallax,
      no hover: the composition is the point and the motion is only there
@@ -151,7 +156,7 @@ C = svg('Abstract composition of arches on a shared baseline', [
     arch(346, 148, 96, 192, 'wh-peach'),
     arch(454, 96, 118, 244, 'wh-sage'),
     circle(260, 212, 96, 'wh-butter'),
-    circle(430, 250, 68, 'wh-coral'),
+    circle(430, 250, 68, 'wh-blush-2'),
 ])
 
 

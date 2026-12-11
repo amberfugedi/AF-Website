@@ -9535,6 +9535,76 @@ footer p,
   line-height: 1.5;
 }
 
+/* ---- Qualitative outcomes ----
+   The figures strip without figures. Same grid, same hairlines, same
+   place in the hero, so a case study whose outcomes are real but
+   unquantified sits in the same rhythm as one with numbers rather than
+   looking like a lesser page. The label takes the display face the
+   numerals would have had, one grade down: it is doing the numeral's
+   job of being the thing you read first. (2026-12-11, culture team.) */
+.cst-qual .cst-q-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--coral-deep);
+}
+.cst-qual .cst-q-what {
+  display: block;
+  margin-top: 10px;
+  color: var(--body);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* ---- Development pathway ----
+   Stages on a shared rule, read left to right, stacked on a phone. Not
+   boxes and arrows: it shows that a route existed, and the copy beside
+   it does the qualifying about who travelled how far. The dot sits ON
+   the rule so the line reads as one path rather than five chips. */
+.cst-path {
+  list-style: none;
+  margin: clamp(26px, 3vw, 38px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+}
+.cst-path > li {
+  position: relative;
+  padding: 26px 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+.cst-path-n {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blush);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+/* The last stage is the outcome the section is about, so it carries the
+   accent. One mark, not a gradient across five: the colour cap is two
+   coded sets and this is not one of them. */
+.cst-path > li:last-child .cst-path-n { background: var(--coral-deep); }
+.cst-path-t {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .cst-path { grid-template-columns: 1fr; }
+  .cst-path > li { padding: 18px 0 0 22px; border-top: 0; border-left: 1px solid var(--line); }
+  .cst-path-n { top: 4px; left: -5px; }
+}
+
 /* ---- The mandate progression ----
    Three stages of scope, read left to right on desktop and stacked on
    a phone. Deliberately carries no job titles and no dates: see the
