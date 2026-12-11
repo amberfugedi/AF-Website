@@ -2510,6 +2510,57 @@ a.bld-item .bld-item-arrow {
   white-space: nowrap;
 }
 
+/* ---- Featured work on the Work hub ----
+   One wide card over a 2x2 grid. The wide card is the flagship, and it
+   is wide because it is the one a reader should land on if they read
+   nothing else, not because the grid needed balancing.
+
+   Deliberately outside the filter: no data-cat, so main.js leaves it
+   alone and the strip stays put while the categories below swap. */
+.pf-featured { padding-top: clamp(30px, 3.4vw, 46px); }
+.pf-featured-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 2.8vw, 34px);
+}
+.pf-featured-eyebrow {
+  margin: 0 0 10px;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral-deep);
+}
+.pf-featured-head .section-title { margin: 0; }
+.pf-featured-all { margin: 0; flex: 0 0 auto; }
+/* The wide card reads horizontally: copy left, link right, so it does
+   not become a tall slab at the top of the page. */
+.card-wide { margin-bottom: clamp(16px, 1.8vw, 24px); }
+@media (min-width: 860px) {
+  .card-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'head link' 'title link' 'copy link';
+    align-items: center;
+    column-gap: clamp(28px, 3.4vw, 56px);
+  }
+  .card-wide .card-head  { grid-area: head; }
+  .card-wide h3          { grid-area: title; }
+  .card-wide p           { grid-area: copy; margin-bottom: 0; }
+  .card-wide .arrow-link { grid-area: link; align-self: center; white-space: nowrap; }
+}
+/* Two up, not the three .card-grid gives by default: there are four
+   cards, and three columns leaves a single orphan on the second row.
+   Two also lets these titles breathe, which the three-column width
+   does not at this type size. */
+.pf-featured-grid { margin-top: 0; }
+@media (min-width: 860px) {
+  .pf-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---- Homepage work filter ---- */
 .hw-filter {
   display: flex;
