@@ -153,30 +153,50 @@
     </header>
 
     <div class="wrap cst-body">
-      <section class="cst-sec reveal">
+     <div class="cst-layout">
+      <aside class="cst-rail">
+        <nav class="cst-nav" aria-label="Sections of this case study">
+          <p class="cst-rail-label" id="rail-label">In this case study</p>
+          <ul aria-labelledby="rail-label">
+            <li><a href="#the-business-context">The business context</a></li>
+            <li><a href="#what-it-had-to">What it answers</a></li>
+            <li><a href="#what-i-built">What I built</a></li>
+            <li><a href="#what-it-changed">What it changed</a></li>
+            <li><a href="#the-wider-build-and">The wider build</a></li>
+            <li><a href="#ownership-and-what-is">Ownership</a></li>
+          </ul>
+        </nav>
+        <div class="cst-rail-cta">
+          <p class="cst-rail-q">Working on something like this?</p>
+          <a class="arrow-link" href="/about#contact">Start a conversation</a>
+        </div>
+      </aside>
+      <div class="cst-flow">
+
+      <section class="cst-sec reveal" id="the-business-context">
         <h2>The business context</h2>
         <p>The business had years of marketing data and years of reporting. What it did not have was a way to put a quarter next to the same quarter two years back without someone spending the better part of a week assembling it.</p>
         <p>Numbers that take a week to assemble do not get used. So the history sat there, and the decisions that should have been informed by it were made on whatever was closest to hand.</p>
       </section>
 
-      <section class="cst-sec reveal">
+      <section class="cst-sec reveal" id="what-it-had-to">
         <h2>What it had to answer</h2>
         <p>I started from the decisions rather than from the data. What does each role actually have to decide, and what would need to be in front of them to decide it well? Reporting built from that question looks different from reporting built from whatever the systems happen to export.</p>
       </section>
 
-      <section class="cst-sec reveal">
+      <section class="cst-sec reveal" id="what-i-built">
         <h2>What I built</h2>
         <p>I designed the application around those decisions and built it myself, a feature at a time, with Claude, on top of the reporting already in place. Building it rather than specifying it meant it could change as fast as the questions did, which is most of the reason it got finished.</p>
       </section>
 
-      <section class="cst-sec reveal">
+      <section class="cst-sec reveal" id="what-it-changed">
         <h2>What it changed</h2>
         <p>Every function reaches the same figures. Every page carries the date it was pulled, so the age of a number is never in question, and a quarter can be read against the same quarter two years back directly.</p>
         <p>It supports three things specifically: <strong>historical benchmarking, attribution analysis and investment decisions.</strong> Those are not three reports, they are one argument. What did we do, what did it return, and what should we do next with the money.</p>
         <p>The planning work downstream of it benchmarks against previous years rather than against last quarter, because the previous years are finally reachable. Conversations start from the evidence instead of from assembling it.</p>
       </section>
 
-      <section class="cst-sec reveal">
+      <section class="cst-sec reveal" id="the-wider-build-and">
         <h2>The wider build, and taking it to the board</h2>
         <p>The application sits alongside custom AI assistants and a marketing operating model I developed in the same period. <strong>I presented the AI solution to the board.</strong></p>
         <p>That is the part worth saying out loud, because building something internally is only half of it. A tool that nobody above you has agreed to is a personal productivity habit. Getting it in front of the people who decide what the business invests in is what turns it into infrastructure, and it means being able to explain what it does, what it costs and what it is not, to an audience with no reason to be charitable about any of the three.</p>
@@ -184,10 +204,13 @@
 
       <p class="art-cta reveal"><a class="btn btn-outline art-open" href="/business-intelligence-demo.mp4" data-caption="An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented." data-poster="/business-intelligence-poster.webp">See the application</a></p>
 
-      <section class="cst-sec reveal">
+      <section class="cst-sec reveal" id="ownership-and-what-is">
         <h2>Ownership and what is shown here</h2>
         <p>The application was built inside an employer and is owned by them. The demonstration above is an illustrative mock-up built for this site: the company, the screens and the figures in it are invented, and no part of it reproduces the original.</p>
       </section>
+
+      </div>
+     </div>
     </div>
 
     <section class="cst-related" aria-labelledby="rel-title">

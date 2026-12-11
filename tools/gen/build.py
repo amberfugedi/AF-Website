@@ -11,6 +11,7 @@ site. Where a verified figure is missing the page carries a visible
 {{...}} marker, per CLAUDE.md.
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,20 +23,67 @@ OUT = ROOT
 
 # ---------- block helpers -------------------------------------------------
 
-def sec(h2, *paras, cls=''):
+def slug(text):
+    """An id for a section, from its heading."""
+    t = re.sub(r'<[^>]+>', '', text)
+    t = t.replace('&#8217;', '').replace('&amp;', 'and')
+    t = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+    return '-'.join(t.split('-')[:4]) or 'section'
+
+
+def sec(h2, *paras, cls='', nav=None):
+    """A body section.
+
+    `nav` is the label this section gets in the sticky rail, defaulting
+    to the heading. Several headings are full sentences and would wrap
+    to four lines in a 208px rail, so those pass a short one.
+    """
     c = ' ' + cls if cls else ''
     body = '\n'.join('        <p>%s</p>' % p for p in paras)
-    return ('      <section class="cst-sec reveal%s">\n'
-            '        <h2>%s</h2>\n%s\n      </section>' % (c, h2, body))
+    sid = slug(h2)
+    return ('      <section class="cst-sec reveal%s" id="%s" data-nav="%s">\n'
+            '        <h2>%s</h2>\n%s\n      </section>'
+            % (c, sid, nav or h2, h2, body))
 
 
-def calls(h2, items):
+def calls(h2, items, nav=None):
     lis = '\n'.join(
         '          <li><strong>%s</strong><span>%s</span></li>' % (t, b) for t, b in items)
-    return ('      <section class="cst-sec reveal">\n'
+    sid = slug(h2)
+    return ('      <section class="cst-sec reveal" id="%s" data-nav="%s">\n'
             '        <h2>%s</h2>\n'
             '        <ol class="cst-calls">\n%s\n        </ol>\n'
-            '      </section>' % (h2, lis))
+            '      </section>' % (sid, nav or h2, h2, lis))
+
+
+# A rail with one or two entries is not orientation, it is decoration:
+# a2-exteriors is a single section and would get a rail listing the page
+# it is already on. Three is the floor. (CLAUDE.md: pages carry only the
+# blocks their content fills; they are meant to differ.)
+RAIL_MIN = 3
+
+
+def build_rail(blocks_html, cta_href='/about#contact'):
+    """The sticky section rail, or '' when there is too little to navigate."""
+    found = re.findall(r'<section class="cst-sec[^"]*" id="([^"]+)" data-nav="([^"]*)"',
+                       blocks_html)
+    if len(found) < RAIL_MIN:
+        return ''
+    items = '\n'.join(
+        '            <li><a href="#%s">%s</a></li>' % (sid, nav) for sid, nav in found)
+    return ('''      <aside class="cst-rail">
+        <nav class="cst-nav" aria-label="Sections of this case study">
+          <p class="cst-rail-label" id="rail-label">In this case study</p>
+          <ul aria-labelledby="rail-label">
+%s
+          </ul>
+        </nav>
+        <div class="cst-rail-cta">
+          <p class="cst-rail-q">Working on something like this?</p>
+          <a class="arrow-link" href="%s">Start a conversation</a>
+        </div>
+      </aside>
+''' % (items, cta_href))
 
 
 def metrics(h2, rows, note):
@@ -179,7 +227,7 @@ CASES.append(dict(
             'In practice that is full-funnel demand generation, brand positioning, product launches, website strategy and the CRM work underneath all of it. <strong>The programs and the plumbing are the same job.</strong> A campaign that cannot be attributed is an argument you lose later.'),
         sec('Where the partnership gets specific',
             'The clearest version of working with Sales rather than beside them is building the programs together. I develop <strong>targeted account-based campaigns and outbound sequences with Sales</strong>, aimed at new customer acquisition and at cross-sell and upsell into the existing base.',
-            'Those three motions are usually treated as one pipeline and they are not. A new logo, an expansion and a cross-sell start from different places, need different proof and close on different timelines. Running them as one program is how marketing ends up reporting a healthy number that Sales does not recognize.'),
+            'Those three motions are usually treated as one pipeline and they are not. A new logo, an expansion and a cross-sell start from different places, need different proof and close on different timelines. Running them as one program is how marketing ends up reporting a healthy number that Sales does not recognize.', nav='In practice'),
         sec('Working with Sales',
             'This is the part that does the most work, and the part that is hardest to shortcut. I work closely with Sales and the other business leaders to connect demand generation, pipeline performance and marketing investment to shared commercial goals. In practice that means a few things.',
             'It means agreeing what counts before the quarter starts rather than arguing about it afterwards, so a lead, an opportunity and a sourced deal mean the same thing on both sides of the house. It means marketing looking at the same pipeline Sales looks at, in the same view, so a disagreement about performance is a disagreement about one set of figures instead of two. It means marketing being present for the conversations about what is actually closing and why, because the reasons deals stall are the best demand generation brief there is. And it means marketing carrying part of the commercial number, not a separate one that can be hit in a quarter the business misses.',
@@ -193,7 +241,7 @@ CASES.append(dict(
              'A program that produces a lot of pipeline and very little revenue is a program that is working perfectly and should be stopped.'),
             ('Spend where the evidence points, including away from marketing&#8217;s own favorites.',
              'The investment analysis is only credible if it is allowed to recommend cutting something marketing likes.'),
-        ]),
+        ], nav='Key decisions'),
         sec('What it builds',
             'When this works, the arguments change. Sales stops asking marketing for more leads and starts asking for a specific kind of conversation. Marketing stops defending its volume and starts defending its allocation. The investment case for next year is built on what the business already learned this year, in numbers both functions recognize.',
             'The quieter outcome is that marketing stops having to justify itself every quarter. When the number it reports is a number the business already uses, the conversation moves on to what to do next.'),
@@ -234,7 +282,7 @@ CASES.append(dict(
             'A repositioning of that kind does not fail loudly. It fails by continuing to work, slightly, for an audience the business is walking away from, while the audience it is walking toward never hears from it. The job was to move the whole function across before the gap showed up in the pipeline.'),
         sec('How I read the situation',
             'A repositioning changes who you are selling to before it changes anything else, so that is where the work started rather than with campaigns. I defined the <strong>total addressable market, the ideal customer profiles and the market segmentation</strong> for intelligent automation, and everything downstream was built against those rather than against the audience the existing programs had been written for.',
-            'That ordering mattered. Rebuilding campaigns first would have produced better-looking versions of work aimed at the wrong companies, and it would have taken a year to find out.'),
+            'That ordering mattered. Rebuilding campaigns first would have produced better-looking versions of work aimed at the wrong companies, and it would have taken a year to find out.', nav='Reading it'),
         calls('The strategy, and what each part was for', [
             ('Targeting and segmentation',
              'The addressable market, the ideal customer profiles and the segmentation underneath them. This set who every program after it was aimed at, and it is the decision the rest of the work depends on.'),
@@ -246,13 +294,13 @@ CASES.append(dict(
              'SEO, paid advertising and automated nurture campaigns, which is where the 47% inbound growth came from. Different buyers arrive by different routes and the two halves were run as one plan.'),
             ('Partner marketing',
              'Campaigns run with Dropbox, UKG and Xerox, reaching buyers already inside a technology decision rather than trying to start one.'),
-        ]),
+        ], nav='The strategy'),
         sec('Working with Sales',
             'I <strong>managed an outsourced BDR team</strong> and owned the outbound strategy, the messaging and the qualification criteria they worked to. An outsourced team is unforgiving in a useful way: it will do exactly what the brief says, so a vague ICP or a loose definition of a qualified prospect shows up as wasted calls within a fortnight rather than at the end of a quarter.',
             'That is also why the targeting work came first. The BDR motion was the fastest test of whether the new ideal customer profile was real, and refining the messaging against what those conversations actually hit was quicker than waiting for a campaign to tell me.'),
         sec('Reporting, and what it was for',
             'I <strong>reported campaign ROI, pipeline performance and budget allocation to leadership</strong>, where it fed revenue planning and board decisions. This is the part of the job that gets described as reporting and is really about argument.',
-            'A repositioning asks a company to spend against a market it has not sold into yet. The case for continuing has to be made in numbers the rest of the business already uses, and it has to be made before the lagging indicators arrive. Attribution and campaign visibility existed so that conversation could happen on evidence rather than on conviction.'),
+            'A repositioning asks a company to spend against a market it has not sold into yet. The case for continuing has to be made in numbers the rest of the business already uses, and it has to be made before the lagging indicators arrive. Attribution and campaign visibility existed so that conversation could happen on evidence rather than on conviction.', nav='Reporting'),
         sec('What changed',
             'Opportunity creation grew 115% and inbound leads 47% across 2021 to 2023.',
             'The repositioning, the infrastructure and the programs all landed in that window, so the figures belong to the whole of it. I would not claim the targeting work alone produced them. <strong>The honest version is that the programs had a clearer audience to aim at, the business had a clearer thing to sell, and the reporting made it possible to keep funding both while the market caught up.</strong>'),
@@ -293,7 +341,7 @@ CASES.append(dict(
             'Brand development and demand generation were pulling in slightly different directions, and the paid budget was carrying more of the acquisition load than it should have been. The work was to align brand, demand generation, technology and the team behind one direction, against revenue growth and market expansion.'),
         sec('How I read the situation',
             'Spending less on paid media only works if something else picks up the volume, so the question was never how to cut the budget. It was which channel could do the work more cheaply and keep doing it.',
-            '<strong>For a company whose product is education, the answer was the thing it was already good at.</strong> Teaching the subject and selling the course are the same motion, which meant the cheaper channel was not a new capability to buy. It was one to run properly.'),
+            '<strong>For a company whose product is education, the answer was the thing it was already good at.</strong> Teaching the subject and selling the course are the same motion, which meant the cheaper channel was not a new capability to buy. It was one to run properly.', nav='Reading it'),
         calls('What I built', [
             ('Webinars as an acquisition channel',
              'Developed into a leading lead source, with more registrants going on to become paying students. This is the piece that made the paid reduction survivable.'),
@@ -306,7 +354,7 @@ CASES.append(dict(
         ]),
         sec('Working with the business',
             'I served as a <strong>strategic partner to the President</strong>, which in a company that size means marketing is in the room for decisions that are not marketing decisions. I contributed to process improvement, talent strategy and technology adoption.',
-            'That is the part of this engagement I would point an executive hiring manager at. The lead growth came from channel work that any good marketer could run. Being the person the President worked through on process, hiring and technology is a different job, and it is the one that made the channel work possible: the MarTech migration and the webinar program both needed decisions outside marketing to go a certain way.'),
+            'That is the part of this engagement I would point an executive hiring manager at. The lead growth came from channel work that any good marketer could run. Being the person the President worked through on process, hiring and technology is a different job, and it is the one that made the channel work possible: the MarTech migration and the webinar program both needed decisions outside marketing to go a certain way.', nav='With the business'),
         sec('Building the team',
             'I <strong>recruited and mentored over half of the marketing team</strong> and established an internship program to strengthen the talent pipeline.',
             'A small company cannot hire its way to a marketing function, and it cannot keep buying the capability either. The internship program was the cheaper answer to both, and it is why the work outlasted any single campaign.'),
@@ -344,12 +392,12 @@ CASES.append(dict(
         sec('Marketing for a business with a lot of different needs',
             'MembersFirst is a community credit union serving Connecticut members. Its marketing has to support several objectives at once: attracting new members, generating interest in lending products, communicating financial services and keeping existing members informed.',
             'A HELOC campaign needs a different approach from an auto loan promotion. Member communications have a different purpose from acquisition advertising. And each competes for attention and resources.',
-            'The challenge is making sure those efforts connect to the credit union’s broader priorities rather than operating as separate marketing activities.'),
+            'The challenge is making sure those efforts connect to the credit union’s broader priorities rather than operating as separate marketing activities.', nav='The business'),
         sec('Leading the strategy. Partnering on execution.',
             'My role is to help determine where marketing should focus, and to work with an external agency to translate those priorities into campaigns and programs.',
             'That includes connecting lending and membership objectives to acquisition strategy, reviewing marketing performance, shaping content priorities and identifying opportunities to improve how the work gets done.',
             'The agency brings specialized execution capabilities across digital channels. I provide strategic direction and continuity, while also contributing directly to selected communications and operational projects.',
-            'It is a collaborative arrangement that lets the credit union draw on different capabilities without every marketing function needing to exist internally.'),
+            'It is a collaborative arrangement that lets the credit union draw on different capabilities without every marketing function needing to exist internally.', nav='Strategy and agency'),
         calls('Where the work comes together', [
             ('Lending and member acquisition',
              'Marketing supports several financial products, including home equity lines of credit, auto loans, personal loans and mortgages, alongside new membership acquisition. My focus is the strategy across these priorities, helping direct marketing efforts and using available reporting to evaluate where attention and investment should go.'),
@@ -362,12 +410,12 @@ CASES.append(dict(
             ('Building practical tools',
              'I have also developed a MembersFirst Content Engine to support aspects of content planning and production. It is an example of how my role can move between leadership and implementation when a practical tool can make the work more manageable. '
              '<a href="/projects#builds">Explore the Content Engine project</a>.'),
-        ]),
+        ], nav='The work'),
         sec('What this partnership demonstrates',
             'The most meaningful part of this engagement is its continuity. What began as an in-house marketing role evolved into a long-term external partnership that continues to support acquisition, member communications, planning and execution.',
             'The structure has changed, but the need for someone who understands the business and can connect marketing decisions across different priorities has remained.',
             'I do not need to personally execute every campaign to lead the marketing. But I do need to understand the work, the people responsible for it and the outcomes we are trying to influence. That is the role I continue to play with MembersFirst.',
-            'I have not put performance figures on this page. The reporting belongs to the credit union, and numbers go up here only once they are theirs to publish and mine to stand behind.'),
+            'I have not put performance figures on this page. The reporting belongs to the credit union, and numbers go up here only once they are theirs to publish and mine to stand behind.', nav='Why it lasts'),
         quote('&#8220;Amber is a true asset to the marketing industry. MembersFirst is lucky to have her as part of our Team.&#8221;',
               'LM', 'Lily McAuliffe', 'Executive Vice President, MembersFirst CT FCU', tint='q-peach'),
         artbutton('See the campaign work', '/full-mfcu-loan.webp',
@@ -465,7 +513,7 @@ CASES.append(dict(
             'The business had years of marketing data and years of reporting. What it did not have was a way to put a quarter next to the same quarter two years back without someone spending the better part of a week assembling it.',
             'Numbers that take a week to assemble do not get used. So the history sat there, and the decisions that should have been informed by it were made on whatever was closest to hand.'),
         sec('What it had to answer',
-            'I started from the decisions rather than from the data. What does each role actually have to decide, and what would need to be in front of them to decide it well? Reporting built from that question looks different from reporting built from whatever the systems happen to export.'),
+            'I started from the decisions rather than from the data. What does each role actually have to decide, and what would need to be in front of them to decide it well? Reporting built from that question looks different from reporting built from whatever the systems happen to export.', nav='What it answers'),
         sec('What I built',
             'I designed the application around those decisions and built it myself, a feature at a time, with Claude, on top of the reporting already in place. Building it rather than specifying it meant it could change as fast as the questions did, which is most of the reason it got finished.'),
         sec('What it changed',
@@ -474,12 +522,12 @@ CASES.append(dict(
             'The planning work downstream of it benchmarks against previous years rather than against last quarter, because the previous years are finally reachable. Conversations start from the evidence instead of from assembling it.'),
         sec('The wider build, and taking it to the board',
             'The application sits alongside custom AI assistants and a marketing operating model I developed in the same period. <strong>I presented the AI solution to the board.</strong>',
-            'That is the part worth saying out loud, because building something internally is only half of it. A tool that nobody above you has agreed to is a personal productivity habit. Getting it in front of the people who decide what the business invests in is what turns it into infrastructure, and it means being able to explain what it does, what it costs and what it is not, to an audience with no reason to be charitable about any of the three.'),
+            'That is the part worth saying out loud, because building something internally is only half of it. A tool that nobody above you has agreed to is a personal productivity habit. Getting it in front of the people who decide what the business invests in is what turns it into infrastructure, and it means being able to explain what it does, what it costs and what it is not, to an audience with no reason to be charitable about any of the three.', nav='The wider build'),
         artbutton('See the application', '/business-intelligence-demo.mp4',
                   'An illustrative mock-up of a marketing intelligence application. The company, the screens and the figures in it are invented.',
                   poster='/business-intelligence-poster.webp'),
         sec('Ownership and what is shown here',
-            'The application was built inside an employer and is owned by them. The demonstration above is an illustrative mock-up built for this site: the company, the screens and the figures in it are invented, and no part of it reproduces the original.'),
+            'The application was built inside an employer and is owned by them. The demonstration above is an illustrative mock-up built for this site: the company, the screens and the figures in it are invented, and no part of it reproduces the original.', nav='Ownership'),
     ],
     related=[('/projects/marketing-function-next-stage', 'Marketing leadership &amp; growth',
               'Building a marketing function for its next stage of growth',
@@ -591,9 +639,22 @@ def render(c, nav, foot):
                 '        </div>\n'
                 '      </div>\n    </section>\n' % (lis, note))
     related = '\n'.join(REL % r for r in c['related'])
+
+    # The sticky rail, where the page has enough sections to navigate.
+    # Pages that do not get one keep exactly the markup they had, so a
+    # short case study is not padded out to match a long one.
+    blocks_html = '\n\n'.join(c['blocks'])
+    rail = build_rail(blocks_html, c['cta']['cta_href'])
+    if rail:
+        blocks_html = ('     <div class="cst-layout">\n%s'
+                       '      <div class="cst-flow">\n\n%s\n\n      </div>\n'
+                       '     </div>' % (rail, blocks_html))
+    # data-nav is a build-time carrier for the rail label, not output.
+    blocks_html = re.sub(r' data-nav="[^"]*"', '', blocks_html)
+
     return PAGE.format(head=head, cat=c['eyebrow'], h1=c['h1'], intro=c['intro'],
                        lead=lead, anon=anon_b, meta=meta, band=band,
-                       blocks='\n\n'.join(c['blocks']), related=related,
+                       blocks=blocks_html, related=related,
                        foot=foot, **c['cta'])
 
 

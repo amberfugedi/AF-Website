@@ -8937,6 +8937,17 @@ footer p,
    full grade down, so moving from the flagship to any of its siblings
    dropped the headings without anything saying why. (Amber, 2026-12-10:
    "audit the font sizes, it feels weird.") */
+/* Anchor landing for the rail. .cst-chapter has carried this since the
+   flagship got its section bar; .cst-sec never needed it until the rail
+   gave the seven generated pages jump links too (2026-12-11). Without
+   it a jump puts the heading under the site nav. The same two values as
+   .cst-chapter: the horizontal bar's 58px below the rail breakpoint,
+   and just the nav above it, where the bar does not exist. */
+.cst-sec { scroll-margin-top: calc(var(--nav-h) + 58px); }
+@media (min-width: 1080px) {
+  .cst-sec { scroll-margin-top: calc(var(--nav-h) + 24px); }
+}
+
 .cst-sec > h2 {
   font-size: var(--fs-h2);
   line-height: 1.2;
@@ -9656,8 +9667,14 @@ footer p,
   .cst-rail-cta .arrow-link { font-size: var(--fs-small); }
   /* The 58px allowance is for the horizontal section bar, which does
      not exist at this width — the rail replaced it. Left as it was, a
-     jump from the rail lands the heading 58px lower than the nav. */
-  .cst-chapter { scroll-margin-top: calc(var(--nav-h) + 24px); }
+     jump from the rail lands the heading 58px lower than the nav.
+
+     .cst-body .cst-chapter, not .cst-chapter: the base rule is declared
+     LATER in this file, and at equal specificity the later rule wins
+     whatever media query it sits in. Written as the bare class this
+     override did nothing and the flagship landed at 120px while the
+     seven generated pages landed at 86 (measured 2026-12-11). */
+  .cst-body .cst-chapter { scroll-margin-top: calc(var(--nav-h) + 24px); }
 }
 
 .cst-nav {
