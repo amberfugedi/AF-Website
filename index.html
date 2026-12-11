@@ -353,17 +353,27 @@
     <section aria-labelledby="work-title">
       <div class="wrap">
         <h2 class="section-title h2-long reveal" id="work-title">Different businesses. Different needs. Work built around both.</h2>
-        <p class="section-lede reveal">A selection of in-house and consulting work across strategy, growth, websites, campaigns, operations, and marketing leadership.</p>
+        <p class="section-lede reveal">Selected in-house leadership, client engagements and independent builds across strategy, demand and operations.</p>
 
-        <div class="card-grid">
-          <article class="card reveal">
-            <span class="card-tag">In-house &middot; B2B SaaS</span>
+        <!-- Filter chips. Buttons, not links: there are no per-category
+             sections on this page to anchor to, and without JS every card
+             stays visible rather than becoming unreachable. -->
+        <div class="hw-filter reveal" role="group" aria-label="Filter work by type">
+          <button type="button" data-hcat="all" aria-pressed="true">All work</button>
+          <button type="button" data-hcat="in-house" aria-pressed="false">In-house</button>
+          <button type="button" data-hcat="client" aria-pressed="false">Client</button>
+          <button type="button" data-hcat="independent" aria-pressed="false">Independent</button>
+        </div>
+
+        <div class="card-grid" id="hw-grid">
+          <article class="card reveal" data-hcat="in-house">
+            <span class="card-head"><span class="card-tag">In-house &middot; B2B SaaS</span><span class="card-chip">Whole function</span></span>
             <h3>Building a marketing function for its next stage of growth</h3>
             <p>Taking ownership of the whole function and building the team, the operating model and the investment case around where the business was heading. Promoted twice in just over two years.</p>
             <a class="arrow-link" href="/projects/marketing-function-next-stage">Read the case study</a>
           </article>
-          <article class="card reveal" data-delay="1">
-            <span class="card-tag">In-house · B2B SaaS</span>
+          <article class="card reveal" data-delay="1" data-hcat="in-house">
+            <span class="card-head"><span class="card-tag">In-house · B2B SaaS</span><span class="card-chip">Built in-house</span></span>
             <h3>Building the reporting the business plans from</h3>
             <p>Years of marketing performance in one place, designed around the decisions each role has to make rather than around what the systems export.</p>
             <a class="arrow-link" href="/projects/business-intelligence">Read the case study</a>
@@ -377,26 +387,26 @@
                abstract of the six and it overlaps PERQ, and it is still
                one click away on the Work page. Keep a small-business card
                in the first row. (Persona pass, 2026-11-20.) -->
-          <article class="card reveal" data-delay="2">
-            <span class="card-tag">Client · Pressure Washing</span>
+          <article class="card reveal" data-delay="2" data-hcat="client">
+            <span class="card-head"><span class="card-tag">Client · Pressure Washing</span><span class="card-chip">Brand + print</span></span>
             <h3>A2 Exteriors</h3>
             <p>A brand built from the ground up for a small service business, carried onto the yard signs, door hangers and flyers the work actually runs on.</p>
             <a class="arrow-link" href="/projects/a2-exteriors">Read the case study</a>
           </article>
-          <article class="card reveal">
-            <span class="card-tag">Client · Credit Union</span>
+          <article class="card reveal" data-hcat="client">
+            <span class="card-head"><span class="card-tag">Client · Credit Union</span><span class="card-chip">Eight years</span></span>
             <h3>MembersFirst CT FCU</h3>
             <p>Marketing strategy for a community credit union, in partnership with an external agency. First an in-house role, now a long-term external partnership.</p>
             <a class="arrow-link" href="/projects/membersfirst-credit-union">See the work</a>
           </article>
-          <article class="card reveal" data-delay="1">
-            <span class="card-tag">Document Technology</span>
+          <article class="card reveal" data-delay="1" data-hcat="client">
+            <span class="card-head"><span class="card-tag">Client · Document Technology</span><span class="card-chip">115% pipeline</span></span>
             <h3>Scan-Optics</h3>
             <p>Building demand generation around a new direction, with opportunity creation up 115%.</p>
             <a class="arrow-link" href="/projects/scan-optics">Read the case study</a>
           </article>
-          <article class="card reveal" data-delay="2">
-            <span class="card-tag">Independent · Product</span>
+          <article class="card reveal" data-delay="2" data-hcat="independent">
+            <span class="card-head"><span class="card-tag">Independent · Product</span><span class="card-chip">Shipped end to end</span></span>
             <h3>The Log</h3>
             <p>A fitness tracker with an AI coach, designed, built, and shipped end to end. Mostly because I wanted it to exist.</p>
             <a class="arrow-link" href="/projects#the-log">Watch the teaser</a>

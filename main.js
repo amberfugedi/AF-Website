@@ -906,6 +906,30 @@
     document.body.appendChild(flag);
   }
 
+  /* ---------- Homepage work filter ----------
+     Buttons, not links: there are no per-category sections on the home
+     page to anchor to. Without JS the control never appears to do
+     anything, but every card is visible, which is the right failure.
+     Cards are hidden with the `hidden` attribute rather than a class so
+     they leave the accessibility tree as well as the layout. */
+  var hwFilter = document.querySelector(".hw-filter");
+  var hwGrid = document.getElementById("hw-grid");
+  if (hwFilter && hwGrid) {
+    var hwBtns = [].slice.call(hwFilter.querySelectorAll("button[data-hcat]"));
+    var hwCards = [].slice.call(hwGrid.querySelectorAll("[data-hcat]"));
+    hwBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-hcat");
+        hwBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        hwCards.forEach(function (card) {
+          card.hidden = cat !== "all" && card.getAttribute("data-hcat") !== cat;
+        });
+      });
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
