@@ -1,6 +1,6 @@
 # af. merchandise: brand guide
 
-Draft for Amber's approval, 2026-12-11.
+Draft for Amber's approval, 2026-12-11. Lead design: Stitch wordmark (2026-12-12).
 
 ## Architecture
 
@@ -47,9 +47,15 @@ No pairing uses more than one accent.
 
 ## The af. signature
 
-- Newsreader roman 500, lowercase, with the full stop. The same
-  letterforms as the site logo. One drawing, used everywhere; it
-  never changes typeface between products.
+- The bold ligature af. (chosen 2026-12-12): a high-contrast serif in
+  which the a and f share a stem, with a round full stop. Drawn in
+  Recraft, master at `merch/af/af-signature.svg` (single ink, true
+  holes). One drawing, used everywhere; it never changes between
+  products.
+- The site logo is still the Newsreader "af" on the aura tile. Moving
+  the site to this mark is flagged in TODO.md, not approved.
+- The f's crossbar is a hairline. On print it holds from 0.3 in tall;
+  for embroidery, 0.6 in or more, or the bar drops out.
 - Always secondary: smaller than the design, never beside it at equal
   weight.
 - Where it goes, in order of preference:

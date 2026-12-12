@@ -330,6 +330,12 @@ which is why it was the one cut. Two options, both Amber's call:
 - [ ] **Page-specific social images** for Work and the individual
       course. The shared 2400x1260 asset is strong and correctly sized,
       so this is polish, not a blocker.
+- [ ] **Site logo: consider moving to the new af. mark** (flagged
+      2026-12-12, not approved). Amber chose the bold ligature af.
+      ("B", `merch/af/af-signature.svg`) for the merch line and does not
+      want the site changed yet. If it moves: brand-mark.png, the
+      favicons, apple-touch-icon, the social images and the nav mark
+      on all 25 pages, without the full stop as now. Ask before starting.
 
 ## 4. Known issues, none blocking
 
