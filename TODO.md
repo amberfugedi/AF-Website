@@ -237,10 +237,12 @@ ignores any session without `metadata.kind = merch`.
       "Only this collection" links appear; `/merch?collection=<key>`
       links straight to one (use it in a campaign's links). Product
       pages take their title and breadcrumb from their collection.
-- [ ] Approve or rewrite the two lines I drafted: the /merch lede ("Each
-      collection is a small campaign with its own idea...") and the made
-      you look. line ("A pair of eyes on everything, and a second look
-      wherever you wear it.").
+- [x] Shop copy approved by Amber 2026-12-12: the /merch lede ("Each
+      collection is a small campaign with its own idea. Every piece is
+      printed or embroidered to order and shipped anywhere in the US.")
+      and the made you look. line ("A pair of eyes on everything, and a
+      second look wherever you wear it."). Merch speaks to anyone; do not
+      aim it at marketers only.
 - [ ] `/privacy`: say that shipping name, address, email and phone go
       to Stripe and Printify to fulfil the order.
 - [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),
