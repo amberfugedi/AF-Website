@@ -180,16 +180,44 @@
     return { lead: back(lead), rest: back(parts.join(" ")) };
   }
 
-  // Printify's views for a variant, after the lifestyle photo when there is one.
-  // The on-model shot, then the lifestyle photo, lead; plain views follow.
+  // The plain product views worth showing, in order, after the people
+  // photos: every side with a design on it, the plain front of a piece
+  // whose design is on the back, and the cap's back for its strap. Blank
+  // backs, handle-only mug sides, folded and staged shots, close-ups of
+  // the label and repeat model shots are left out. Keyed by product id,
+  // like VIEW; a product missing here, or whose labels Printify changes,
+  // shows every view.
+  var KEEP = {
+    "6b1cbfac32f8c4fad2021ece": ["right", "left"],                // two-tone mug: wordmark, af.
+    "6b1cbfa87771576db509a194": ["right"],                        // almond mug: wordmark and af.
+    "6b1cbfa5b0f79b8c1a0a2c49": ["front"],                        // cuff beanie
+    "6b1cbfa32f6c15917a061abb": ["front"],                        // wool beanie
+    "6b1cbf9232f8c4fad2021e9e": ["front"],                        // crewneck
+    "6b1cbf7032f8c4fad2021e6e": ["front", "person-3-left-sleeve"], // pastel logo tee: chest, sleeve
+    "6b1cbf5332f8c4fad2021e58": ["back", "front"],                // back of your head tee
+    "6b1cbe8bcf8c3ed42d00dd03": ["front"],                        // logo hoodie
+    "6b1cbe71fe65ec61e60faced": ["back", "front"],                // look back hoodie
+    "6b1cb6fe51a291182e00e5af": ["front"],                        // pocket mirror
+    "6b1cb6fcb0f79b8c1a0a2266": ["front"],                        // tote bag
+    "6b1cb6f932f8c4fad2021411": ["front", "left", "back"]         // cap: eyes, profile, strap
+  };
+  function camOf(im) { var m = /camera_label=([a-z0-9-]+)$/.exec(im.src); return m ? m[1] : ""; }
+
+  // Printify's views for a variant: the on-model shots, then the people
+  // photos, lead; the plain views in KEEP follow.
   function viewsFor(p, variantId, plain) {
     // The size chart image is left out: the size guide shows it as a table.
-    var v = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && !/camera_label=size-chart$/.test(im.src); });
+    var all = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && !/camera_label=size-chart$/.test(im.src); });
+    var keep = KEEP[p.id], v = all;
+    if (keep) {
+      var picked = keep.map(function (cam) { return all.find(function (im) { return camOf(im) === cam; }); }).filter(Boolean);
+      if (picked.length) v = picked;
+    }
     if (plain) return v;
     var lead = [];
     (MODEL[p.id] || []).forEach(function (cam) {
-      var k = v.findIndex(function (im) { return im.src.slice(-(cam.length + 13)) === "camera_label=" + cam; });
-      if (k !== -1) lead.push(Object.assign({}, v.splice(k, 1)[0], { lifestyle: true }));
+      var im = all.find(function (x) { return camOf(x) === cam; });
+      if (im) lead.push(Object.assign({}, im, { lifestyle: true }));
     });
     return lead.concat(photosFor(p, variantId), v);
   }
