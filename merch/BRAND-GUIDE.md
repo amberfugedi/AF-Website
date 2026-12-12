@@ -65,7 +65,13 @@ No pairing uses more than one accent.
      a and the full stop fill in. Leave it off rather than shrink it.
 - Exterior woven labels are the goal, if a provider offers them (see the
   shortlist).
-- Position varies by product. The beanie may carry no af. at all.
+- Position varies by product. The beanie carries no af. at all (decided
+  2026-12-12).
+- Mugs (decided 2026-12-12): the almond mug carries the af. small and
+  centred near the base, under the wordmark (about 0.35 in tall, 0.4 in
+  above the base). The accent mug, whose stacked wordmark fills the face,
+  carries the af. small and centred on the opposite face, so people
+  across the table see it.
 
 ## Design rules
 
