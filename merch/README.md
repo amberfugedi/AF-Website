@@ -16,21 +16,23 @@ Print files are in `artwork/v2/`, their Printify upload ids in
 
 | Product | Printify id | Blank / provider | Colours | Cost | Price | Margin |
 |---|---|---|---|---|---|---|
-| hoodie — look back | 6b1ca513f675756e7d07ac89 | Lane Seven LS19001, Monster Digital | Black, Storm | $35.87 | $70 | 49% |
-| hoodie — wordmark | 6b1ca5167ee43857f0010506 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom | $35.87 | $70 | 49% |
-| tee — eyes in the back of your head | 6b1ca1fde340341f4605eed7 | Comfort Colors 1717, Printful | Butter, Ivory, Pepper | $27.58 | $52 | 47% |
-| tee — pastel | 6b1ca20bb0f79b8c1a0a08b7 | Comfort Colors 1717, Printful | Blossom, Orchid, Chalky Mint | $27.58 | $52 | 47% |
-| crewneck — stitched | 6b1ca2349b4f81664e0cb519 | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Butter | $50.18 | $108 | 54% |
+| hoodie — look back | 6b1ca513f675756e7d07ac89 | Lane Seven LS19001, Monster Digital | Black, Storm, Navy Blue, Paprika, Mushroom | $35.87 | $70 | 49% |
+| hoodie — wordmark | 6b1ca5167ee43857f0010506 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom, White, Paprika, Navy Blue | $35.87 | $70 | 49% |
+| tee — eyes in the back of your head | 6b1ca1fde340341f4605eed7 | Comfort Colors 1717, Printful | Butter, Ivory, Bay, Khaki, Seafoam, Pepper, Brick, Espresso | $27.58 | $52 | 47% |
+| tee — pastel | 6b1ca20bb0f79b8c1a0a08b7 | Comfort Colors 1717, Printful | Blossom, Orchid, Chambray, Chalky Mint, Island Reef | $27.58 | $52 | 47% |
+| crewneck — stitched | 6b1ca2349b4f81664e0cb519 | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Terracotta, Blue Spruce, Butter, Chalky Mint, Orchid | $50.18 | $108 | 54% |
 | wool beanie | 6b1ca23ee5091360bb0d1cd6 | AS Colour 1115 (50% wool), Fulfill Engine | Asphalt, Athletic heather | $25.00 | $54 | 54% |
-| cuff beanie | 6b1ca2427ee43857f00101c9 | AS Colour 1107, Printify Choice | Army, Black, Bone, Orchid | $22.95 | $46 | 50% |
+| cuff beanie | 6b1ca2427ee43857f00101c9 | AS Colour 1107, Printify Choice | Army, Black, Camel, Bone, Orchid, Ecru, Pink | $22.95 | $46 | 50% |
 | mug — almond | 6b1ca2467ee43857f00101d0 | Traditional 11 oz, Printify Choice | Almond | $8.44 | $28 | 70% |
-| mug — accent | 6b1ca24a7771576db5097e11 | Accent 11 oz, Printify Choice | Maroon | $7.84 | $30 | 74% |
+| mug — accent | 6b1ca24a7771576db5097e11 | Accent 11 oz, Printify Choice | Maroon, Pink, Black, Light Blue | $7.84 | $30 | 74% |
 
 Hoodies moved from Comfort Colors 1567 ($46.22) to Lane Seven LS19001 on
 2026-12-12 to sell at $70 with both prints: 10 oz heavyweight fleece, not
-garment-dyed. Black has no 2XL or 3XL. Hoodie 2XL/3XL are $72/$74; other
+garment-dyed. Black has no 2XL or 3XL; Butter tee has no S. Hoodie 2XL/3XL are $72/$74; other
 garments' 2XL and 3XL cost more and are priced $4 and $8 higher. Shipping is charged
-to the customer. Margins are before Stripe fees (about 3%).
+to the customer. Colourways added 2026-12-12 (`system-v2/colourways.png`);
+Pistachio and Cardinal cuff beanies and a Light Yellow almond mug are not
+stocked at these providers. Margins are before Stripe fees (about 3%).
 
 Where the af. goes, given what the catalog offers:
 - **Stitched:** both tees carry an embroidered af. on the left sleeve; the
