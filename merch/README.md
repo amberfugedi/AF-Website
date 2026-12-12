@@ -50,9 +50,10 @@ confirms the listing, and nothing can confirm it until the Stripe
 storefront exists. Publish when the storefront is ready to receive the
 products.
 
-The 2026-12-11 drafts below (af. beanie, tee, crewneck, mug) and an
-earlier "Knit Beanie" draft are superseded and should be deleted once
-Amber agrees.
+The 2026-12-11 drafts described below (af. beanie, tee, crewneck, mug),
+the earlier "Knit Beanie" draft and a leftover cost-probe draft were
+deleted from Printify on 2026-12-12 with Amber's approval. The sections
+below describe the 2026-12-11 line and are kept as history.
 
 ## Creative direction
 
