@@ -188,14 +188,52 @@ ignores any session without `metadata.kind = merch`.
       the products cannot be edited (API or dashboard). Decide how to
       confirm: by hand per product, or let the site do it (each listing's
       address would be `/merch/<slug>`).
-- [ ] **Product names** — proposed customer-facing names are waiting on
-      Amber's review (wordmark hoodie, look back hoodie, embroidered
-      crewneck, pastel tee, back of your head tee, embroidered cap, tote
-      bag, two-tone mug, almond mug, cuff beanie, wool beanie, pocket
-      mirror). Renaming changes the product's `/merch/<slug>` address.
-- [ ] **Description fixes** approved but blocked by the lock: pastel
-      tee says three colorways (five are on sale: add chambray and
-      island reef), and "coloured" → "colored" on the two-tone mug.
+- [x] Cap, tote and mirror were never locked: renamed and described
+      2026-12-12 (cap → "embroidered eyes cap", tote → "eyes tote bag",
+      tote and mirror now say "printed"). Their addresses moved to
+      `/merch/embroidered-eyes-cap` and `/merch/eyes-tote-bag`.
+- [ ] **Locked nine: names and descriptions approved, apply once
+      unlocked.** Every description now says how each mark is made
+      (Printify decoration method: dtg/dye-sublimation = printed,
+      embroidery = embroidered). Titles keep the "made you look." prefix.
+  - 6b1ca5167ee43857f0010506 → **logo hoodie**: "The made you look.
+    wordmark printed across the chest, with eyes for the o's in look.
+    Lane Seven heavyweight hoodie, 10 oz (340 gsm) three-end fleece with
+    a combed cotton face, relaxed fit. A small printed af. sits on the
+    back, just below the hood."
+  - 6b1ca513f675756e7d07ac89 → **look back hoodie**: "A pair of eyes
+    printed across the back, so the people behind you are the ones
+    looking. Lane Seven heavyweight hoodie, 10 oz (340 gsm) three-end
+    fleece with a combed cotton face, relaxed fit. A small printed af.
+    on the chest." (drops "Cream print": mushroom gets dark ink)
+  - 6b1ca2349b4f81664e0cb519 → **embroidered logo crewneck**: "The made
+    you look. wordmark embroidered across the chest, with eyes for the
+    o's in look. Comfort Colors 1566 garment-dyed heavyweight crewneck,
+    ring-spun cotton fleece, relaxed fit. A small printed af. sits under
+    the back collar."
+  - 6b1ca20bb0f79b8c1a0a08b7 → **pastel logo tee**: "The made you look.
+    wordmark printed small on the chest, with eyes for the o's in look.
+    Comfort Colors 1717 garment-dyed heavyweight tee, 6.1 oz ring-spun
+    cotton, relaxed fit. Five colorways, each with its own ink: blossom
+    with burgundy, orchid and chambray with washed black, chalky mint
+    and island reef with olive. An af. is embroidered on the left
+    sleeve to match."
+  - 6b1ca1fde340341f4605eed7 → **back of your head tee**: "A small pair
+    of eyes printed under the back collar, for everyone standing behind
+    you. Comfort Colors 1717 garment-dyed heavyweight tee, 6.1 oz
+    ring-spun cotton, relaxed fit. An af. is embroidered on the left
+    sleeve."
+  - 6b1ca24a7771576db5097e11 → **two-tone mug**: "made you look. printed
+    large on a white ceramic mug with a colored inside and handle:
+    maroon, black, pink or light blue. A small af. faces the other way,
+    toward whoever is across the table. 11 oz."
+  - 6b1ca2467ee43857f00101d0 → **almond mug**: "The made you look.
+    wordmark printed in burgundy on a glossy almond ceramic mug, with a
+    small af. near the base. 11 oz. Dishwasher and microwave safe."
+  - Cuff beanie and wool beanie: names and descriptions already right
+    (both say embroidered).
+  - Each description ends with "From the made you look. collection by
+    af." as now; the site strips it.
 - [ ] Mirror and both beanies have only flat Printify drawings, no
       product photos. Add real photos or mockups, or hide them.
 
@@ -204,9 +242,6 @@ ignores any session without `metadata.kind = merch`.
       merch terms to `/terms`.
 - [ ] `/privacy`: say that shipping name, address, email and phone go
       to Stripe and Printify to fulfil the order.
-- [ ] Pastel tee: the Printify description names three colourways
-      (blossom, orchid, chalky mint) but five are enabled (also Island
-      Reef and Chambray). Fix one or the other in Printify.
 - [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),
       drop the robots noindex in `merch.html`, add
       `/merch` to the nav Shop menu and footer Shop column on every page, and to `sitemap.xml`.
