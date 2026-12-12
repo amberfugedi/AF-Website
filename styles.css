@@ -10311,6 +10311,7 @@ footer p,
 .shop-placed-panel p { margin: 0; }
 .shop-placed-panel p + p { margin-top: 14px; }
 
+.shop-collection-lede { max-width: 52ch; margin-bottom: 0; }
 .shop-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2.4vw, 38px); margin-top: clamp(34px, 4vw, 62px);

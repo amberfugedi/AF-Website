@@ -1,5 +1,5 @@
-/* Shop collection pages, /shop/<collection>. The page names its
-   collection in <body data-collection>, which is a Printify tag.
+/* Merch, /merch. Every visible product in the Printify shop is listed.
+   A page can narrow that to one Printify tag with <body data-collection>.
    The catalog comes live from /api/shop/catalog (Printify behind a
    Netlify Function), the bag lives in localStorage, and checkout hands
    the bag to /api/shop/checkout, which re-prices it and opens Stripe.

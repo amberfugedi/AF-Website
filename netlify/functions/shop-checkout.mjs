@@ -28,9 +28,9 @@ export default async (req) => {
     return json({ error: `Your bag needs between 1 and ${MAX_LINES} items.` }, 400);
   }
 
-  // Stripe sends the buyer back to the collection they bought from. Only
-  // a /shop/<slug> path is accepted, so this cannot become an open redirect.
-  page = /^\/shop\/[a-z0-9-]{1,60}$/.test(page || '') ? page : '/shop/made-you-look';
+  // Stripe sends the buyer back to the page they bought from. Only /merch
+  // and /merch/<slug> are accepted, so this cannot become an open redirect.
+  page = /^\/merch(\/[a-z0-9-]{1,60})?$/.test(page || '') ? page : '/merch';
 
   const livemode = (process.env.SHOP_MODE || 'test') === 'live';
   const lines = [];
