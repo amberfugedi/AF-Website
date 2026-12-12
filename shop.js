@@ -29,18 +29,19 @@
   // on, in the thread or ink each color is made with. Every color in
   // `colors` has two, a woman and a man of different races:
   // `<file>-<color-slug>-<w|m>.webp` (Navy Blue → navy-blue), shown in
-  // `order`; the second is the card's hover photo. No colors means one
+  // `order`; the second is the card's hover photo. `order` is set so the
+  // grid's lead photos mix gender and race without leaning on any one. No colors means one
   // pair for every color, `<file>-<w|m>.webp`. Keyed by product id, like VIEW.
   var PHOTO = {
     "6b1cbe8bcf8c3ed42d00dd03": { file: "logo-hoodie", order: ["m", "w"], colors: ["White", "Heather Grey", "Paprika", "Mushroom", "Navy Blue"] },
-    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", order: ["w", "m"], colors: ["Mushroom", "Paprika", "Black", "Storm", "Navy Blue"] },
+    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", order: ["m", "w"], colors: ["Mushroom", "Paprika", "Black", "Storm", "Navy Blue"] },
     "6b1cbf9232f8c4fad2021e9e": { file: "embroidered-logo-crewneck", order: ["w", "m"], colors: ["Blue Spruce", "Terracotta", "Butter", "Pepper", "Chalky Mint", "Orchid", "Crimson"] },
-    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", order: ["m", "w"], colors: ["Black", "Maroon", "Light Blue", "Pink"] },
+    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", order: ["w", "m"], colors: ["Black", "Maroon", "Light Blue", "Pink"] },
     "6b1cbfa87771576db509a194": { file: "almond-mug", order: ["w", "m"], colors: ["Almond"] },
     "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", order: ["m", "w"], colors: ["Army", "Black", "Ecru", "Bone", "Camel", "Orchid", "Pink"] },
-    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", order: ["w", "m"], colors: ["Athletic Heather", "Asphalt Heather"] },
+    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", order: ["m", "w"], colors: ["Athletic Heather", "Asphalt Heather"] },
     "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", order: ["w", "m"], colors: ["White", "Stone", "Khaki", "Spruce", "Light Blue", "Navy", "Black", "Pink", "Cranberry"] },
-    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["m", "w"] }
+    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["w", "m"] }
   };
 
   // On-model photos for the pieces with no photo set above: Printify
@@ -48,9 +49,9 @@
   // whichever color is chosen, a woman and a man. The camera label names
   // the shot. Keyed by product id, like VIEW.
   var MODEL = {
-    "6b1cbf7032f8c4fad2021e6e": ["person-4-front", "person-5-context"], // pastel logo tee
-    "6b1cbf5332f8c4fad2021e58": ["person-3-back", "person-4-back"],     // back of your head tee
-    "6b1cb6fcb0f79b8c1a0a2266": ["person-3-front", "person-front"]      // tote bag
+    "6b1cbf7032f8c4fad2021e6e": ["person-5-context", "person-4-front"], // pastel logo tee
+    "6b1cbf5332f8c4fad2021e58": ["person-3-back", "person-1-back"],     // back of your head tee
+    "6b1cb6fcb0f79b8c1a0a2266": ["person-3-front", "person-2-front"]      // tote bag
   };
   // Size guides: garment measurements laid flat, in inches, from the
   // print providers' charts. Every garment here is unisex. Keyed by
