@@ -10321,13 +10321,19 @@ footer p,
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--bg-raised); border: 1px solid var(--line); border-radius: 24px;
 }
-.shop-img { aspect-ratio: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
-.shop-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-img { aspect-ratio: 1; background: var(--bg-raised); border-bottom: 1px solid var(--line); }
+/* contain, not cover: Printify mockups come framed differently per
+   product, and cover cut the mug wordmarks and beanie tops off. */
+.shop-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 6%; box-sizing: border-box; }
 .shop-card-body { display: flex; flex-direction: column; flex: 1; padding: 26px; }
 .shop-card-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
 .shop-card h3 { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.3; font-weight: 600; margin: 0; }
 .shop-price { margin: 0; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .shop-desc { margin: 10px 0 0; font-size: var(--fs-small); line-height: 1.55; color: var(--body); }
+.shop-details { margin-top: 10px; font-size: var(--fs-small); line-height: 1.55; color: var(--body); }
+.shop-details summary { cursor: pointer; font-weight: 600; color: var(--coral-deep); width: fit-content; padding: 4px 0; }
+.shop-details summary:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; }
+.shop-details p { margin: 6px 0 0; }
 
 .shop-form { display: flex; flex-direction: column; gap: 16px; margin-top: auto; padding-top: 22px; }
 .shop-form .btn { align-self: flex-start; }

@@ -28,6 +28,22 @@
     return n;
   }
 
+  // The Printify descriptions run design, then garment spec, then "From
+  // the made you look. collection by af." The card shows the design part;
+  // the spec goes under Details; the collection line is the page heading
+  // already. "made you look." and "af." end in a full stop, so they are
+  // protected before splitting into sentences.
+  function splitCopy(text) {
+    var t = (text || "").replace(/\s*From the made you look\. collection by af\.?\s*$/i, "").trim();
+    var safe = t.replace(/made you look\./g, "MYL\u0001").replace(/\baf\./g, "AF\u0001");
+    // Split only where a full stop is followed by a space, so "6.1 oz" holds.
+    var parts = safe.split(/(?<=[.!?])\s+/);
+    var lead = "";
+    while (parts.length && lead.length < 50) lead += (lead ? " " : "") + parts.shift();
+    function back(s) { return s.replace(/MYL\u0001/g, "made you look.").replace(/AF\u0001/g, "af.").trim(); }
+    return { lead: back(lead), rest: back(parts.join(" ")) };
+  }
+
   // ---- bag --------------------------------------------------------------
   function readBag() {
     try { return JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch (e) { return []; }
@@ -38,7 +54,19 @@
   }
 
   // ---- product cards ----------------------------------------------------
+  // Printify's default view is not always the best one. For these, use
+  // the Nth view of the chosen colour instead (0 = first). The mugs'
+  // default angle cuts the wordmark off at the edge.
+  var VIEW = {
+    "6b1ca24a7771576db5097e11": 1, // mug — accent: handle right, full wordmark
+    "6b1ca2467ee43857f00101d0": 3  // mug — almond: wordmark and af. both showing
+  };
+
   function imageFor(p, variantId) {
+    if (VIEW[p.id] != null) {
+      var views = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1; });
+      if (views[VIEW[p.id]]) return views[VIEW[p.id]];
+    }
     var hit = null;
     p.images.forEach(function (im) {
       if (im.variants.indexOf(variantId) === -1) return;
@@ -80,14 +108,18 @@
     var price = el("p", { class: "shop-price" });
     head.appendChild(price);
     body.appendChild(head);
-    body.appendChild(el("p", { class: "shop-desc" }, p.description));
+    var copy = splitCopy(p.description);
+    body.appendChild(el("p", { class: "shop-desc" }, copy.lead));
+    if (copy.rest) {
+      var det = el("details", { class: "shop-details" });
+      det.appendChild(el("summary", null, "Details"));
+      det.appendChild(el("p", null, copy.rest));
+      body.appendChild(det);
+    }
 
     var form = el("form", { class: "shop-form", "aria-labelledby": titleId });
     p.options.forEach(function (o, i) {
-      if (o.values.length === 1) {
-        form.appendChild(el("p", { class: "shop-fixed" }, o.name + ": " + o.values[0].title));
-        return;
-      }
+      if (o.values.length === 1) return; // shown together below
       if (o.type === "color") {
         var fs = el("fieldset", { class: "shop-swatches" });
         var lg = el("legend");
@@ -127,6 +159,11 @@
         form.appendChild(wrap);
       }
     });
+
+    // Options with one value are facts, not choices: one quiet line.
+    var fixed = p.options.filter(function (o) { return o.values.length === 1; })
+      .map(function (o) { return o.values[0].title; });
+    if (fixed.length) form.insertBefore(el("p", { class: "shop-fixed" }, fixed.join(" · ")), form.firstChild);
 
     var add = el("button", { class: "btn btn-primary", type: "submit" }, "Add to bag");
     var msg = el("p", { class: "shop-added", "aria-live": "polite" });
