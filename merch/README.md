@@ -16,8 +16,8 @@ Print files are in `artwork/v2/`, their Printify upload ids in
 
 | Product | Printify id | Blank / provider | Colours | Cost | Price | Margin |
 |---|---|---|---|---|---|---|
-| hoodie — look back | 6b1ca1c1b0f79b8c1a0a0865 | Comfort Colors 1567, Monster Digital | Pepper, Crimson | $46.22 | $110 | 58% |
-| hoodie — wordmark | 6b1ca1edf675756e7d07a907 | Comfort Colors 1567, Monster Digital | Seafoam, Grey | $46.22 | $104 | 56% |
+| hoodie — look back | 6b1ca513f675756e7d07ac89 | Lane Seven LS19001, Monster Digital | Black, Storm | $35.87 | $70 | 49% |
+| hoodie — wordmark | 6b1ca5167ee43857f0010506 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom | $35.87 | $70 | 49% |
 | tee — eyes in the back of your head | 6b1ca1fde340341f4605eed7 | Comfort Colors 1717, Printful | Butter, Ivory, Pepper | $27.58 | $52 | 47% |
 | tee — pastel | 6b1ca20bb0f79b8c1a0a08b7 | Comfort Colors 1717, Printful | Blossom, Orchid, Chalky Mint | $27.58 | $52 | 47% |
 | crewneck — stitched | 6b1ca2349b4f81664e0cb519 | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Butter | $50.18 | $108 | 54% |
@@ -26,15 +26,18 @@ Print files are in `artwork/v2/`, their Printify upload ids in
 | mug — almond | 6b1ca2467ee43857f00101d0 | Traditional 11 oz, Printify Choice | Almond | $8.44 | $28 | 70% |
 | mug — accent | 6b1ca24a7771576db5097e11 | Accent 11 oz, Printify Choice | Maroon | $7.84 | $30 | 74% |
 
-2XL and 3XL cost more and are priced $4 and $8 higher. Shipping is charged
+Hoodies moved from Comfort Colors 1567 ($46.22) to Lane Seven LS19001 on
+2026-12-12 to sell at $70 with both prints: 10 oz heavyweight fleece, not
+garment-dyed. Black has no 2XL or 3XL. Hoodie 2XL/3XL are $72/$74; other
+garments' 2XL and 3XL cost more and are priced $4 and $8 higher. Shipping is charged
 to the customer. Margins are before Stripe fees (about 3%).
 
 Where the af. goes, given what the catalog offers:
 - **Stitched:** both tees carry an embroidered af. on the left sleeve; the
   crewneck's wordmark is embroidered; both beanies are embroidered (clean,
   no af.).
-- **Printed:** hoodie chest (look back), under the back collar (wordmark
-  hoodie, crewneck), mug faces.
+- **Printed:** hoodie chest (look back), on the back below the hood (wordmark
+  hoodie), under the back collar (crewneck), mug faces.
 - **Labels:** no Comfort Colors blank on Printify takes a custom neck label,
   and no Printify provider sews in woven labels at all. A sewn-in af. label
   needs a different supplier (see "Decisions waiting on Amber").
