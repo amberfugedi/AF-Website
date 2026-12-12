@@ -114,17 +114,20 @@
   }
 
   // The Printify descriptions run design, then garment spec, then "From
-  // the made you look. collection by af." The design part leads; the spec
-  // goes under Details; the collection line repeats the page heading.
-  // "made you look." and "af." end in a full stop, so they are protected
-  // before splitting, and only a stop followed by a space splits ("6.1 oz").
+  // the <collection> collection by af." The design part leads; the spec
+  // goes under Details; the collection line repeats the breadcrumb.
+  // Collection names and "af." can end in a full stop, so they are
+  // protected before splitting, and only a stop followed by a space
+  // splits ("6.1 oz").
   function splitCopy(text) {
-    var t = (text || "").replace(/\s*From the made you look\. collection by af\.?\s*$/i, "").trim();
-    var safe = t.replace(/made you look\./g, "MYL\u0001").replace(/\baf\./g, "AF\u0001");
+    var t = (text || "").replace(/\s*From the .{1,40}? collection by af\.?\s*$/i, "").trim();
+    var names = COLLECTIONS.map(function (c) { return c.name; }).concat(["af."]);
+    var safe = t;
+    names.forEach(function (nm, i) { safe = safe.split(nm).join("\u0001" + i + "\u0002"); });
     var parts = safe.split(/(?<=[.!?])\s+/);
     var lead = "";
     while (parts.length && lead.length < 50) lead += (lead ? " " : "") + parts.shift();
-    function back(s) { return s.replace(/MYL\u0001/g, "made you look.").replace(/AF\u0001/g, "af.").trim(); }
+    function back(s) { return s.replace(/\u0001(\d+)\u0002/g, function (m, i) { return names[i]; }).trim(); }
     return { lead: back(lead), rest: back(parts.join(" ")) };
   }
 
@@ -189,12 +192,15 @@
 
   // ---- collections ----------------------------------------------------------
   // A collection is a Printify tag. To add one: tag its products in
-  // Printify, then add a line here. Order here is the order on /merch.
-  // Products with no listed tag fall into "More pieces" at the end.
+  // Printify, then add a line here with its name and one-line idea. Order
+  // here is the order on /merch. Each collection gets its own heading and
+  // line on the grid; the page header speaks for the whole shop. Products
+  // with no listed tag fall into "More pieces" at the end.
   var COLLECTIONS = [
-    { key: "made-you-look", name: "made you look.", tag: "made you look." }
+    { key: "made-you-look", name: "made you look.", tag: "made you look.",
+      blurb: "A pair of eyes on everything, and a second look wherever you wear it." }
   ];
-  var OTHER = { key: "more", name: "More pieces", tag: null };
+  var OTHER = { key: "more", name: "More pieces", tag: null, blurb: "" };
   function collectionOf(p) {
     var tags = (p.tags || []).map(function (t) { return t.toLowerCase(); });
     for (var i = 0; i < COLLECTIONS.length; i++) {
@@ -303,17 +309,20 @@
 
     if (count) count.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
     grid.textContent = "";
-    // Grouped under collection headings when showing every collection in
-    // featured order and there is more than one; otherwise one flat grid.
-    if (!col && !sort && cols.length > 1) {
+    // Featured order groups the pieces under their collection's heading and
+    // line, one collection or several; a price sort is one flat grid.
+    if (!sort) {
       grid.classList.add("is-grouped");
       var n = 0;
       cols.forEach(function (c) {
         var items = list.filter(function (p) { return collectionOf(p).key === c.key; });
         if (!items.length) return;
         var head = el("div", { class: "shop-group-head" });
-        head.appendChild(el("h2", { class: "shop-group-title" }, c.name));
-        head.appendChild(el("a", { class: "arrow-link", href: "/merch?collection=" + c.key }, "Only this collection"));
+        var txt = el("div", { class: "shop-group-text" });
+        txt.appendChild(el("h2", { class: "shop-group-title" }, c.name));
+        if (c.blurb) txt.appendChild(el("p", { class: "shop-group-blurb" }, c.blurb));
+        head.appendChild(txt);
+        if (cols.length > 1 && !col) head.appendChild(el("a", { class: "arrow-link", href: "/merch?collection=" + c.key }, "Only this collection"));
         grid.appendChild(head);
         items.forEach(function (p) { grid.appendChild(gridCard(p, n++)); });
       });
@@ -346,7 +355,8 @@
       return;
     }
 
-    document.title = p.name + " · made you look. by af.";
+    var pc = collectionOf(p);
+    document.title = p.name + " · " + (pc.tag ? pc.name + " by af." : "Merch by af.");
     var nameEl = $("[data-product-name]");
     nameEl.textContent = "";
     // The page-top emphasis: the last word of the name sits on a tab.
@@ -355,7 +365,7 @@
     if (words.length) nameEl.appendChild(document.createTextNode(words.join(" ") + " "));
     nameEl.appendChild(el("span", { class: "tab-em tab-butter" }, last));
     $("[data-crumb-name]").textContent = p.name;
-    var pc = collectionOf(p), crumbCol = $("[data-crumb-collection]");
+    var crumbCol = $("[data-crumb-collection]");
     if (crumbCol && pc.tag) {
       crumbCol.href = "/merch?collection=" + pc.key;
       crumbCol.textContent = pc.name;

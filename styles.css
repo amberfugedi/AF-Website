@@ -10342,6 +10342,7 @@ footer p,
 }
 .shop-grid.is-grouped .shop-group-head:not(:first-child) { margin-top: clamp(20px, 3vw, 40px); }
 .shop-group-title { margin: 0; }
+.shop-group-blurb { margin: 6px 0 0; color: var(--body); max-width: 60ch; }
 .shop-filter select {
   font: inherit; font-weight: 400; color: var(--ink);
   background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px;

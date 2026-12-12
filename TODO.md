@@ -230,10 +230,17 @@ ignores any session without `metadata.kind = merch`.
       that exception. The "How it ships" sections are gone.
 - [ ] Add the merch sale terms to `/terms` (final sale, the damaged or
       misprinted exception, US shipping only).
-- [ ] Collections: a collection is a Printify tag plus one line in
-      `COLLECTIONS` in `shop.js`. With two or more, /merch groups by
-      collection and shows a Collection filter; `/merch?collection=<key>`
-      links straight to one.
+- [x] Collections: a collection is a Printify tag plus one line in
+      `COLLECTIONS` in `shop.js` (key, name, tag, one-line idea). The
+      /merch header speaks for the whole shop; each collection gets its
+      own heading and line. With two or more, a Collection filter and
+      "Only this collection" links appear; `/merch?collection=<key>`
+      links straight to one (use it in a campaign's links). Product
+      pages take their title and breadcrumb from their collection.
+- [ ] Approve or rewrite the two lines I drafted: the /merch lede ("Each
+      collection is a small campaign with its own idea...") and the made
+      you look. line ("A pair of eyes on everything, and a second look
+      wherever you wear it.").
 - [ ] `/privacy`: say that shipping name, address, email and phone go
       to Stripe and Printify to fulfil the order.
 - [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),
