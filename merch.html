@@ -95,9 +95,14 @@
       <div class="wrap">
         <div class="shop-toolbar" data-shop-toolbar hidden>
           <p class="shop-count" data-shop-count aria-live="polite"></p>
+          <span class="shop-filters">
+          <label class="shop-filter" hidden>Collection
+            <select data-shop-collection><option value="">All</option></select>
+          </label>
           <label class="shop-filter">Type
             <select data-shop-type><option value="">All</option></select>
           </label>
+          </span>
           <label class="shop-filter shop-filter-sort">Sort by
             <select data-shop-sort>
               <option value="">Featured</option>
@@ -113,16 +118,6 @@
       </div>
     </section>
 
-    <section class="shop-ships" aria-labelledby="ships-title">
-      <div class="wrap">
-        <h2 class="section-title reveal" id="ships-title">How it <span class="tab-em tab-blush">ships</span></h2>
-        <ul class="shop-facts reveal">
-          <li><h3>Printed to order</h3><p>Nothing sits in a warehouse. Your piece is printed or embroidered when you order it, by a print partner in the US, through Printify.</p></li>
-          <li><h3>One shipping price</h3><p>A single flat rate per order to any US address, however many pieces are in the bag. Most orders arrive in one to two weeks.</p></li>
-          <li><h3>If something is wrong</h3><p>{{ADJUST: returns and replacements policy for merch, once decided.}} Email <a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a> with your order and a photo.</p></li>
-        </ul>
-      </div>
-    </section>
     <a class="shop-bag-pin" href="/merch/bag">Bag<span data-bag-count></span></a>
   </main>
 

@@ -151,6 +151,27 @@
   }
   function colorOption(p) { return p.options.find(function (o) { return o.type === "color"; }); }
 
+  // ---- collections ----------------------------------------------------------
+  // A collection is a Printify tag. To add one: tag its products in
+  // Printify, then add a line here. Order here is the order on /merch.
+  // Products with no listed tag fall into "More pieces" at the end.
+  var COLLECTIONS = [
+    { key: "made-you-look", name: "made you look.", tag: "made you look." }
+  ];
+  var OTHER = { key: "more", name: "More pieces", tag: null };
+  function collectionOf(p) {
+    var tags = (p.tags || []).map(function (t) { return t.toLowerCase(); });
+    for (var i = 0; i < COLLECTIONS.length; i++) {
+      if (tags.indexOf(COLLECTIONS[i].tag.toLowerCase()) !== -1) return COLLECTIONS[i];
+    }
+    return OTHER;
+  }
+  function collectionsPresent() {
+    var seen = {};
+    catalog.products.forEach(function (p) { seen[collectionOf(p).key] = true; });
+    return COLLECTIONS.concat([OTHER]).filter(function (c) { return seen[c.key]; });
+  }
+
   // ---- grid: /merch ---------------------------------------------------------
   // Name, price and colour count under a full-bleed square photo. The
   // description lives on the product page.
@@ -198,8 +219,9 @@
 
   function renderGrid() {
     var grid = $("[data-shop-grid]");
-    var typeSel = $("[data-shop-type]"), sortSel = $("[data-shop-sort]"), count = $("[data-shop-count]");
+    var colSel = $("[data-shop-collection]"), typeSel = $("[data-shop-type]"), sortSel = $("[data-shop-sort]"), count = $("[data-shop-count]");
     var params = new URLSearchParams(location.search);
+    var cols = collectionsPresent();
 
     if (typeSel && typeSel.options.length < 2) {
       var present = {};
@@ -207,6 +229,13 @@
       TYPES.forEach(function (t) {
         if (present[t.key]) typeSel.appendChild(el("option", { value: t.key }, t.label));
       });
+      // The collection menu appears once there is more than one to choose.
+      if (colSel) {
+        cols.forEach(function (c) { colSel.appendChild(el("option", { value: c.key }, c.name)); });
+        colSel.closest("label").hidden = cols.length < 2;
+        if (cols.some(function (c) { return c.key === params.get("collection"); })) colSel.value = params.get("collection");
+        colSel.addEventListener("change", renderGrid);
+      }
       if (params.get("type") && present[params.get("type")]) typeSel.value = params.get("type");
       if (sortSel && /^(price-asc|price-desc)$/.test(params.get("sort") || "")) sortSel.value = params.get("sort");
       typeSel.addEventListener("change", renderGrid);
@@ -214,13 +243,13 @@
       $("[data-shop-toolbar]").hidden = false;
     }
 
-    var type = typeSel ? typeSel.value : "", sort = sortSel ? sortSel.value : "";
+    var col = colSel ? colSel.value : "", type = typeSel ? typeSel.value : "", sort = sortSel ? sortSel.value : "";
     // Featured: apparel first, then in the menu order above.
     var rank = {};
     TYPES.forEach(function (t, i) { rank[t.key] = i; });
     var list = catalog.products
       .map(function (p, i) { return { p: p, i: i }; })
-      .filter(function (x) { return !type || typeOf(x.p) === type; })
+      .filter(function (x) { return (!col || collectionOf(x.p).key === col) && (!type || typeOf(x.p) === type); })
       .sort(function (a, b) { return rank[typeOf(a.p)] - rank[typeOf(b.p)] || a.i - b.i; })
       .map(function (x) { return x.p; });
     if (sort === "price-asc") list = list.slice().sort(function (a, b) { return minPrice(a) - minPrice(b); });
@@ -229,6 +258,7 @@
     // Keep the choice in the address so a filtered view can be shared.
     if (typeSel) {
       var q = new URLSearchParams();
+      if (col) q.set("collection", col);
       if (type) q.set("type", type);
       if (sort) q.set("sort", sort);
       var qs = q.toString();
@@ -237,7 +267,24 @@
 
     if (count) count.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
     grid.textContent = "";
-    list.forEach(function (p, i) { grid.appendChild(gridCard(p, i)); });
+    // Grouped under collection headings when showing every collection in
+    // featured order and there is more than one; otherwise one flat grid.
+    if (!col && !sort && cols.length > 1) {
+      grid.classList.add("is-grouped");
+      var n = 0;
+      cols.forEach(function (c) {
+        var items = list.filter(function (p) { return collectionOf(p).key === c.key; });
+        if (!items.length) return;
+        var head = el("div", { class: "shop-group-head" });
+        head.appendChild(el("h2", { class: "shop-group-title" }, c.name));
+        head.appendChild(el("a", { class: "arrow-link", href: "/merch?collection=" + c.key }, "Only this collection"));
+        grid.appendChild(head);
+        items.forEach(function (p) { grid.appendChild(gridCard(p, n++)); });
+      });
+    } else {
+      grid.classList.remove("is-grouped");
+      list.forEach(function (p, i) { grid.appendChild(gridCard(p, i)); });
+    }
   }
 
   // ---- product: /merch/<slug> ----------------------------------------------
@@ -272,6 +319,12 @@
     if (words.length) nameEl.appendChild(document.createTextNode(words.join(" ") + " "));
     nameEl.appendChild(el("span", { class: "tab-em tab-butter" }, last));
     $("[data-crumb-name]").textContent = p.name;
+    var pc = collectionOf(p), crumbCol = $("[data-crumb-collection]");
+    if (crumbCol && pc.tag) {
+      crumbCol.href = "/merch?collection=" + pc.key;
+      crumbCol.textContent = pc.name;
+      crumbCol.parentNode.hidden = false;
+    }
 
     var start = defaultVariant(p);
     var chosen = {};
@@ -441,11 +494,15 @@
     root.hidden = false;
     sync();
 
-    // Three more pieces, starting after this one, so every page shows a
-    // different set.
-    var others = catalog.products.filter(function (x) { return x.id !== p.id; });
-    var at = catalog.products.indexOf(p);
-    var pick = others.slice(at).concat(others.slice(0, at)).slice(0, 3);
+    // Three more pieces from the same collection, starting after this one
+    // so every page shows a different set; topped up from the rest.
+    var same = catalog.products.filter(function (x) { return collectionOf(x).key === pc.key; });
+    var at = same.indexOf(p);
+    var ring = same.slice(at + 1).concat(same.slice(0, at));
+    var rest = catalog.products.filter(function (x) { return collectionOf(x).key !== pc.key; });
+    var pick = ring.concat(rest).slice(0, 3);
+    var moreName = $("[data-more-name]");
+    if (moreName) moreName.textContent = pc.tag ? pc.name : "the shop";
     if (pick.length) {
       var more = $("[data-more-grid]");
       pick.forEach(function (x, i) { more.appendChild(gridCard(x, 3 + i)); });
@@ -514,6 +571,8 @@
     $("[data-bag-totals]").hidden = !has || !loaded;
     $("[data-bag-actions]").hidden = !has || !loaded;
     $("[data-bag-note]").hidden = !has;
+    var pol = $("[data-bag-policy]");
+    if (pol) pol.hidden = !has;
     if (loaded) {
       $("[data-bag-subtotal]").textContent = money(subtotal);
       $("[data-bag-shipping]").textContent = money(catalog.shipping);

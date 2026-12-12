@@ -66,6 +66,10 @@ export default async (req) => {
     // Codes are created in Stripe (Product catalog → Coupons → Promotion
     // codes); Checkout shows the field.
     allow_promotion_codes: 'true',
+    // Shown above the Pay button: the policy is agreed where money changes hands.
+    custom_text: {
+      submit: { message: 'All sales are final. Every piece is made to order, so there are no returns, exchanges or refunds. Damaged or misprinted pieces are replaced: email amberfugedi@gmail.com within 30 days of delivery.' },
+    },
     success_url: `${SITE}${page}?order=placed`,
     cancel_url: `${SITE}${page}`,
     billing_address_collection: 'auto',

@@ -206,9 +206,17 @@ ignores any session without `metadata.kind = merch`.
       of the product. Replace those three with real photos when samples
       arrive.
 
-- [ ] Returns / replacements policy for merch, then replace the
-      `{{ADJUST}}` in `merch.html` ("If something is wrong") and add
-      merch terms to `/terms`.
+- [x] Policy decided 2026-12-12: all sales final, no returns or refunds.
+      Shown on the bag page, the product pages and above Stripe's Pay
+      button. Damaged or misprinted pieces are replaced if reported
+      within 30 days of delivery (Printify's own claim window); confirm
+      that exception. The "How it ships" sections are gone.
+- [ ] Add the merch sale terms to `/terms` (final sale, the damaged or
+      misprinted exception, US shipping only).
+- [ ] Collections: a collection is a Printify tag plus one line in
+      `COLLECTIONS` in `shop.js`. With two or more, /merch groups by
+      collection and shows a Collection filter; `/merch?collection=<key>`
+      links straight to one.
 - [ ] `/privacy`: say that shipping name, address, email and phone go
       to Stripe and Printify to fulfil the order.
 - [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),

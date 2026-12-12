@@ -86,7 +86,7 @@
     <header class="page-head shop-pdp-head">
       <div class="wrap">
         <p class="shop-badge" data-shop-badge hidden>Preview · not public</p>
-        <nav class="shop-crumbs" aria-label="Breadcrumb"><a href="/merch">Merch</a><span aria-hidden="true"> / </span><span data-crumb-name aria-current="page">…</span></nav>
+        <nav class="shop-crumbs" aria-label="Breadcrumb"><a href="/merch">Merch</a><span aria-hidden="true"> / </span><span hidden><a data-crumb-collection href="/merch"></a><span aria-hidden="true"> / </span></span><span data-crumb-name aria-current="page">…</span></nav>
         <div class="shop-pdp">
           <div class="shop-gallery" data-gallery>
             <div class="shop-main-img"><img data-main-img alt="" width="1000" height="1000"></div>
@@ -111,6 +111,7 @@
               <ul class="shop-pdp-facts">
                 <li>Made to order by a US print partner, through Printify.</li>
                 <li>One flat shipping price per order, anywhere in the US.</li>
+                <li>All sales are final: no returns or refunds. Damaged or misprinted pieces are replaced.</li>
               </ul>
             </div>
             <noscript><p class="shop-status">The shop needs JavaScript. To order without it, email <a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a>.</p></noscript>
@@ -121,7 +122,7 @@
 
     <section class="shop-more" aria-labelledby="more-title" data-more hidden>
       <div class="wrap">
-        <h2 class="section-title" id="more-title">More from <span class="tab-em tab-blush">made you look.</span></h2>
+        <h2 class="section-title" id="more-title">More from <span class="tab-em tab-blush" data-more-name>made you look.</span></h2>
         <div class="shop-grid" data-more-grid></div>
         <p class="shop-more-all"><a class="arrow-link" href="/merch">See everything</a></p>
       </div>
