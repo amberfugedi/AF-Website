@@ -95,22 +95,23 @@ def write(name, W, H, items, ink):
 
 i = DPI  # one inch
 
-# Hoodie, Comfort Colors 1567 (blueprint 1298, Monster Digital). Canvas at L:
-# front 4200x3000, back 4200x5100 (14 x 17 in).
+# Hoodie, Lane Seven LS19001 (blueprint 2001, Monster Digital), chosen
+# 2026-12-12 over Comfort Colors 1567 to sell at $70. Canvas at L: front
+# 4200x2799, back 4200x4800 (14 x 16 in).
+FW, FH, BW, BH = 4200, 2799, 4200, 4800
 # "Look back": eyes 10 in wide across the upper back, wordmark 5.5 in under.
 eyes_h = EYES.height * 10 * i / EYES.width
-wm_h = WORDMARK.height * 5.5 * i / WORDMARK.width
-write("hoodie-back-eyes-cream", 4200, 5100,
-      [top_placed(EYES, 2100, 1.5 * i, 10 * i),
-       top_placed(WORDMARK, 2100, 1.5 * i + eyes_h + 0.75 * i, 5.5 * i)], "cream")
+write("hoodie-back-eyes-cream", BW, BH,
+      [top_placed(EYES, BW / 2, 1.5 * i, 10 * i),
+       top_placed(WORDMARK, BW / 2, 1.5 * i + eyes_h + 0.75 * i, 5.5 * i)], "cream")
 # Front: af. 1.1 in tall on the wearer's left chest (viewer's right).
-write("hoodie-front-af-cream", 4200, 3000,
-      [placed(AF, 4200 * 0.70, 2.0 * i, height_px=1.1 * i)], "cream")
+write("hoodie-front-af-cream", FW, FH,
+      [placed(AF, FW * 0.70, 2.0 * i, height_px=1.1 * i)], "cream")
 # Wordmark hoodie: 9 in across the chest; af. 0.8 in under the back collar.
-write("hoodie-front-wordmark-ink", 4200, 3000,
-      [placed(WORDMARK, 2100, 3.0 * i, width_px=9 * i)], "ink")
-write("hoodie-back-af-ink", 4200, 5100,
-      [placed(AF, 2100, 1.2 * i, height_px=0.8 * i)], "ink")
+write("hoodie-front-wordmark-ink", FW, FH,
+      [placed(WORDMARK, FW / 2, 3.0 * i, width_px=9 * i)], "ink")
+write("hoodie-back-af-ink", BW, BH,
+      [placed(AF, BW / 2, 1.2 * i, height_px=0.8 * i)], "ink")
 
 # Tee, Comfort Colors 1717 (blueprint 706, Printful). Canvas at L 4500x5100.
 # "Eyes in the back of your head": eyes 4 in wide, 1.25 in under the collar.
