@@ -237,6 +237,11 @@ ignores any session without `metadata.kind = merch`.
       "Only this collection" links appear; `/merch?collection=<key>`
       links straight to one (use it in a campaign's links). Product
       pages take their title and breadcrumb from their collection.
+- [x] Two-tone mug lettering matches the mug color (2026-12-12):
+      burgundy on Maroon, near-black on Black, deep blue (#1F5E96) on
+      Light Blue, pink (#B04E62) on Pink. One product, four print areas
+      in Printify, one artwork file per color. The two Black-mug photos
+      were recolored to match.
 - [x] Shop copy approved by Amber 2026-12-12: the /merch lede ("Each
       collection is a small campaign with its own idea. Every piece is
       printed or embroidered to order and shipped anywhere in the US.")
