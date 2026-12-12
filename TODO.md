@@ -218,17 +218,22 @@ ignores any session without `metadata.kind = merch`.
 - [x] Embroidery shows as thread: satin texture and raised edges on the
       beanie, cap and crewneck photos. Printify's own beanie views are
       flat drawings; they now sit behind the photos.
-- [x] A photo for every color (2026-12-12). The hoodies, mugs,
-      beanies, crewneck and cap each have a lifestyle photo per color,
-      `<file>-<color-slug>.webp` (`colors` in `PHOTO`). Each is a Recraft
-      recolor of that product's main photo with the lettering removed,
-      then the real artwork laid back on in the thread or ink Printify
-      prints that color with: stitched (satin lines, raised edge,
+- [x] A woman and a man in every color (2026-12-12). Every lifestyle
+      photo has a person in it, and each color has two: a woman and a
+      man of different races (Black, East Asian, South Asian, Latina
+      and Latino, white), `<file>-<color-slug>-<w|m>.webp`, in the
+      order `PHOTO.order` gives; the second shows on card hover. Each
+      is a Recraft edit (person swapped, garment recolored, lettering
+      removed), then the real artwork laid back on in the thread or ink
+      Printify uses for that color: stitched (satin lines, raised edge,
       shadow) on everything embroidered, printed on the hoodies, and
-      the matching color on the two-tone mug. The crewneck and cap still
-      lead with Printify's on-model shot; the stitched photo comes
-      second and shows on card hover. The two tees, tote, almond mug and
-      mirror need none: one color, or on-model shots in every color.
+      the mug's own color on the two-tone mug. The almond mug's line
+      now sits on the mug; it used to run off its edge. The still lifes
+      and flat-lays are gone. The two tees and the tote use Printify's
+      own on-model shots, a woman and a man (`MODEL`), and every product
+      keeps Printify's plain views after the photos. These are
+      AI-generated people: replace them with real photos when there are
+      some.
 - [x] Shop images load through Netlify's image CDN (`netlify.toml`,
       `px()` in `shop.js`): Printify sends mockups uncached. Printify
       renders a mockup the first time it is asked for (5-15s); if a

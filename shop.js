@@ -26,36 +26,31 @@
   };
 
   // Lifestyle photos in merch-photos/: AI scenes with the real artwork laid
-  // on, in the thread or ink each color is made with. `main` is the color
-  // of the first photo set, `<file>.webp` plus `<file>-2.webp` when n is 2;
-  // the second is shown next and on card hover. Every color in `colors`
-  // has its own photo, `<file>-<color-slug>.webp` (Navy Blue → navy-blue).
-  // A null main means one photo set for every color. Keyed by product id,
-  // like VIEW.
+  // on, in the thread or ink each color is made with. Every color in
+  // `colors` has two, a woman and a man of different races:
+  // `<file>-<color-slug>-<w|m>.webp` (Navy Blue → navy-blue), shown in
+  // `order`; the second is the card's hover photo. No colors means one
+  // pair for every color, `<file>-<w|m>.webp`. Keyed by product id, like VIEW.
   var PHOTO = {
-    "6b1cbe8bcf8c3ed42d00dd03": { file: "logo-hoodie", main: "White", n: 2, colors: ["Heather Grey", "Paprika", "Mushroom", "Navy Blue"] },
-    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", main: "Mushroom", n: 2, colors: ["Paprika", "Black", "Storm", "Navy Blue"] },
-    "6b1cbf9232f8c4fad2021e9e": { file: "embroidered-logo-crewneck", main: "Blue Spruce", colors: ["Terracotta", "Butter", "Pepper", "Chalky Mint", "Orchid", "Crimson"] },
-    "6b1cbf7032f8c4fad2021e6e": { file: "pastel-logo-tee", main: "Island Reef" },
-    "6b1cbf5332f8c4fad2021e58": { file: "back-of-your-head-tee", main: "Butter" },
-    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", main: "Black", n: 2, colors: ["Maroon", "Light Blue", "Pink"] },
-    "6b1cbfa87771576db509a194": { file: "almond-mug", main: "Almond", n: 2 },
-    "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", main: "Army", n: 2, colors: ["Black", "Ecru", "Bone", "Camel", "Orchid", "Pink"] },
-    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", main: "Athletic Heather", n: 2, colors: ["Asphalt Heather"] },
-    "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", main: "White", colors: ["Stone", "Khaki", "Spruce", "Light Blue", "Navy", "Black", "Pink", "Cranberry"] },
-    "6b1cb6fcb0f79b8c1a0a2266": { file: "eyes-tote-bag", main: "Natural" },
-    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", main: null, n: 2 }
+    "6b1cbe8bcf8c3ed42d00dd03": { file: "logo-hoodie", order: ["m", "w"], colors: ["White", "Heather Grey", "Paprika", "Mushroom", "Navy Blue"] },
+    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", order: ["w", "m"], colors: ["Mushroom", "Paprika", "Black", "Storm", "Navy Blue"] },
+    "6b1cbf9232f8c4fad2021e9e": { file: "embroidered-logo-crewneck", order: ["w", "m"], colors: ["Blue Spruce", "Terracotta", "Butter", "Pepper", "Chalky Mint", "Orchid", "Crimson"] },
+    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", order: ["m", "w"], colors: ["Black", "Maroon", "Light Blue", "Pink"] },
+    "6b1cbfa87771576db509a194": { file: "almond-mug", order: ["w", "m"], colors: ["Almond"] },
+    "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", order: ["m", "w"], colors: ["Army", "Black", "Ecru", "Bone", "Camel", "Orchid", "Pink"] },
+    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", order: ["w", "m"], colors: ["Athletic Heather", "Asphalt Heather"] },
+    "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", order: ["w", "m"], colors: ["White", "Stone", "Khaki", "Spruce", "Light Blue", "Navy", "Black", "Pink", "Cranberry"] },
+    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["m", "w"] }
   };
 
-  // On-model photos: Printify renders these for every color, so they lead
-  // the gallery and the card whichever color is chosen. The camera label
-  // names the shot. Keyed by product id, like VIEW.
+  // On-model photos for the pieces with no photo set above: Printify
+  // renders these for every color, so they lead the gallery and the card
+  // whichever color is chosen, a woman and a man. The camera label names
+  // the shot. Keyed by product id, like VIEW.
   var MODEL = {
-    "6b1cbf9232f8c4fad2021e9e": "person-1-context", // crewneck
-    "6b1cbf7032f8c4fad2021e6e": "person-5-context", // pastel logo tee
-    "6b1cbf5332f8c4fad2021e58": "person-4-back",    // back of your head tee
-    "6b1cb6fcb0f79b8c1a0a2266": "person-3-front",   // tote bag
-    "6b1cb6f932f8c4fad2021411": "person-2-front"    // cap
+    "6b1cbf7032f8c4fad2021e6e": ["person-4-front", "person-5-context"], // pastel logo tee
+    "6b1cbf5332f8c4fad2021e58": ["person-3-back", "person-4-back"],     // back of your head tee
+    "6b1cb6fcb0f79b8c1a0a2266": ["person-3-front", "person-front"]      // tote bag
   };
   // Size guides: garment measurements laid flat, in inches, from the
   // print providers' charts. Every garment here is unisex. Keyed by
@@ -117,13 +112,13 @@
   function photosFor(p, variantId) {
     var ph = PHOTO[p.id];
     if (!ph) return [];
-    var c = colorOf(p, variantId), names = [];
-    if (ph.main === null || c === ph.main) {
-      for (var n = 1; n <= (ph.n || 1); n++) names.push(ph.file + (n > 1 ? "-" + n : ""));
-    } else if (ph.colors && ph.colors.indexOf(c) !== -1) {
-      names.push(ph.file + "-" + c.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+    var stem = ph.file;
+    if (ph.colors) {
+      var c = colorOf(p, variantId);
+      if (ph.colors.indexOf(c) === -1) return [];
+      stem += "-" + c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     }
-    return names.map(function (f) { return { src: "/merch-photos/" + f + ".webp", variants: [variantId], lifestyle: true }; });
+    return ph.order.map(function (who) { return { src: "/merch-photos/" + stem + "-" + who + ".webp", variants: [variantId], lifestyle: true }; });
   }
 
   // ---- helpers ------------------------------------------------------------
@@ -191,11 +186,10 @@
     var v = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && !/camera_label=size-chart$/.test(im.src); });
     if (plain) return v;
     var lead = [];
-    var cam = MODEL[p.id];
-    if (cam) {
+    (MODEL[p.id] || []).forEach(function (cam) {
       var k = v.findIndex(function (im) { return im.src.slice(-(cam.length + 13)) === "camera_label=" + cam; });
       if (k !== -1) lead.push(Object.assign({}, v.splice(k, 1)[0], { lifestyle: true }));
-    }
+    });
     return lead.concat(photosFor(p, variantId), v);
   }
   function startIndex(p, views) {
