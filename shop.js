@@ -16,12 +16,13 @@
   var byId = {}, bySlug = {};
 
   // Printify's default view is not always the best one for a card. For
-  // these, open on the Nth view of the chosen color (0 = first).
+  // these, open on the named camera of the chosen color. Keyed by product
+  // id: if a product is re-created in Printify, its new id goes here.
   var VIEW = {
-    "6b1ca24a7771576db5097e11": 1, // two-tone mug: handle right, whole wordmark
-    "6b1ca2467ee43857f00101d0": 3, // almond mug: wordmark and af. both showing
-    "6b1ca513f675756e7d07ac89": 1, // look back hoodie: the design is on the back
-    "6b1ca1fde340341f4605eed7": 1  // back of your head tee: eyes under the back collar
+    "6b1cbfac32f8c4fad2021ece": "right", // two-tone mug: handle right, whole wordmark
+    "6b1cbfa87771576db509a194": "right", // almond mug: wordmark and af. both showing
+    "6b1cbe71fe65ec61e60faced": "back",  // look back hoodie: the design is on the back
+    "6b1cbf5332f8c4fad2021e58": "back"   // back of your head tee: eyes under the back collar
   };
 
   // ---- helpers ------------------------------------------------------------
@@ -72,7 +73,10 @@
     return p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1; });
   }
   function startIndex(p, views) {
-    if (VIEW[p.id] != null && views[VIEW[p.id]]) return VIEW[p.id];
+    var cam = VIEW[p.id];
+    if (cam) for (var j = 0; j < views.length; j++) {
+      if (views[j].src.indexOf("camera_label=" + cam) !== -1) return j;
+    }
     for (var i = 0; i < views.length; i++) if (views[i].isDefault) return i;
     return 0;
   }
@@ -91,40 +95,84 @@
   function colorOption(p) { return p.options.find(function (o) { return o.type === "color"; }); }
 
   // ---- grid: /merch ---------------------------------------------------------
+  // Name, price and colour count under a full-bleed square photo. The
+  // description lives on the product page.
   function gridCard(p, idx) {
     var v = defaultVariant(p);
     var img = cardImage(p, v.id);
     var a = el("a", { class: "shop-card", href: "/merch/" + p.slug });
     var fig = el("div", { class: "shop-img" });
-    if (img) fig.appendChild(el("img", { src: img.src, alt: "", loading: idx < 3 ? "eager" : "lazy", decoding: "async", width: "800", height: "800" }));
+    if (img) fig.appendChild(el("img", { src: img.src, alt: "", loading: idx < 6 ? "eager" : "lazy", decoding: "async", width: "1200", height: "1200" }));
     a.appendChild(fig);
     var body = el("div", { class: "shop-card-body" });
-    var head = el("div", { class: "shop-card-head" });
-    head.appendChild(el("h3", null, p.name));
-    head.appendChild(el("p", { class: "shop-price" }, priceLabel(p)));
-    body.appendChild(head);
-    body.appendChild(el("p", { class: "shop-desc" }, splitCopy(p.description).lead));
+    body.appendChild(el("h3", null, p.name));
+    body.appendChild(el("p", { class: "shop-price" }, priceLabel(p)));
     var c = colorOption(p);
-    if (c && c.values.length > 1) {
-      var dots = el("p", { class: "shop-card-colors" });
-      var row = el("span", { class: "shop-mini-dots", "aria-hidden": "true" });
-      c.values.slice(0, 8).forEach(function (val) {
-        var d = el("span", { class: "shop-mini-dot" });
-        if (val.hex) d.style.background = val.hex;
-        row.appendChild(d);
-      });
-      dots.appendChild(row);
-      dots.appendChild(el("span", null, c.values.length + " colors"));
-      body.appendChild(dots);
-    }
+    if (c && c.values.length > 1) body.appendChild(el("p", { class: "shop-card-colors" }, c.values.length + " colors"));
     a.appendChild(body);
     return a;
   }
 
+  // Product types for the filter, in menu order. Read from the Printify
+  // tags, with the name as a fallback, so a new product files itself.
+  var TYPES = [
+    { key: "hoodies", label: "Hoodies and crewnecks", re: /hoodie|crewneck|sweatshirt/ },
+    { key: "tees", label: "Tees", re: /t-shirt|\btee\b/ },
+    { key: "hats", label: "Hats", re: /beanie|\bcap\b|\bhat\b/ },
+    { key: "mugs", label: "Mugs", re: /\bmug\b/ },
+    { key: "more", label: "Bags and more", re: /./ }
+  ];
+  function typeOf(p) {
+    var t = ((p.tags || []).join(" ") + " " + p.name).toLowerCase();
+    for (var i = 0; i < TYPES.length; i++) if (TYPES[i].re.test(t)) return TYPES[i].key;
+    return "more";
+  }
+  function minPrice(p) {
+    return Math.min.apply(null, p.variants.map(function (v) { return v.price; }));
+  }
+
   function renderGrid() {
     var grid = $("[data-shop-grid]");
+    var typeSel = $("[data-shop-type]"), sortSel = $("[data-shop-sort]"), count = $("[data-shop-count]");
+    var params = new URLSearchParams(location.search);
+
+    if (typeSel && typeSel.options.length < 2) {
+      var present = {};
+      catalog.products.forEach(function (p) { present[typeOf(p)] = true; });
+      TYPES.forEach(function (t) {
+        if (present[t.key]) typeSel.appendChild(el("option", { value: t.key }, t.label));
+      });
+      if (params.get("type") && present[params.get("type")]) typeSel.value = params.get("type");
+      if (sortSel && /^(price-asc|price-desc)$/.test(params.get("sort") || "")) sortSel.value = params.get("sort");
+      typeSel.addEventListener("change", renderGrid);
+      if (sortSel) sortSel.addEventListener("change", renderGrid);
+      $("[data-shop-toolbar]").hidden = false;
+    }
+
+    var type = typeSel ? typeSel.value : "", sort = sortSel ? sortSel.value : "";
+    // Featured: apparel first, then in the menu order above.
+    var rank = {};
+    TYPES.forEach(function (t, i) { rank[t.key] = i; });
+    var list = catalog.products
+      .map(function (p, i) { return { p: p, i: i }; })
+      .filter(function (x) { return !type || typeOf(x.p) === type; })
+      .sort(function (a, b) { return rank[typeOf(a.p)] - rank[typeOf(b.p)] || a.i - b.i; })
+      .map(function (x) { return x.p; });
+    if (sort === "price-asc") list = list.slice().sort(function (a, b) { return minPrice(a) - minPrice(b); });
+    if (sort === "price-desc") list = list.slice().sort(function (a, b) { return minPrice(b) - minPrice(a); });
+
+    // Keep the choice in the address so a filtered view can be shared.
+    if (typeSel) {
+      var q = new URLSearchParams();
+      if (type) q.set("type", type);
+      if (sort) q.set("sort", sort);
+      var qs = q.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    }
+
+    if (count) count.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
     grid.textContent = "";
-    catalog.products.forEach(function (p, i) { grid.appendChild(gridCard(p, i)); });
+    list.forEach(function (p, i) { grid.appendChild(gridCard(p, i)); });
   }
 
   // ---- product: /merch/<slug> ----------------------------------------------

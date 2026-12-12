@@ -171,6 +171,7 @@ export function publicProduct(p) {
     name: displayName(p.title),
     slug: slugFor(p.title),
     description: p.description?.replace(/<[^>]+>/g, '') || '',
+    tags: Array.isArray(p.tags) ? p.tags.filter((t) => typeof t === 'string').slice(0, 20) : [],
     options,
     variants: enabled.map((v) => ({ id: v.id, title: v.title, price: v.price, options: v.options, isDefault: !!v.is_default })),
     images,

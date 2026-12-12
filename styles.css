@@ -10315,11 +10315,34 @@ footer p,
 .shop-bag-pin:hover { border-color: var(--ink); }
 .shop-bag-pin:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 3px; }
 
-/* ---- Grid ---- */
-.shop-collection-lede { max-width: 52ch; margin-bottom: 0; }
+/* ---- Grid ----
+   Laid out after a big-brand collection page (2026-12-12): centred
+   title, one toolbar row, a three-up grid of full-bleed square photos,
+   and only name, price and colour count under each. Two-up on phones.
+   Printify mockups are 1200px squares on white, so cover crops nothing. */
+.page-shop .shop-head { text-align: center; }
+.page-shop .shop-head .section-lede { margin-left: auto; margin-right: auto; }
+.shop-toolbar {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px 24px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.shop-toolbar[hidden] { display: none; }
+.shop-count { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
+.shop-filter {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: var(--fs-small); line-height: 1.4; font-weight: 600; color: var(--ink);
+  white-space: nowrap;
+}
+.shop-filter-sort { justify-self: end; }
+.shop-filter select {
+  font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px;
+  padding: 8px 12px; min-height: 44px;
+}
+.shop-filter select:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; }
 .shop-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 38px); margin-top: clamp(34px, 4vw, 62px);
+  gap: clamp(28px, 3.4vw, 48px) clamp(16px, 1.7vw, 24px); margin-top: clamp(26px, 3vw, 40px);
 }
 .shop-card {
   display: flex; flex-direction: column; overflow: hidden;
@@ -10329,24 +10352,12 @@ footer p,
 }
 .shop-card:hover { border-color: rgba(46, 42, 39, 0.4); }
 .shop-card:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 3px; }
-.shop-img { aspect-ratio: 1; background: var(--bg-raised); border-bottom: 1px solid var(--line); }
-/* contain, not cover: Printify mockups come framed differently per
-   product, and cover cut the mug wordmarks and beanie tops off. */
-.shop-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 6%; box-sizing: border-box; }
-.shop-card-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
-.shop-card-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.shop-img { aspect-ratio: 1; background: #fff; }
+.shop-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-card-body { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 20px 24px 24px; }
 .shop-card h3 { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.3; font-weight: 600; margin: 0; }
-.shop-price { margin: 0; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.shop-desc { margin: 8px 0 0; font-size: var(--fs-small); line-height: 1.55; color: var(--body); }
-.shop-card-colors {
-  display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 16px;
-  font-size: var(--fs-small); line-height: 1.4; color: var(--muted);
-}
-.shop-mini-dots { display: inline-flex; }
-.shop-mini-dot {
-  width: 14px; height: 14px; border-radius: 50%; margin-right: -3px;
-  box-shadow: 0 0 0 1.5px var(--bg-raised), inset 0 0 0 1px rgba(46, 42, 39, 0.18);
-}
+.shop-price { margin: 0; color: var(--ink); }
+.shop-card-colors { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
 
 /* ---- Product page ---- */
 .shop-pdp-head { padding-bottom: clamp(48px, 6vw, 96px); }
@@ -10478,8 +10489,19 @@ footer p,
   .shop-gallery { position: static; }
   .shop-thumb { width: 60px; height: 60px; }
 }
+@media (max-width: 760px) {
+  .shop-toolbar { grid-template-columns: 1fr 1fr; }
+  .shop-count { grid-column: 1 / -1; }
+  .shop-filter { flex-direction: column; align-items: stretch; gap: 6px; }
+  .shop-filter-sort { justify-self: stretch; }
+}
 @media (max-width: 640px) {
-  .shop-grid, .shop-facts { grid-template-columns: 1fr; }
+  .shop-facts { grid-template-columns: 1fr; }
+  .shop-grid { gap: 24px 12px; }
+  .shop-card { border-radius: 16px; }
+  .shop-card-body { padding: 12px 14px 16px; }
+  .shop-card h3 { font-size: var(--fs-small); }
+  .shop-price { font-size: var(--fs-small); }
   .shop-line { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "img meta price" "img qty rm"; row-gap: 6px; }
   .shop-line img { grid-area: img; width: 64px; height: 64px; }
   .shop-line-meta { grid-area: meta; }

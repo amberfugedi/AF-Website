@@ -87,14 +87,25 @@
       <div class="wrap">
         <p class="shop-badge" data-shop-badge hidden>Preview · not public</p>
         <h1>Merch by <span class="tab-em tab-butter">af.</span></h1>
-        <p class="section-lede">Heavyweight tees, hoodies, a crewneck, caps, beanies, mugs and more, printed to order and shipped anywhere in the US.</p>
+        <p class="section-lede">The made you look. collection: tees, hoodies, a crewneck, caps, beanies, mugs and more, each with a pair of eyes on it somewhere. Printed or embroidered to order and shipped anywhere in the US.</p>
       </div>
     </header>
 
-    <section class="shop-collection" aria-labelledby="collection-title">
+    <section class="shop-collection" aria-label="The made you look. collection">
       <div class="wrap">
-        <h2 class="section-title reveal" id="collection-title">made you look.</h2>
-        <p class="section-lede reveal shop-collection-lede">Each piece has a pair of eyes on it somewhere, and some of them watch the people standing behind you.</p>
+        <div class="shop-toolbar" data-shop-toolbar hidden>
+          <p class="shop-count" data-shop-count aria-live="polite"></p>
+          <label class="shop-filter">Type
+            <select data-shop-type><option value="">All</option></select>
+          </label>
+          <label class="shop-filter shop-filter-sort">Sort by
+            <select data-shop-sort>
+              <option value="">Featured</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+            </select>
+          </label>
+        </div>
         <div class="shop-grid" data-shop-grid>
           <p class="shop-status" data-shop-status>Loading the collection…</p>
         </div>
