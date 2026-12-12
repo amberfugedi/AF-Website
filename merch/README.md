@@ -12,27 +12,29 @@ Last updated 2026-12-12.
 Built from `tools/merch/build_v2.py` (Stitch wordmark, bold ligature af.).
 Print files are in `artwork/v2/`, their Printify upload ids in
 `artwork/v2/printify-uploads.json`, Printify's mockups in
-`system-v2/printify/`. Not published: see "Publishing" below.
+`system-v2/printify/`. Not published: see "Publishing" below. The first nine were
+recreated 2026-12-12 with full-ink artwork after a publish to the API store
+locked them; the locked originals were deleted with approval.
 
 | Product | Printify id | Blank / provider | Colours | Cost | Price | Margin |
 |---|---|---|---|---|---|---|
-| hoodie — look back | 6b1ca513f675756e7d07ac89 | Lane Seven LS19001, Monster Digital | Black, Storm, Navy Blue, Paprika, Mushroom | $35.87 | $70 | 49% |
-| hoodie — wordmark | 6b1ca5167ee43857f0010506 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom, White, Paprika, Navy Blue | $35.87 | $70 | 49% |
-| tee — eyes in the back of your head | 6b1ca1fde340341f4605eed7 | Comfort Colors 1717, Printful | Butter, Ivory, Bay, Khaki, Seafoam, Pepper, Brick, Espresso | $27.58 | $52 | 47% |
-| tee — pastel | 6b1ca20bb0f79b8c1a0a08b7 | Comfort Colors 1717, Printful | Blossom, Orchid, Chambray, Chalky Mint, Island Reef | $27.58 | $52 | 47% |
-| crewneck — stitched | 6b1ca2349b4f81664e0cb519 | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Terracotta, Blue Spruce, Butter, Chalky Mint, Orchid | $50.18 | $108 | 54% |
-| wool beanie | 6b1ca23ee5091360bb0d1cd6 | AS Colour 1115 (50% wool), Fulfill Engine | Asphalt, Athletic heather | $25.00 | $54 | 54% |
-| cuff beanie | 6b1ca2427ee43857f00101c9 | AS Colour 1107, Printify Choice | Army, Black, Camel, Bone, Orchid, Ecru, Pink | $22.95 | $46 | 50% |
-| mug — almond | 6b1ca2467ee43857f00101d0 | Traditional 11 oz, Printify Choice | Almond | $8.44 | $28 | 70% |
-| mug — accent | 6b1ca24a7771576db5097e11 | Accent 11 oz, Printify Choice | Maroon, Pink, Black, Light Blue | $7.84 | $30 | 74% |
-| dad cap — eyes | 6b1cb6f932f8c4fad2021411 | Yupoong 6245CM, Printful (embroidered) | Stone, Khaki, Pink, Light Blue, White, Black, Navy, Spruce, Cranberry | $21.36 | $38 | 44% |
-| tote — eyes | 6b1cb6fcb0f79b8c1a0a2266 | Liberty Bags OAD113 12 oz canvas, Monster Digital | Natural | $9.97 | $34 | 71% |
-| pocket mirror | 6b1cb6fe51a291182e00e5af | Compact square mirror, M.i.A Merchandise (UV) | Silver, burgundy lid | $18.09 | $32 | 43% |
+| hoodie — look back | 6b1cbe71fe65ec61e60faced | Lane Seven LS19001, Monster Digital | Black, Storm, Navy Blue, Paprika, Mushroom | $35.87 | $48 | 25% |
+| hoodie — wordmark | 6b1cbe8bcf8c3ed42d00dd03 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom, White, Paprika, Navy Blue | $35.87 | $48 | 25% |
+| tee — eyes in the back of your head | 6b1cbf5332f8c4fad2021e58 | Comfort Colors 1717, Printful | Butter, Ivory, Bay, Khaki, Seafoam, Pepper, Brick, Espresso | $27.58 | $36 | 23% |
+| tee — pastel | 6b1cbf7032f8c4fad2021e6e | Comfort Colors 1717, Printful | Blossom, Orchid, Chambray, Chalky Mint, Island Reef | $27.58 | $36 | 23% |
+| crewneck — stitched | 6b1cbf9232f8c4fad2021e9e | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Terracotta, Blue Spruce, Butter, Chalky Mint, Orchid | $50.18 | $64 | 22% |
+| wool beanie | 6b1cbfa32f6c15917a061abb | AS Colour 1115 (50% wool), Fulfill Engine | Asphalt, Athletic heather | $25.00 | $32 | 22% |
+| cuff beanie | 6b1cbfa5b0f79b8c1a0a2c49 | AS Colour 1107, Printify Choice | Army, Black, Camel, Bone, Orchid, Ecru, Pink | $22.95 | $30 | 24% |
+| mug — almond | 6b1cbfa87771576db509a194 | Traditional 11 oz, Printify Choice | Almond | $8.44 | $16 | 47% |
+| mug — accent | 6b1cbfac32f8c4fad2021ece | Accent 11 oz, Printify Choice | Maroon, Pink, Black, Light Blue | $7.84 | $16 | 51% |
+| dad cap — eyes | 6b1cb6f932f8c4fad2021411 | Yupoong 6245CM, Printful (embroidered) | Stone, Khaki, Pink, Light Blue, White, Black, Navy, Spruce, Cranberry | $21.36 | $28 | 24% |
+| tote — eyes | 6b1cb6fcb0f79b8c1a0a2266 | Liberty Bags OAD113 12 oz canvas, Monster Digital | Natural | $9.97 | $18 | 45% |
+| pocket mirror | 6b1cb6fe51a291182e00e5af | Compact square mirror, M.i.A Merchandise (UV) | Silver, burgundy lid | $18.09 | $24 | 25% |
 
 Hoodies moved from Comfort Colors 1567 ($46.22) to Lane Seven LS19001 on
 2026-12-12 to sell at $70 with both prints: 10 oz heavyweight fleece, not
-garment-dyed. Black has no 2XL or 3XL; Butter tee has no S. Hoodie 2XL/3XL are $72/$74; other
-garments' 2XL and 3XL cost more and are priced $4 and $8 higher. Shipping is charged
+garment-dyed. Black has no 2XL or 3XL; Butter tee has no S. Repriced near cost on 2026-12-12 (Amber: not out to make much money):
+hoodie 2XL/3XL $50/$52, tee 2XL $38, crewneck 2XL/3XL $70/$78. Shipping is charged
 to the customer. Cap, tote and mirror added 2026-12-12; a stitched af. on the cap's
 back strap would add $12.88, so the cap is front only. Printify has no
 printable sleep mask. Colourways added 2026-12-12 (`system-v2/colourways.png`);
