@@ -217,4 +217,4 @@ def write_filled(name, W, H, items, ink, ground):
 
 
 write_filled("mirror-lid-stack", 750, 750,
-             [placed(STACK, 375, 375, width_px=750 * 0.62)], "cream", "burgundy")
+             [placed(STACK, 375, 375, width_px=750 * 0.52)], "cream", "burgundy")
