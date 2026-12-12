@@ -26,23 +26,25 @@
   };
 
   // Lifestyle photos in merch-photos/: AI scenes with the real artwork laid
-  // on. The first shows people wearing or holding the piece; a second, when
-  // listed, is shown next and on card hover. Each shows one color, so they
-  // lead the gallery only for that color; other colors open on Printify's
-  // views. Keyed by product id, like VIEW.
+  // on, in the thread or ink each color is made with. `main` is the color
+  // of the first photo set, `<file>.webp` plus `<file>-2.webp` when n is 2;
+  // the second is shown next and on card hover. Every color in `colors`
+  // has its own photo, `<file>-<color-slug>.webp` (Navy Blue → navy-blue).
+  // A null main means one photo set for every color. Keyed by product id,
+  // like VIEW.
   var PHOTO = {
-    "6b1cbe8bcf8c3ed42d00dd03": ["logo-hoodie", "White", 2],
-    "6b1cbe71fe65ec61e60faced": ["look-back-hoodie", "Mushroom", 2],
-    "6b1cbf9232f8c4fad2021e9e": ["embroidered-logo-crewneck", "Blue Spruce"],
-    "6b1cbf7032f8c4fad2021e6e": ["pastel-logo-tee", "Island Reef"],
-    "6b1cbf5332f8c4fad2021e58": ["back-of-your-head-tee", "Butter"],
-    "6b1cbfac32f8c4fad2021ece": ["two-tone-mug", "Black", 2],
-    "6b1cbfa87771576db509a194": ["almond-mug", "Almond", 2],
-    "6b1cbfa5b0f79b8c1a0a2c49": ["cuff-beanie", "Army", 2],
-    "6b1cbfa32f6c15917a061abb": ["wool-beanie", "Athletic Heather", 2],
-    "6b1cb6f932f8c4fad2021411": ["embroidered-eyes-cap", "White"],
-    "6b1cb6fcb0f79b8c1a0a2266": ["eyes-tote-bag", "Natural"],
-    "6b1cb6fe51a291182e00e5af": ["pocket-mirror", null, 2]
+    "6b1cbe8bcf8c3ed42d00dd03": { file: "logo-hoodie", main: "White", n: 2, colors: ["Heather Grey", "Paprika", "Mushroom", "Navy Blue"] },
+    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", main: "Mushroom", n: 2, colors: ["Paprika", "Black", "Storm", "Navy Blue"] },
+    "6b1cbf9232f8c4fad2021e9e": { file: "embroidered-logo-crewneck", main: "Blue Spruce", colors: ["Terracotta", "Butter", "Pepper", "Chalky Mint", "Orchid", "Crimson"] },
+    "6b1cbf7032f8c4fad2021e6e": { file: "pastel-logo-tee", main: "Island Reef" },
+    "6b1cbf5332f8c4fad2021e58": { file: "back-of-your-head-tee", main: "Butter" },
+    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", main: "Black", n: 2, colors: ["Maroon", "Light Blue", "Pink"] },
+    "6b1cbfa87771576db509a194": { file: "almond-mug", main: "Almond", n: 2 },
+    "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", main: "Army", n: 2, colors: ["Black", "Ecru", "Bone", "Camel", "Orchid", "Pink"] },
+    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", main: "Athletic Heather", n: 2, colors: ["Asphalt Heather"] },
+    "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", main: "White", colors: ["Stone", "Khaki", "Spruce", "Light Blue", "Navy", "Black", "Pink", "Cranberry"] },
+    "6b1cb6fcb0f79b8c1a0a2266": { file: "eyes-tote-bag", main: "Natural" },
+    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", main: null, n: 2 }
   };
 
   // On-model photos: Printify renders these for every color, so they lead
@@ -115,12 +117,13 @@
   function photosFor(p, variantId) {
     var ph = PHOTO[p.id];
     if (!ph) return [];
-    if (ph[1] && colorOf(p, variantId) !== ph[1]) return [];
-    var out = [];
-    for (var n = 1; n <= (ph[2] || 1); n++) {
-      out.push({ src: "/merch-photos/" + ph[0] + (n > 1 ? "-" + n : "") + ".webp", variants: [variantId], lifestyle: true });
+    var c = colorOf(p, variantId), names = [];
+    if (ph.main === null || c === ph.main) {
+      for (var n = 1; n <= (ph.n || 1); n++) names.push(ph.file + (n > 1 ? "-" + n : ""));
+    } else if (ph.colors && ph.colors.indexOf(c) !== -1) {
+      names.push(ph.file + "-" + c.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
     }
-    return out;
+    return names.map(function (f) { return { src: "/merch-photos/" + f + ".webp", variants: [variantId], lifestyle: true }; });
   }
 
   // ---- helpers ------------------------------------------------------------
