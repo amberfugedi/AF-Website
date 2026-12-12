@@ -1,11 +1,55 @@
 # made you look. — merch collection
 
 Working file for the first af. lifestyle collection. Nothing here is linked
-from the site, and nothing is on sale. Four products exist as **drafts** in
-the Printify store "AF" (shop 30109143, custom integration). Publishing,
+from the site, and nothing is on sale. Products exist as **drafts** in the
+Printify store "AF" (shop 30109143, custom integration). Publishing,
 ordering and any change to the live site wait for Amber's approval.
 
-Last updated 2026-12-11.
+Last updated 2026-12-12.
+
+## v2 drafts (approved for production 2026-12-12)
+
+Built from `tools/merch/build_v2.py` (Stitch wordmark, bold ligature af.).
+Print files are in `artwork/v2/`, their Printify upload ids in
+`artwork/v2/printify-uploads.json`, Printify's mockups in
+`system-v2/printify/`. Not published: see "Publishing" below.
+
+| Product | Printify id | Blank / provider | Colours | Cost | Price | Margin |
+|---|---|---|---|---|---|---|
+| hoodie — look back | 6b1ca1c1b0f79b8c1a0a0865 | Comfort Colors 1567, Monster Digital | Pepper, Crimson | $46.22 | $110 | 58% |
+| hoodie — wordmark | 6b1ca1edf675756e7d07a907 | Comfort Colors 1567, Monster Digital | Seafoam, Grey | $46.22 | $104 | 56% |
+| tee — eyes in the back of your head | 6b1ca1fde340341f4605eed7 | Comfort Colors 1717, Printful | Butter, Ivory, Pepper | $27.58 | $52 | 47% |
+| tee — pastel | 6b1ca20bb0f79b8c1a0a08b7 | Comfort Colors 1717, Printful | Blossom, Orchid, Chalky Mint | $27.58 | $52 | 47% |
+| crewneck — stitched | 6b1ca2349b4f81664e0cb519 | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Butter | $50.18 | $108 | 54% |
+| wool beanie | 6b1ca23ee5091360bb0d1cd6 | AS Colour 1115 (50% wool), Fulfill Engine | Asphalt, Athletic heather | $25.00 | $54 | 54% |
+| cuff beanie | 6b1ca2427ee43857f00101c9 | AS Colour 1107, Printify Choice | Army, Black, Bone, Orchid | $22.95 | $46 | 50% |
+| mug — almond | 6b1ca2467ee43857f00101d0 | Traditional 11 oz, Printify Choice | Almond | $8.44 | $28 | 70% |
+| mug — accent | 6b1ca24a7771576db5097e11 | Accent 11 oz, Printify Choice | Maroon | $7.84 | $30 | 74% |
+
+2XL and 3XL cost more and are priced $4 and $8 higher. Shipping is charged
+to the customer. Margins are before Stripe fees (about 3%).
+
+Where the af. goes, given what the catalog offers:
+- **Stitched:** both tees carry an embroidered af. on the left sleeve; the
+  crewneck's wordmark is embroidered; both beanies are embroidered (clean,
+  no af.).
+- **Printed:** hoodie chest (look back), under the back collar (wordmark
+  hoodie, crewneck), mug faces.
+- **Labels:** no Comfort Colors blank on Printify takes a custom neck label,
+  and no Printify provider sews in woven labels at all. A sewn-in af. label
+  needs a different supplier (see "Decisions waiting on Amber").
+
+### Publishing
+
+The AF store is a custom integration with no storefront behind it yet.
+Publishing a product there locks it in Printify until the storefront
+confirms the listing, and nothing can confirm it until the Stripe
+storefront exists. Publish when the storefront is ready to receive the
+products.
+
+The 2026-12-11 drafts below (af. beanie, tee, crewneck, mug) and an
+earlier "Knit Beanie" draft are superseded and should be deleted once
+Amber agrees.
 
 ## Creative direction
 
