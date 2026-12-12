@@ -43,6 +43,16 @@
     "6b1cb6fcb0f79b8c1a0a2266": ["eyes-tote-bag", "Natural"],
     "6b1cb6fe51a291182e00e5af": ["pocket-mirror", null]
   };
+  // On-model photos: Printify renders these for every color, so they lead
+  // the gallery and the card whichever color is chosen. The camera label
+  // names the shot. Keyed by product id, like VIEW.
+  var MODEL = {
+    "6b1cbf9232f8c4fad2021e9e": "person-1-context", // crewneck
+    "6b1cbf7032f8c4fad2021e6e": "person-5-context", // pastel logo tee
+    "6b1cbf5332f8c4fad2021e58": "person-4-back",    // back of your head tee
+    "6b1cb6fcb0f79b8c1a0a2266": "person-3-front",   // tote bag
+    "6b1cb6f932f8c4fad2021411": "person-2-front"    // cap
+  };
   function colorOf(p, variantId) {
     var c = p.options.find(function (o) { return o.type === "color"; });
     var v = p.variants.find(function (x) { return x.id === variantId; });
@@ -58,6 +68,17 @@
   }
 
   // ---- helpers ------------------------------------------------------------
+
+  // Every shop picture goes through Netlify's image CDN at the width it is
+  // shown at. Printify sends its mockups uncached, so straight from Printify
+  // each view is a fresh round trip; through the CDN it is cached near the
+  // visitor and arrives as a smaller WebP. Remote hosts are allowed in
+  // netlify.toml. Local previews have no CDN and use the source.
+  var CDN = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function px(src, w) {
+    if (!CDN || !src) return src;
+    return "/.netlify/images?url=" + encodeURIComponent(src) + "&w=" + w + "&fm=webp&q=82";
+  }
   function money(cents) {
     var d = cents / 100;
     return "$" + (d % 1 ? d.toFixed(2) : String(d));
@@ -102,10 +123,19 @@
   }
 
   // Printify's views for a variant, after the lifestyle photo when there is one.
+  // The on-model shot, then the lifestyle photo, lead; plain views follow.
   function viewsFor(p, variantId, plain) {
     var v = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1; });
-    var ph = !plain && photoFor(p, variantId);
-    return ph ? [ph].concat(v) : v;
+    if (plain) return v;
+    var lead = [];
+    var cam = MODEL[p.id];
+    if (cam) {
+      var k = v.findIndex(function (im) { return im.src.slice(-(cam.length + 13)) === "camera_label=" + cam; });
+      if (k !== -1) lead.push(Object.assign({}, v.splice(k, 1)[0], { lifestyle: true }));
+    }
+    var ph = photoFor(p, variantId);
+    if (ph) lead.push(ph);
+    return lead.concat(v);
   }
   function startIndex(p, views) {
     if (views[0] && views[0].lifestyle) return 0;
@@ -126,7 +156,8 @@
   // The photo a card shows on hover: the other side of the piece.
   // With a lifestyle photo up front, hover shows the plain product view.
   function hoverImage(p, variantId) {
-    if (photoFor(p, variantId)) return cardImage(p, variantId, true);
+    var lead = viewsFor(p, variantId)[0];
+    if (lead && lead.lifestyle) return cardImage(p, variantId, true);
     var v = viewsFor(p, variantId);
     if (v.length < 2) return null;
     var first = startIndex(p, v);
@@ -180,12 +211,12 @@
     var img = cardImage(p, v.id);
     var a = el("a", { class: "shop-card", href: "/merch/" + p.slug });
     var fig = el("div", { class: "shop-img" });
-    if (img) fig.appendChild(el("img", { src: img.src, alt: "", loading: idx < 6 ? "eager" : "lazy", decoding: "async", width: "1200", height: "1200" }));
+    if (img) fig.appendChild(el("img", { src: px(img.src, 800), alt: "", loading: idx < 6 ? "eager" : "lazy", decoding: "async", width: "1200", height: "1200" }));
     // Second photo, shown on hover by CSS: an instant swap, no fade.
     var alt2 = img && hoverImage(p, v.id);
     if (alt2 && alt2.src !== img.src) {
       fig.classList.add("has-alt");
-      fig.appendChild(el("img", { class: "shop-img-alt", src: alt2.src, alt: "", loading: "lazy", decoding: "async", width: "1200", height: "1200" }));
+      fig.appendChild(el("img", { class: "shop-img-alt", src: px(alt2.src, 800), alt: "", loading: "lazy", decoding: "async", width: "1200", height: "1200" }));
     }
     var made = makeLabel(p);
     if (made) fig.appendChild(el("span", { class: "shop-made" }, made));
@@ -346,7 +377,7 @@
     function showView(i) {
       var im = views[i];
       if (!im) return;
-      main.src = im.src;
+      main.src = px(im.src, 1200);
       main.classList.toggle("is-photo", !!im.lifestyle);
       var colorName = colorLabel();
       main.alt = p.name + (colorName ? ", " + colorName : "") + ", view " + (i + 1) + " of " + views.length;
@@ -359,7 +390,7 @@
       views.forEach(function (im, i) {
         var li = el("li");
         var b = el("button", { type: "button", class: "shop-thumb", "aria-label": "View " + (i + 1) + " of " + views.length, "aria-pressed": "false" });
-        b.appendChild(el("img", { src: im.src, alt: "", loading: "lazy", width: "120", height: "120" }));
+        b.appendChild(el("img", { src: px(im.src, 240), alt: "", loading: "lazy", width: "120", height: "120" }));
         b.addEventListener("click", function () { showView(i); });
         li.appendChild(b);
         thumbs.appendChild(li);
@@ -494,6 +525,38 @@
     root.hidden = false;
     sync();
 
+    // Fetch the opening photo of every other color once the page has
+    // settled, so switching color shows a picture already in the cache.
+    var warmed = {};
+    function warm(src) {
+      if (warmed[src]) return;
+      warmed[src] = true;
+      var im = new Image();
+      im.decoding = "async";
+      im.src = src;
+    }
+    setTimeout(function () {
+      var seen = {};
+      p.variants.forEach(function (x) {
+        var c = colorOf(p, x.id) || "";
+        if (seen[c]) return;
+        seen[c] = true;
+        var vs = viewsFor(p, x.id);
+        if (vs.length) warm(px(vs[startIndex(p, vs)].src, 1200));
+      });
+    }, 800);
+    // A swatch someone points at or tabs to: fetch all of that color's views.
+    fields.querySelectorAll(".shop-swatch input").forEach(function (input) {
+      function all() {
+        var ci = p.options.findIndex(function (o) { return o.type === "color"; });
+        var trial = ids(); trial[ci] = Number(input.value);
+        var v = findVariant(p, trial) || p.variants.find(function (x) { return x.options.indexOf(Number(input.value)) !== -1; });
+        if (v) viewsFor(p, v.id).forEach(function (im) { warm(px(im.src, 1200)); warm(px(im.src, 240)); });
+      }
+      input.parentNode.addEventListener("pointerenter", all);
+      input.addEventListener("focus", all);
+    });
+
     // Three more pieces from the same collection, starting after this one
     // so every page shows a different set; topped up from the rest.
     var same = catalog.products.filter(function (x) { return collectionOf(x).key === pc.key; });
@@ -532,7 +595,7 @@
     bag.forEach(function (l, i) {
       var info = loaded ? lineInfo(l) : null;
       var li = el("li", { class: "shop-line" });
-      if (info && info.img) li.appendChild(el("img", { src: info.img.src, alt: "", width: "72", height: "72", loading: "lazy" }));
+      if (info && info.img) li.appendChild(el("img", { src: px(info.img.src, 160), alt: "", width: "72", height: "72", loading: "lazy" }));
       var meta = el("div", { class: "shop-line-meta" });
       var t = el("p", { class: "shop-line-title" });
       if (info) t.appendChild(el("a", { href: "/merch/" + info.p.slug }, info.p.name));
