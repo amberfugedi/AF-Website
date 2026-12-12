@@ -13,7 +13,7 @@
   <meta name="robots" content="noindex, nofollow">
 
   <title>Merch by af. &#8212; the made you look. collection</title>
-  <meta name="description" content="Merch by Amber Fugedi. The made you look. collection: heavyweight tees, hoodies, a crewneck, beanies and mugs, each with a pair of eyes somewhere on it.">
+  <meta name="description" content="Merch by Amber Fugedi. The made you look. collection: heavyweight tees, hoodies, a crewneck, caps, beanies and mugs, each with a pair of eyes somewhere on it.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="/styles.css">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body class="page-sub page-shop">
+<body class="page-sub page-shop" data-shop="grid">
 
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="aura" aria-hidden="true">
@@ -87,54 +87,24 @@
       <div class="wrap">
         <p class="shop-badge" data-shop-badge hidden>Preview · not public</p>
         <h1>Merch by <span class="tab-em tab-butter">af.</span></h1>
-        <p class="section-lede">Heavyweight tees, hoodies, a crewneck, beanies and mugs, printed to order and shipped anywhere in the US.</p>
-        <p class="shop-bag-link reveal"><a class="arrow-link" href="#bag" data-bag-link>Your bag<span data-bag-count></span></a></p>
+        <p class="section-lede">Heavyweight tees, hoodies, a crewneck, caps, beanies, mugs and more, printed to order and shipped anywhere in the US.</p>
       </div>
     </header>
-
-    <section class="shop-placed" data-placed hidden aria-labelledby="placed-title" tabindex="-1">
-      <div class="wrap">
-        <div class="shop-placed-panel">
-          <h2 id="placed-title">Order placed.</h2>
-          <p>Thank you. A receipt is on its way to the email address you used at checkout. Everything is printed to order, so it leaves the printer in a few business days, and a tracking email follows when it ships.</p>
-          <p class="shop-note">Anything wrong with your order: <a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a>.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="shop-collection" aria-labelledby="collection-title">
       <div class="wrap">
         <h2 class="section-title reveal" id="collection-title">made you look.</h2>
         <p class="section-lede reveal shop-collection-lede">Each piece has a pair of eyes on it somewhere, and some of them watch the people standing behind you.</p>
-        <div class="shop-grid" data-shop-grid aria-live="polite">
+        <div class="shop-grid" data-shop-grid>
           <p class="shop-status" data-shop-status>Loading the collection…</p>
         </div>
         <noscript><p class="shop-status">The shop needs JavaScript to choose sizes and check out. To order without it, email <a href="mailto:amberfugedi@gmail.com">amberfugedi@gmail.com</a>.</p></noscript>
       </div>
     </section>
 
-    <section class="shop-bag-section" id="bag" aria-labelledby="bag-title" tabindex="-1">
-      <div class="wrap">
-        <div class="shop-bag">
-          <h2 class="section-title" id="bag-title">Your <span class="tab-em tab-blush">bag</span></h2>
-          <p class="shop-empty" data-bag-empty>Nothing in it yet.</p>
-          <ul class="shop-lines" data-bag-lines></ul>
-          <dl class="shop-totals" data-bag-totals hidden>
-            <div><dt>Subtotal</dt><dd data-bag-subtotal></dd></div>
-            <div><dt>Shipping, anywhere in the US</dt><dd data-bag-shipping></dd></div>
-          </dl>
-          <p class="shop-error" data-bag-error role="alert" hidden></p>
-          <div class="cta-row" data-bag-actions hidden>
-            <button class="btn btn-primary btn-arrow" type="button" data-checkout>Check out</button>
-          </div>
-          <p class="shop-note" data-bag-note hidden>Payment is handled by Stripe, where you can add a discount code<span data-tax-note hidden> and sales tax is added for your address</span>. US addresses only for now.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="shop-ships" aria-labelledby="ships-title">
       <div class="wrap">
-        <h2 class="section-title reveal" id="ships-title">How it ships</h2>
+        <h2 class="section-title reveal" id="ships-title">How it <span class="tab-em tab-blush">ships</span></h2>
         <ul class="shop-facts reveal">
           <li><h3>Printed to order</h3><p>Nothing sits in a warehouse. Your piece is printed or embroidered when you order it, by a print partner in the US, through Printify.</p></li>
           <li><h3>One shipping price</h3><p>A single flat rate per order to any US address, however many pieces are in the bag. Most orders arrive in one to two weeks.</p></li>
@@ -142,6 +112,7 @@
         </ul>
       </div>
     </section>
+    <a class="shop-bag-pin" href="/merch/bag">Bag<span data-bag-count></span></a>
   </main>
 
   <!-- ============ SHARED FOOTER — keep in sync across all pages ============

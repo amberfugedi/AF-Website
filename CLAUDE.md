@@ -5,11 +5,13 @@ consultant, CT). Twenty-five plain HTML pages + shared `styles.css`/
 `main.js`. No framework, no build step. Only external dependency:
 Google Fonts.
 
-The exception is the merch shop: `/merch` (`merch.html`, `shop.js`,
-unlisted) plus three Netlify Functions in `netlify/` that talk to
-Printify and Stripe. Keys live in Netlify env vars, never in the repo.
-`merch.html` carries the shared nav/footer too, so it is a twenty-sixth
-page to keep in sync. Setup and launch steps: TODO.md section 1c.
+The exception is the merch shop, unlisted: `/merch` (`merch.html`),
+`/merch/<product>` (`merch-product.html`, one template for every
+product) and `/merch/bag` (`merch-bag.html`), all driven by `shop.js`,
+plus three Netlify Functions in `netlify/` that talk to Printify and
+Stripe. Keys live in Netlify env vars, never in the repo. The three
+merch pages carry the shared nav/footer too, so they are pages
+twenty-six to twenty-eight to keep in sync. Setup and launch steps: TODO.md section 1c.
 
 Sixteen of those are the original pages. The other nine are the case
 study pages, `work-<slug>.html`, each served at `/projects/<slug>`.

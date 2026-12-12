@@ -135,13 +135,26 @@ export async function verifyStripeSignature(rawBody, header, toleranceSec = 300)
 
 // ---- Catalog ----------------------------------------------------------
 
+// Every product title starts with the collection name. The page heading
+// already says it, so the display name drops it; the slug for the
+// product's own page (/merch/<slug>) is made from what is left.
+const COLLECTION_PREFIX = /^made you look\.\s*/i;
+export function displayName(title = '') {
+  return title.replace(COLLECTION_PREFIX, '').trim() || title;
+}
+export function slugFor(title = '') {
+  return displayName(title).toLowerCase()
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
+}
+
 // The public shape of one product: what the shop page needs and nothing
 // else. Cost (what Printify charges Amber) is deliberately dropped.
 export function publicProduct(p) {
   const enabled = (p.variants || []).filter((v) => v.is_enabled !== false && v.is_available !== false);
   const used = new Set(enabled.flatMap((v) => v.options));
   const options = (p.options || []).map((o) => ({
-    name: o.type === 'color' ? 'Colour' : o.type === 'size' ? 'Size' : o.name,
+    name: o.type === 'color' ? 'Color' : o.type === 'size' ? 'Size' : o.name,
     type: o.type,
     values: o.values.filter((v) => used.has(v.id)).map((v) => ({ id: v.id, title: v.title, hex: v.colors?.[0] })),
   })).filter((o) => o.values.length)
@@ -155,6 +168,8 @@ export function publicProduct(p) {
   return {
     id: p.id,
     title: p.title,
+    name: displayName(p.title),
+    slug: slugFor(p.title),
     description: p.description?.replace(/<[^>]+>/g, '') || '',
     options,
     variants: enabled.map((v) => ({ id: v.id, title: v.title, price: v.price, options: v.options, isDefault: !!v.is_default })),

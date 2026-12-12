@@ -182,6 +182,23 @@ ignores any session without `metadata.kind = merch`.
 
 ### Before it goes public
 
+- [ ] **Products are locked in Printify** (found 2026-12-12). The AF shop
+      is a custom integration: on publish, Printify locks a product until
+      the store confirms the listing, and nothing confirms it yet, so
+      the products cannot be edited (API or dashboard). Decide how to
+      confirm: by hand per product, or let the site do it (each listing's
+      address would be `/merch/<slug>`).
+- [ ] **Product names** — proposed customer-facing names are waiting on
+      Amber's review (wordmark hoodie, look back hoodie, embroidered
+      crewneck, pastel tee, back of your head tee, embroidered cap, tote
+      bag, two-tone mug, almond mug, cuff beanie, wool beanie, pocket
+      mirror). Renaming changes the product's `/merch/<slug>` address.
+- [ ] **Description fixes** approved but blocked by the lock: pastel
+      tee says three colorways (five are on sale: add chambray and
+      island reef), and "coloured" → "colored" on the two-tone mug.
+- [ ] Mirror and both beanies have only flat Printify drawings, no
+      product photos. Add real photos or mockups, or hide them.
+
 - [ ] Returns / replacements policy for merch, then replace the
       `{{ADJUST}}` in `merch.html` ("If something is wrong") and add
       merch terms to `/terms`.
