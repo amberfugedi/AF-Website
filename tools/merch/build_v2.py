@@ -101,19 +101,20 @@ i = DPI  # one inch
 FW, FH, BW, BH = 4200, 2799, 4200, 4800
 # "Look back": eyes 10 in wide across the upper back, wordmark 5.5 in under.
 eyes_h = EYES.height * 10 * i / EYES.width
-write("hoodie-back-eyes-cream", BW, BH,
-      [top_placed(EYES, BW / 2, 1.5 * i, 10 * i),
-       top_placed(WORDMARK, BW / 2, 1.5 * i + eyes_h + 0.75 * i, 5.5 * i)], "cream")
-# Front: af. 1.1 in tall on the wearer's left chest (viewer's right).
-write("hoodie-front-af-cream", FW, FH,
-      [placed(AF, FW * 0.70, 2.0 * i, height_px=1.1 * i)], "cream")
-# Wordmark hoodie: 9 in across the chest; af. 0.8 in tall on the back.
-write("hoodie-front-wordmark-ink", FW, FH,
-      [placed(WORDMARK, FW / 2, 3.0 * i, width_px=9 * i)], "ink")
-# The hood covers the top of the back canvas, so the af. sits 2.6 in down,
-# just below where the hood falls.
-write("hoodie-back-af-ink", BW, BH,
-      [placed(AF, BW / 2, 2.6 * i, height_px=0.8 * i)], "ink")
+for ink in ("cream", "ink"):
+    write(f"hoodie-back-eyes-{ink}", BW, BH,
+          [top_placed(EYES, BW / 2, 1.5 * i, 10 * i),
+           top_placed(WORDMARK, BW / 2, 1.5 * i + eyes_h + 0.75 * i, 5.5 * i)], ink)
+    # Front: af. 1.1 in tall on the wearer's left chest (viewer's right).
+    write(f"hoodie-front-af-{ink}", FW, FH,
+          [placed(AF, FW * 0.70, 2.0 * i, height_px=1.1 * i)], ink)
+    # Wordmark hoodie: 9 in across the chest; af. 0.8 in tall on the back.
+    write(f"hoodie-front-wordmark-{ink}", FW, FH,
+          [placed(WORDMARK, FW / 2, 3.0 * i, width_px=9 * i)], ink)
+    # The hood covers the top of the back canvas, so the af. sits 2.6 in
+    # down, just below where the hood falls.
+    write(f"hoodie-back-af-{ink}", BW, BH,
+          [placed(AF, BW / 2, 2.6 * i, height_px=0.8 * i)], ink)
 
 # Tee, Comfort Colors 1717 (blueprint 706, Printful). Canvas at L 4500x5100.
 # "Eyes in the back of your head": eyes 4 in wide, 1.25 in under the collar.
@@ -131,18 +132,18 @@ for ink in ("ink", "cream", "burgundy", "olive"):
 
 # Crewneck, Comfort Colors 1566 (blueprint 1296, Monster Digital).
 # Embroidered wordmark, centre chest, 1200x1200 (4 in): 4 in wide.
-for ink in ("cream", "ink"):
+for ink in ("cream", "ink", "burgundy"):
     write(f"crew-chest-wordmark-{ink}", 1200, 1200,
           [placed(WORDMARK, 600, 600, width_px=4 * i - 20)], ink)
 # Back: af. 0.8 in under the collar (printed). Canvas at L 4200x4800.
-for ink in ("cream", "ink"):
+for ink in ("cream", "ink", "burgundy"):
     write(f"crew-back-af-{ink}", 4200, 4800,
           [placed(AF, 2100, 1.2 * i, height_px=0.8 * i)], ink)
 
 # Beanies. Stitch is the embroidery-safe cut. The beanie carries no af.
 # AS Colour 1115 wool blend (10861, Fulfill Engine): 1500x705 = 5 x 2.35 in.
 # AS Colour 1107 cuff (5385, Printify Choice): 1200x675 = 4 x 2.25 in.
-for ink in ("cream", "ink"):
+for ink in ("cream", "ink", "burgundy"):
     write(f"beanie-wool-wordmark-{ink}", 1500, 705,
           [placed(WORDMARK, 750, 352, width_px=4.0 * i)], ink)
     write(f"beanie-cuff-wordmark-{ink}", 1200, 675,
@@ -161,6 +162,7 @@ write("mug-almond-burgundy", W, H,
 # Accent mug (1151, Printify Choice) 2538x1211: stacked wordmark on one face,
 # af. small on the opposite face.
 W, H = 2538, 1211
-write("mug-accent-burgundy", W, H,
-      [placed(STACK, W * 0.75, H / 2, height_px=H * 0.74),
-       placed(AF, W * 0.25, H / 2, height_px=H * 0.13)], "burgundy")
+for ink in ("burgundy", "ink"):
+    write(f"mug-accent-{ink}", W, H,
+          [placed(STACK, W * 0.75, H / 2, height_px=H * 0.74),
+           placed(AF, W * 0.25, H / 2, height_px=H * 0.13)], ink)
