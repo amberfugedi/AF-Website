@@ -55,6 +55,56 @@
     "6b1cb6fcb0f79b8c1a0a2266": "person-3-front",   // tote bag
     "6b1cb6f932f8c4fad2021411": "person-2-front"    // cap
   };
+  // Size guides: garment measurements laid flat, in inches, from the
+  // print providers' charts. Every garment here is unisex. Keyed by
+  // product id, like VIEW; a product missing here shows no guide.
+  var GARMENT = {
+    cc1566: { name: "Comfort Colors 1566 crewneck", tol: "1.5",
+      cols: ["Chest width", "Length", "Sleeve"],
+      rows: { S: [21, 27.5, 31.5], M: [23, 28.5, 33.5], L: [25, 29.5, 35.3], XL: [26.5, 30.5, 36.8], "2XL": [28, 31.5, 38.3], "3XL": [29.5, 32.5, 39.3] } },
+    cc1717: { name: "Comfort Colors 1717 tee", tol: "1.5",
+      cols: ["Chest width", "Length", "Sleeve"],
+      rows: { S: [18.3, 26.6, 16.3], M: [20.3, 28, 17.8], L: [22, 29.4, 19], XL: [24, 30.8, 20.5], "2XL": [26, 31.6, 21.8], "3XL": [27.8, 32.5, 23.3] } },
+    ls19001: { name: "Lane Seven heavyweight hoodie", tol: "1",
+      cols: ["Chest width", "Length"],
+      rows: { S: [21, 28.5], M: [23, 29.5], L: [24.5, 30.5], XL: [26.5, 31.5], "2XL": [27.5, 32.5], "3XL": [28.5, 33.5] } }
+  };
+  var SIZES = {
+    "6b1cbf9232f8c4fad2021e9e": "cc1566",  // crewneck
+    "6b1cbf7032f8c4fad2021e6e": "cc1717",  // pastel logo tee
+    "6b1cbf5332f8c4fad2021e58": "cc1717",  // back of your head tee
+    "6b1cbe8bcf8c3ed42d00dd03": "ls19001", // logo hoodie
+    "6b1cbe71fe65ec61e60faced": "ls19001"  // look back hoodie
+  };
+  // The guide under the Size menu: unisex note, then the table for the
+  // sizes this product sells.
+  function sizeGuide(p, sizeOption) {
+    var g = GARMENT[SIZES[p.id]];
+    if (!g) return null;
+    var d = el("details", { class: "shop-size" });
+    d.appendChild(el("summary", null, "Size guide"));
+    d.appendChild(el("p", null, "Unisex sizes with a relaxed fit, cut like men's sizes. If you usually wear women's sizes, go one size down for a closer fit, or take your usual size for the roomier look in the photos."));
+    var t = el("table");
+    t.appendChild(el("caption", null, g.name + ", measured flat in inches"));
+    var hr = el("tr");
+    hr.appendChild(el("th", { scope: "col" }, "Size"));
+    g.cols.forEach(function (c) { hr.appendChild(el("th", { scope: "col" }, c)); });
+    var thead = el("thead"); thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    sizeOption.values.forEach(function (v) {
+      var r = g.rows[v.title];
+      if (!r) return;
+      var tr = el("tr");
+      tr.appendChild(el("th", { scope: "row" }, v.title));
+      r.forEach(function (n) { tr.appendChild(el("td", null, String(n))); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    var wrapT = el("div", { class: "shop-size-table" }); wrapT.appendChild(t);
+    d.appendChild(wrapT);
+    d.appendChild(el("p", { class: "shop-size-note" }, "Chest width is measured straight across, armpit to armpit. To compare, lay a top that fits you well flat and measure it the same way. Each piece can vary by about " + g.tol + " inch" + (g.tol === "1" ? "" : "es") + "."));
+    return d;
+  }
   function colorOf(p, variantId) {
     var c = p.options.find(function (o) { return o.type === "color"; });
     var v = p.variants.find(function (x) { return x.id === variantId; });
@@ -134,7 +184,8 @@
   // Printify's views for a variant, after the lifestyle photo when there is one.
   // The on-model shot, then the lifestyle photo, lead; plain views follow.
   function viewsFor(p, variantId, plain) {
-    var v = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1; });
+    // The size chart image is left out: the size guide shows it as a table.
+    var v = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && !/camera_label=size-chart$/.test(im.src); });
     if (plain) return v;
     var lead = [];
     var cam = MODEL[p.id];
@@ -474,7 +525,8 @@
         fields.appendChild(fs);
       } else {
         var wrap = el("label", { class: "shop-select" });
-        wrap.appendChild(el("span", null, o.name));
+        // Every garment with a size guide is unisex: say so on the label.
+        wrap.appendChild(el("span", null, o.name + (o.type === "size" && SIZES[p.id] ? " (unisex)" : "")));
         var sel = el("select", { name: "o" + i });
         o.values.forEach(function (val) {
           var opt = el("option", { value: String(val.id) }, val.title);
@@ -484,6 +536,10 @@
         sel.addEventListener("change", function () { chosen[i] = Number(sel.value); sync(); });
         wrap.appendChild(sel);
         fields.appendChild(wrap);
+        if (o.type === "size") {
+          var guide = sizeGuide(p, o);
+          if (guide) fields.appendChild(guide);
+        }
       }
     });
 

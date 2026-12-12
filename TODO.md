@@ -237,6 +237,12 @@ ignores any session without `metadata.kind = merch`.
       "Only this collection" links appear; `/merch?collection=<key>`
       links straight to one (use it in a campaign's links). Product
       pages take their title and breadcrumb from their collection.
+- [x] Size guide (2026-12-12): every garment is unisex (Comfort Colors
+      1566 and 1717, Lane Seven hoodie). The Size label says "(unisex)",
+      and a Size guide under it gives fit advice for women's sizes plus
+      a measurement table (`GARMENT` and `SIZES` in `shop.js`, from the
+      providers' charts). A new garment needs its rows added there. The
+      size-chart image is no longer in the gallery.
 - [x] Two-tone mug lettering matches the mug color (2026-12-12):
       burgundy on Maroon, near-black on Black, deep blue (#1F5E96) on
       Light Blue, pink (#B04E62) on Pink. One product, four print areas

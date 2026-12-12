@@ -10421,6 +10421,21 @@ footer p,
 .shop-form .btn { align-self: flex-start; }
 .shop-form .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .shop-fixed { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
+/* Size guide under the Size menu: a native disclosure, no motion. */
+.shop-size { font-size: var(--fs-small); line-height: 1.55; color: var(--body); }
+.shop-size > summary {
+  cursor: pointer; width: fit-content; min-height: 44px; display: flex; align-items: center;
+  font-weight: 600; color: var(--coral-deep); text-decoration: underline; text-underline-offset: 3px;
+}
+.shop-size > summary:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; border-radius: 4px; }
+.shop-size p { margin: 4px 0 12px; max-width: 60ch; }
+.shop-size .shop-size-note { margin: 12px 0 0; color: var(--muted); }
+.shop-size-table { overflow-x: auto; }
+.shop-size table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.shop-size caption { text-align: left; font-weight: 600; color: var(--ink); padding-bottom: 6px; }
+.shop-size th, .shop-size td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.shop-size thead th { color: var(--ink); font-weight: 600; }
+.shop-size tbody th { color: var(--ink); font-weight: 600; }
 .shop-swatches { border: 0; margin: 0; padding: 0; min-width: 0; }
 .shop-swatches legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-small); line-height: 1.4; font-weight: 600; color: var(--ink); }
 .shop-swatch-name { font-weight: 400; color: var(--muted); }
