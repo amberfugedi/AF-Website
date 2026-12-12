@@ -10,15 +10,19 @@ import { getProduct, stripe, json, SITE, MAX_LINES, MAX_QTY } from '../lib/shop.
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
 
-  let items;
+  let items, page;
   try {
-    ({ items } = await req.json());
+    ({ items, page } = await req.json());
   } catch {
     return json({ error: 'Bad request' }, 400);
   }
   if (!Array.isArray(items) || !items.length || items.length > MAX_LINES) {
     return json({ error: `Your bag needs between 1 and ${MAX_LINES} items.` }, 400);
   }
+
+  // Stripe sends the buyer back to the collection they bought from. Only
+  // a /shop/<slug> path is accepted, so this cannot become an open redirect.
+  page = /^\/shop\/[a-z0-9-]{1,60}$/.test(page || '') ? page : '/shop/made-you-look';
 
   const livemode = (process.env.SHOP_MODE || 'test') === 'live';
   const lines = [];
@@ -51,8 +55,8 @@ export default async (req) => {
 
   const params = {
     mode: 'payment',
-    success_url: `${SITE}/shop?order=placed`,
-    cancel_url: `${SITE}/shop`,
+    success_url: `${SITE}${page}?order=placed`,
+    cancel_url: `${SITE}${page}`,
     billing_address_collection: 'auto',
     shipping_address_collection: { allowed_countries: { 0: 'US' } },
     phone_number_collection: { enabled: 'true' },

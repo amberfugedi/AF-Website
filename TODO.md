@@ -118,14 +118,14 @@ four things go together:
 
 ---
 
-## 1c. made you look. shop (/shop, built 2026-12-12)
+## 1c. made you look. shop (/shop/made-you-look, built 2026-12-12)
 
-Unlisted preview: `/shop` is noindex, not in the sitemap, linked from
+Unlisted preview: `/shop/made-you-look` is noindex, not in the sitemap, linked from
 nowhere. Catalog is read live from the Printify "AF" shop (id 30109143,
 custom integration). Checkout is Stripe Checkout opened by a Netlify
 Function; a second function takes Stripe's webhook and creates the
 Printify order. Code: `netlify/functions/shop-*.mjs`, `netlify/lib/shop.mjs`,
-`shop.html`, `shop.js`, the `shop-*` block at the end of `styles.css`.
+`shop-made-you-look.html`, `shop.js`, the `shop-*` block at the end of `styles.css`.
 
 Decisions (Amber, 2026-12-12): automatic order flow; unlisted preview
 first; live orders go **straight to production**; one flat US shipping
@@ -157,10 +157,10 @@ ignores any session without `metadata.kind = merch`.
 
 ### Rehearse in test mode
 
-- [ ] Open `/shop` on the deploy. Badge reads "Stripe test mode".
+- [ ] Open `/shop/made-you-look` on the deploy. Badge reads "Stripe test mode".
 - [ ] Add two items, check out with 4242 4242 4242 4242, a real US
       address format, a test email.
-- [ ] Land back on `/shop` with "Order placed." and an empty bag.
+- [ ] Land back on `/shop/made-you-look` with "Order placed." and an empty bag.
 - [ ] In Printify → Orders, a **"TEST Stripe …"** order is on hold. Test
       orders are never sent to production. Delete it.
 - [ ] Netlify → Functions → shop-webhook log shows the order id.
@@ -168,7 +168,7 @@ ignores any session without `metadata.kind = merch`.
 ### Before it goes public
 
 - [ ] Returns / replacements policy for merch, then replace the
-      `{{ADJUST}}` in `shop.html` ("If something is wrong") and add
+      `{{ADJUST}}` in `shop-made-you-look.html` ("If something is wrong") and add
       merch terms to `/terms`.
 - [ ] `/privacy`: say that shipping name, address, email and phone go
       to Stripe and Printify to fulfil the order.
@@ -176,8 +176,12 @@ ignores any session without `metadata.kind = merch`.
       (blossom, orchid, chalky mint) but five are enabled (also Island
       Reef and Chambray). Fix one or the other in Printify.
 - [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),
-      drop the robots noindex in `shop.html`, add `/shop` to the nav Shop
-      menu and footer Shop column on every page, and to `sitemap.xml`.
+      drop the robots noindex in `shop-made-you-look.html`, add
+      `/shop/made-you-look` to the nav Shop menu and footer Shop column on every page, and to `sitemap.xml`.
+- [ ] Bare `/shop` 404s for now. When it goes public, build it as the
+      hub (courses and collections) or redirect it. A new collection is
+      a copy of the page with a new `data-collection` Printify tag and a
+      `/shop/<slug>` rule in `_redirects`.
 
 ---
 

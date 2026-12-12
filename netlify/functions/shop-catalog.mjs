@@ -1,11 +1,13 @@
-// GET /api/shop/catalog
+// GET /api/shop/catalog[?tag=<printify tag>]
+// With a tag, only products carrying that Printify tag: one collection.
 // The made you look. collection, read live from Printify so the page can
 // never show a price or colour that checkout would then refuse. Only
 // visible products are listed. Cached at the edge for five minutes.
 
 import { printify, publicProduct, json, SHOP_ID } from '../lib/shop.mjs';
 
-export default async () => {
+export default async (req) => {
+  const tag = new URL(req.url).searchParams.get('tag');
   try {
     const all = [];
     for (let page = 1; page <= 5; page++) {
@@ -13,7 +15,8 @@ export default async () => {
       all.push(...(res.data || []));
       if (!res.last_page || page >= res.last_page) break;
     }
-    const products = all.filter((p) => p.visible !== false && !p.is_deleted).map(publicProduct)
+    const products = all.filter((p) => p.visible !== false && !p.is_deleted)
+      .filter((p) => !tag || (p.tags || []).includes(tag)).map(publicProduct)
       .filter((p) => p.variants.length);
     return json({
       products,

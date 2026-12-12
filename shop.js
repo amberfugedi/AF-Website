@@ -1,4 +1,5 @@
-/* made you look. shop — /shop only.
+/* Shop collection pages, /shop/<collection>. The page names its
+   collection in <body data-collection>, which is a Printify tag.
    The catalog comes live from /api/shop/catalog (Printify behind a
    Netlify Function), the bag lives in localStorage, and checkout hands
    the bag to /api/shop/checkout, which re-prices it and opens Stripe.
@@ -274,7 +275,7 @@
     fetch("/api/shop/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ items: bag }),
+      body: JSON.stringify({ items: bag, page: window.location.pathname }),
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
@@ -304,7 +305,8 @@
 
   // ---- load -------------------------------------------------------------
   renderBag();
-  fetch("/api/shop/catalog")
+  var tag = document.body.getAttribute("data-collection");
+  fetch("/api/shop/catalog" + (tag ? "?tag=" + encodeURIComponent(tag) : ""))
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
     .then(function (data) {
       catalog = data;
