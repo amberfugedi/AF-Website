@@ -205,6 +205,23 @@ ignores any session without `metadata.kind = merch`.
       real wordmark artwork laid over the lid or cuff: close, not a photo
       of the product. Replace those three with real photos when samples
       arrive.
+- [x] People in the photos (2026-12-12). The crewneck, both tees, the
+      tote and the cap lead with Printify's own on-model shots, which
+      exist in every color (`MODEL` in `shop.js`). The hoodies, beanies,
+      mugs and mirror lead with AI photos of people (Recraft image edit
+      from the Printify render). Wherever the model changed the
+      lettering, the real wordmark was laid back on: as stitched thread
+      on the beanies, as print on the hoodie and almond mug. The earlier
+      scene is now each one's second photo (`-2.webp`). These people do
+      not exist: swap in photos of real customers or samples once you
+      have them.
+- [x] Embroidery shows as thread: satin texture and raised edges on the
+      beanie, cap and crewneck photos. Printify's own beanie views are
+      flat drawings; they now sit behind the photos.
+- [x] Shop images load through Netlify's image CDN (`netlify.toml`,
+      `px()` in `shop.js`): Printify sends mockups uncached. Printify
+      renders a mockup the first time it is asked for (5-15s); if a
+      product is edited in Printify, open each color once to warm it.
 
 - [x] Policy decided 2026-12-12: all sales final, no returns or refunds.
       Shown on the bag page, the product pages and above Stripe's Pay

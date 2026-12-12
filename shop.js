@@ -25,24 +25,26 @@
     "6b1cbf5332f8c4fad2021e58": "back"   // back of your head tee: eyes under the back collar
   };
 
-  // Lifestyle photos (Recraft scenes around the real Printify render, in
-  // merch-photos/). Each shows one color, so it leads the gallery only for
-  // that color; every other color opens on Printify's own views. Keyed by
-  // product id, like VIEW.
+  // Lifestyle photos in merch-photos/: AI scenes with the real artwork laid
+  // on. The first shows people wearing or holding the piece; a second, when
+  // listed, is shown next and on card hover. Each shows one color, so they
+  // lead the gallery only for that color; other colors open on Printify's
+  // views. Keyed by product id, like VIEW.
   var PHOTO = {
-    "6b1cbe8bcf8c3ed42d00dd03": ["logo-hoodie", "White"],
-    "6b1cbe71fe65ec61e60faced": ["look-back-hoodie", "Mushroom"],
+    "6b1cbe8bcf8c3ed42d00dd03": ["logo-hoodie", "White", 2],
+    "6b1cbe71fe65ec61e60faced": ["look-back-hoodie", "Mushroom", 2],
     "6b1cbf9232f8c4fad2021e9e": ["embroidered-logo-crewneck", "Blue Spruce"],
     "6b1cbf7032f8c4fad2021e6e": ["pastel-logo-tee", "Island Reef"],
     "6b1cbf5332f8c4fad2021e58": ["back-of-your-head-tee", "Butter"],
-    "6b1cbfac32f8c4fad2021ece": ["two-tone-mug", "Black"],
-    "6b1cbfa87771576db509a194": ["almond-mug", "Almond"],
-    "6b1cbfa5b0f79b8c1a0a2c49": ["cuff-beanie", "Army"],
-    "6b1cbfa32f6c15917a061abb": ["wool-beanie", "Athletic Heather"],
+    "6b1cbfac32f8c4fad2021ece": ["two-tone-mug", "Black", 2],
+    "6b1cbfa87771576db509a194": ["almond-mug", "Almond", 2],
+    "6b1cbfa5b0f79b8c1a0a2c49": ["cuff-beanie", "Army", 2],
+    "6b1cbfa32f6c15917a061abb": ["wool-beanie", "Athletic Heather", 2],
     "6b1cb6f932f8c4fad2021411": ["embroidered-eyes-cap", "White"],
     "6b1cb6fcb0f79b8c1a0a2266": ["eyes-tote-bag", "Natural"],
-    "6b1cb6fe51a291182e00e5af": ["pocket-mirror", null]
+    "6b1cb6fe51a291182e00e5af": ["pocket-mirror", null, 2]
   };
+
   // On-model photos: Printify renders these for every color, so they lead
   // the gallery and the card whichever color is chosen. The camera label
   // names the shot. Keyed by product id, like VIEW.
@@ -60,11 +62,15 @@
     var val = c.values.find(function (x) { return v.options.indexOf(x.id) !== -1; });
     return val ? val.title : null;
   }
-  function photoFor(p, variantId) {
+  function photosFor(p, variantId) {
     var ph = PHOTO[p.id];
-    if (!ph) return null;
-    if (ph[1] && colorOf(p, variantId) !== ph[1]) return null;
-    return { src: "/merch-photos/" + ph[0] + ".webp", variants: [variantId], lifestyle: true };
+    if (!ph) return [];
+    if (ph[1] && colorOf(p, variantId) !== ph[1]) return [];
+    var out = [];
+    for (var n = 1; n <= (ph[2] || 1); n++) {
+      out.push({ src: "/merch-photos/" + ph[0] + (n > 1 ? "-" + n : "") + ".webp", variants: [variantId], lifestyle: true });
+    }
+    return out;
   }
 
   // ---- helpers ------------------------------------------------------------
@@ -133,9 +139,7 @@
       var k = v.findIndex(function (im) { return im.src.slice(-(cam.length + 13)) === "camera_label=" + cam; });
       if (k !== -1) lead.push(Object.assign({}, v.splice(k, 1)[0], { lifestyle: true }));
     }
-    var ph = photoFor(p, variantId);
-    if (ph) lead.push(ph);
-    return lead.concat(v);
+    return lead.concat(photosFor(p, variantId), v);
   }
   function startIndex(p, views) {
     if (views[0] && views[0].lifestyle) return 0;
@@ -153,11 +157,12 @@
     if (m.Embroidered && m.Printed) return "Embroidered + printed";
     return m.Embroidered ? "Embroidered" : m.Printed ? "Printed" : "";
   }
-  // The photo a card shows on hover: the other side of the piece.
-  // With a lifestyle photo up front, hover shows the plain product view.
+  // The photo a card shows on hover: a second lifestyle photo when there
+  // is one, else the plain product view, else the other side of the piece.
   function hoverImage(p, variantId) {
-    var lead = viewsFor(p, variantId)[0];
-    if (lead && lead.lifestyle) return cardImage(p, variantId, true);
+    var all = viewsFor(p, variantId);
+    if (all[1] && all[1].lifestyle) return all[1];
+    if (all[0] && all[0].lifestyle) return cardImage(p, variantId, true);
     var v = viewsFor(p, variantId);
     if (v.length < 2) return null;
     var first = startIndex(p, v);
