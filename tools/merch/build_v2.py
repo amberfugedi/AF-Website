@@ -218,3 +218,9 @@ def write_filled(name, W, H, items, ink, ground):
 
 write_filled("mirror-lid-stack", 750, 750,
              [placed(STACK, 375, 375, width_px=750 * 0.52)], "cream", "burgundy")
+
+# Printed sleeve af. for the tees (left_sleeve, DTG, 1050x1050 = 3.5 in),
+# tried 2026-12-12 as a cheaper alternative to the embroidered one.
+for ink in ("ink", "cream", "burgundy", "olive"):
+    write(f"sleeve-print-af-{ink}", 1050, 1050,
+          [placed(AF, 525, 525, height_px=0.9 * i)], ink)
