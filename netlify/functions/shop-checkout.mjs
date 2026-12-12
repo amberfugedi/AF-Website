@@ -7,6 +7,14 @@
 
 import { getProduct, stripe, json, SITE, MAX_LINES, MAX_QTY } from '../lib/shop.mjs';
 
+// Stripe Tax product codes. Clothing (tees, hoodies, the crewneck, the
+// beanies) is taxed differently from general goods in several states.
+const CLOTHING = ['t-shirt', 'hoodie', 'crewneck', 'sweatshirt', 'beanie'];
+function taxCode(p) {
+  const tags = (p.tags || []).map((t) => String(t).toLowerCase());
+  return tags.some((t) => CLOTHING.includes(t)) ? 'txcd_30011000' : 'txcd_99999999';
+}
+
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
 
@@ -55,6 +63,9 @@ export default async (req) => {
 
   const params = {
     mode: 'payment',
+    // Codes are created in Stripe (Product catalog → Coupons → Promotion
+    // codes); Checkout shows the field.
+    allow_promotion_codes: 'true',
     success_url: `${SITE}${page}?order=placed`,
     cancel_url: `${SITE}${page}`,
     billing_address_collection: 'auto',
@@ -65,6 +76,8 @@ export default async (req) => {
         shipping_rate_data: {
           type: 'fixed_amount',
           display_name: 'Standard shipping',
+          tax_behavior: 'exclusive',
+          tax_code: 'txcd_92010001', // shipping
           fixed_amount: { amount: String(Number(process.env.SHOP_SHIPPING_CENTS || 800)), currency: 'usd' },
           delivery_estimate: {
             minimum: { unit: 'business_day', value: 5 },
@@ -80,9 +93,12 @@ export default async (req) => {
       price_data: {
         currency: 'usd',
         unit_amount: String(v.price),
+        // Prices are before tax; Stripe Tax adds it on top when it is on.
+        tax_behavior: 'exclusive',
         product_data: {
           name: p.title,
           description: v.title,
+          tax_code: taxCode(p),
           images: image ? { 0: image } : undefined,
           metadata: { printify_product: p.id, printify_variant: String(v.id) },
         },

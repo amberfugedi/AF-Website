@@ -21,6 +21,7 @@ export default async (req) => {
     return json({
       products,
       shipping: Number(process.env.SHOP_SHIPPING_CENTS || 800),
+      tax: process.env.SHOP_AUTOMATIC_TAX === '1',
       mode: (process.env.SHOP_MODE || 'test') === 'live' ? 'live' : 'test',
     }, 200, {
       'cache-control': 'public, max-age=60',

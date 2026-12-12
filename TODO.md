@@ -150,8 +150,23 @@ ignores any session without `metadata.kind = merch`.
 - [ ] `SHOP_SHIPPING_CENTS` — flat US rate in cents. Defaults to 800 ($8).
       Printify's own standard US rate for a hoodie is close to that on
       one item; check it against the heaviest likely order.
-- [ ] Sales tax: decide whether to turn on Stripe Tax
-      (`SHOP_AUTOMATIC_TAX=1`, after registering in Stripe Tax).
+- [ ] **Sales tax (Stripe Tax).** Code is ready (2026-12-12): prices and
+      shipping are tax-exclusive, clothing is coded `txcd_30011000`,
+      mugs `txcd_99999999`, shipping `txcd_92010001`. In Stripe → Tax:
+      set the origin address (CT), add the Connecticut registration
+      and any others your accountant names, then set
+      `SHOP_AUTOMATIC_TAX=1` in Netlify. Leave it unset until the
+      registration exists, or Checkout will refuse to open. Clothing
+      codes rely on the Printify tags (t-shirt, hoodie, crewneck,
+      sweatshirt, beanie); a new product type needs its tag in
+      `CLOTHING` in `shop-checkout.mjs`.
+- [ ] Resale certificate with Printify, so Printify does not also
+      charge you sales tax on the cost of each order.
+- [ ] **Discount codes.** On (2026-12-12). Create them in Stripe →
+      Product catalog → Coupons, then add a promotion code (the word
+      customers type). Test mode and live mode have separate codes.
+- [ ] Stripe → Settings → Customer emails → turn on "Successful
+      payments" so buyers get a receipt.
 - [ ] Printify billing method on file, or live orders will sit unpaid
       in Printify instead of printing.
 

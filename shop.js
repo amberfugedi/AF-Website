@@ -311,6 +311,8 @@
     .then(function (data) {
       catalog = data;
       data.products.forEach(function (p) { byId[p.id] = p; });
+      var taxNote = document.querySelector("[data-tax-note]");
+      if (taxNote) taxNote.hidden = !data.tax;
       grid.textContent = "";
       data.products.forEach(function (p, i) { grid.appendChild(card(p, i)); });
       if (data.mode === "test") {
