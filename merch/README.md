@@ -18,11 +18,11 @@ locked them; the locked originals were deleted with approval.
 
 | Product | Printify id | Blank / provider | Colours | Cost | Price | Margin |
 |---|---|---|---|---|---|---|
-| hoodie — look back | 6b1cbe71fe65ec61e60faced | Lane Seven LS19001, Monster Digital | Black, Storm, Navy Blue, Paprika, Mushroom | $35.87 | $48 | 25% |
-| hoodie — wordmark | 6b1cbe8bcf8c3ed42d00dd03 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom, White, Paprika, Navy Blue | $35.87 | $48 | 25% |
-| tee — eyes in the back of your head | 6b1cbf5332f8c4fad2021e58 | Comfort Colors 1717, Printful | Butter, Ivory, Bay, Khaki, Seafoam, Pepper, Brick, Espresso | $27.58 | $36 | 23% |
-| tee — pastel | 6b1cbf7032f8c4fad2021e6e | Comfort Colors 1717, Printful | Blossom, Orchid, Chambray, Chalky Mint, Island Reef | $27.58 | $36 | 23% |
-| crewneck — stitched | 6b1cbf9232f8c4fad2021e9e | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Terracotta, Blue Spruce, Butter, Chalky Mint, Orchid | $50.18 | $64 | 22% |
+| hoodie — look back | 6b1cbe71fe65ec61e60faced | Lane Seven LS19001, Monster Digital | Black, Storm, Navy Blue, Paprika, Mushroom | $28.69 | $40 | 28% |
+| hoodie — wordmark | 6b1cbe8bcf8c3ed42d00dd03 | Lane Seven LS19001, Monster Digital | Heather Grey, Mushroom, White, Paprika, Navy Blue | $28.69 | $40 | 28% |
+| tee — eyes in the back of your head | 6b1cbf5332f8c4fad2021e58 | Comfort Colors 1717, Printful | Butter, Ivory, Bay, Khaki, Seafoam, Pepper, Brick, Espresso | $24.77 | $32 | 23% |
+| tee — pastel | 6b1cbf7032f8c4fad2021e6e | Comfort Colors 1717, Printful | Blossom, Orchid, Chambray, Chalky Mint, Island Reef | $24.77 | $32 | 23% |
+| crewneck — stitched | 6b1cbf9232f8c4fad2021e9e | Comfort Colors 1566, Monster Digital | Crimson, Pepper, Terracotta, Blue Spruce, Butter, Chalky Mint, Orchid | $41.97 | $54 | 22% |
 | wool beanie | 6b1cbfa32f6c15917a061abb | AS Colour 1115 (50% wool), Fulfill Engine | Asphalt, Athletic heather | $25.00 | $32 | 22% |
 | cuff beanie | 6b1cbfa5b0f79b8c1a0a2c49 | AS Colour 1107, Printify Choice | Army, Black, Camel, Bone, Orchid, Ecru, Pink | $22.95 | $30 | 24% |
 | mug — almond | 6b1cbfa87771576db509a194 | Traditional 11 oz, Printify Choice | Almond | $8.44 | $16 | 47% |
@@ -34,7 +34,11 @@ locked them; the locked originals were deleted with approval.
 Hoodies moved from Comfort Colors 1567 ($46.22) to Lane Seven LS19001 on
 2026-12-12 to sell at $70 with both prints: 10 oz heavyweight fleece, not
 garment-dyed. Black has no 2XL or 3XL; Butter tee has no S. Repriced near cost on 2026-12-12 (Amber: not out to make much money):
-hoodie 2XL/3XL $50/$52, tee 2XL $38, crewneck 2XL/3XL $70/$78. Shipping is charged
+hoodie 2XL/3XL $42, tee 2XL $34, crewneck 2XL/3XL $60/$66.
+Same day, one print per garment: the look-back hoodie lost its chest af.,
+the wordmark hoodie and the crewneck lost the back af., and the tees' af.
+moved from sleeve embroidery to a printed sleeve (`sleeve-print-af-*`).
+The Lane Seven hoodie and the 1566 crewneck have no sleeve position. Shipping is charged
 to the customer. Cap, tote and mirror added 2026-12-12; a stitched af. on the cap's
 back strap would add $12.88, so the cap is front only. Printify has no
 printable sleep mask. Colourways added 2026-12-12 (`system-v2/colourways.png`);
@@ -42,11 +46,11 @@ Pistachio and Cardinal cuff beanies and a Light Yellow almond mug are not
 stocked at these providers. Margins are before Stripe fees (about 3%).
 
 Where the af. goes, given what the catalog offers:
-- **Stitched:** both tees carry an embroidered af. on the left sleeve; the
-  crewneck's wordmark is embroidered; both beanies are embroidered (clean,
-  no af.).
-- **Printed:** hoodie chest (look back), on the back below the hood (wordmark
-  hoodie), under the back collar (crewneck), mug faces.
+- **Stitched:** the crewneck's wordmark, the cap's eyes and both beanies
+  (clean, no af.).
+- **Printed:** the tees' left sleeve, the tote, the mug faces.
+- **None:** the hoodies and the crewneck carry no af. since 2026-12-12; their
+  blanks have no sleeve position and the second print cost $7–8.
 - **Labels:** no Comfort Colors blank on Printify takes a custom neck label,
   and no Printify provider sews in woven labels at all. A sewn-in af. label
   needs a different supplier (see "Decisions waiting on Amber").
