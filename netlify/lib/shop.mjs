@@ -65,6 +65,12 @@ export async function getProduct(id) {
 export function stripeKey(livemode) {
   const key = livemode ? process.env.STRIPE_SECRET_KEY : process.env.STRIPE_SECRET_KEY_TEST;
   if (!key) throw new Error(`Stripe ${livemode ? 'live' : 'test'} secret key is not set`);
+  // A live key saved under the test name (or the reverse) would take real
+  // money during a rehearsal, or fake money at launch. Refuse it.
+  const keyIsLive = /^(sk|rk)_live_/.test(key);
+  if (keyIsLive !== livemode) {
+    throw new Error(`The ${livemode ? 'live' : 'test'} Stripe key variable holds a ${keyIsLive ? 'live' : 'test'} key`);
+  }
   return key;
 }
 
