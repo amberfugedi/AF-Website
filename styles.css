@@ -10292,11 +10292,6 @@ footer p,
    changes are text and focus. Swatch colours are product colours, fill
    only, and never carry text. */
 .shop-head { padding-bottom: clamp(30px, 4vw, 52px); }
-.shop-kicker {
-  font-size: var(--fs-small); line-height: 1.4;
-  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--coral-deep); margin-bottom: 16px;
-}
 .shop-badge {
   display: inline-block; margin: 0 0 18px; padding: 6px 14px;
   border: 1px solid var(--line); border-radius: 14px; background: var(--bg-raised);
