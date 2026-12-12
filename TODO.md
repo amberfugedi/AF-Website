@@ -197,8 +197,14 @@ ignores any session without `metadata.kind = merch`.
       re-described the same day: every description now says printed or
       embroidered. `VIEW` in `shop.js` points at the new ids; if a
       product is re-created again, update its id there.
-- [ ] Mirror and both beanies have only flat Printify drawings, no
-      product photos. Add real photos or mockups, or hide them.
+- [x] Lifestyle photos for all twelve (2026-12-12), in `merch-photos/`,
+      mapped in `PHOTO` in `shop.js` (product id → file and the one
+      color it shows). Nine are the exact Printify render cut out and
+      placed in a Recraft-generated scene. The two beanies and the mirror
+      had only flat drawings, so their whole photo is generated, with the
+      real wordmark artwork laid over the lid or cuff: close, not a photo
+      of the product. Replace those three with real photos when samples
+      arrive.
 
 - [ ] Returns / replacements policy for merch, then replace the
       `{{ADJUST}}` in `merch.html` ("If something is wrong") and add

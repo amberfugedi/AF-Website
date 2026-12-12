@@ -25,6 +25,38 @@
     "6b1cbf5332f8c4fad2021e58": "back"   // back of your head tee: eyes under the back collar
   };
 
+  // Lifestyle photos (Recraft scenes around the real Printify render, in
+  // merch-photos/). Each shows one color, so it leads the gallery only for
+  // that color; every other color opens on Printify's own views. Keyed by
+  // product id, like VIEW.
+  var PHOTO = {
+    "6b1cbe8bcf8c3ed42d00dd03": ["logo-hoodie", "White"],
+    "6b1cbe71fe65ec61e60faced": ["look-back-hoodie", "Mushroom"],
+    "6b1cbf9232f8c4fad2021e9e": ["embroidered-logo-crewneck", "Blue Spruce"],
+    "6b1cbf7032f8c4fad2021e6e": ["pastel-logo-tee", "Island Reef"],
+    "6b1cbf5332f8c4fad2021e58": ["back-of-your-head-tee", "Butter"],
+    "6b1cbfac32f8c4fad2021ece": ["two-tone-mug", "Black"],
+    "6b1cbfa87771576db509a194": ["almond-mug", "Almond"],
+    "6b1cbfa5b0f79b8c1a0a2c49": ["cuff-beanie", "Army"],
+    "6b1cbfa32f6c15917a061abb": ["wool-beanie", "Athletic Heather"],
+    "6b1cb6f932f8c4fad2021411": ["embroidered-eyes-cap", "White"],
+    "6b1cb6fcb0f79b8c1a0a2266": ["eyes-tote-bag", "Natural"],
+    "6b1cb6fe51a291182e00e5af": ["pocket-mirror", null]
+  };
+  function colorOf(p, variantId) {
+    var c = p.options.find(function (o) { return o.type === "color"; });
+    var v = p.variants.find(function (x) { return x.id === variantId; });
+    if (!c || !v) return null;
+    var val = c.values.find(function (x) { return v.options.indexOf(x.id) !== -1; });
+    return val ? val.title : null;
+  }
+  function photoFor(p, variantId) {
+    var ph = PHOTO[p.id];
+    if (!ph) return null;
+    if (ph[1] && colorOf(p, variantId) !== ph[1]) return null;
+    return { src: "/merch-photos/" + ph[0] + ".webp", variants: [variantId], lifestyle: true };
+  }
+
   // ---- helpers ------------------------------------------------------------
   function money(cents) {
     var d = cents / 100;
@@ -69,10 +101,14 @@
     return { lead: back(lead), rest: back(parts.join(" ")) };
   }
 
-  function viewsFor(p, variantId) {
-    return p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1; });
+  // Printify's views for a variant, after the lifestyle photo when there is one.
+  function viewsFor(p, variantId, plain) {
+    var v = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1; });
+    var ph = !plain && photoFor(p, variantId);
+    return ph ? [ph].concat(v) : v;
   }
   function startIndex(p, views) {
+    if (views[0] && views[0].lifestyle) return 0;
     var cam = VIEW[p.id];
     if (cam) for (var j = 0; j < views.length; j++) {
       if (views[j].src.indexOf("camera_label=" + cam) !== -1) return j;
@@ -88,7 +124,9 @@
     return m.Embroidered ? "Embroidered" : m.Printed ? "Printed" : "";
   }
   // The photo a card shows on hover: the other side of the piece.
+  // With a lifestyle photo up front, hover shows the plain product view.
   function hoverImage(p, variantId) {
+    if (photoFor(p, variantId)) return cardImage(p, variantId, true);
     var v = viewsFor(p, variantId);
     if (v.length < 2) return null;
     var first = startIndex(p, v);
@@ -99,8 +137,8 @@
     var onFront = v[first].src.indexOf("camera_label=front") !== -1;
     return (onFront ? cam("back") : cam("front")) || v[(first + 1) % v.length];
   }
-  function cardImage(p, variantId) {
-    var v = viewsFor(p, variantId);
+  function cardImage(p, variantId, plain) {
+    var v = viewsFor(p, variantId, plain);
     return v.length ? v[startIndex(p, v)] : p.images[0] || null;
   }
   function defaultVariant(p) {
@@ -256,6 +294,7 @@
       var im = views[i];
       if (!im) return;
       main.src = im.src;
+      main.classList.toggle("is-photo", !!im.lifestyle);
       var colorName = colorLabel();
       main.alt = p.name + (colorName ? ", " + colorName : "") + ", view " + (i + 1) + " of " + views.length;
       thumbs.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
@@ -420,7 +459,7 @@
     if (!p) return null;
     var v = p.variants.find(function (x) { return x.id === l.variant; });
     if (!v) return null;
-    return { p: p, v: v, img: cardImage(p, v.id) };
+    return { p: p, v: v, img: cardImage(p, v.id, true) };
   }
 
   function renderBag() {

@@ -10390,6 +10390,9 @@ footer p,
 }
 .shop-main-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 5%; box-sizing: border-box; }
 .shop-main-img img:not([src]) { visibility: hidden; }
+/* Lifestyle photos fill the frame; product renders keep their margin. */
+.shop-main-img img.is-photo { object-fit: cover; padding: 0; }
+.shop-thumb img[src^="/merch-photos/"] { object-fit: cover; }
 .shop-thumbs { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .shop-thumbs[hidden] { display: none; }
 .shop-thumb {
