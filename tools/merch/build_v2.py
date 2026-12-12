@@ -12,7 +12,7 @@ import io
 import os
 
 import cairosvg
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 WM = os.path.join(ROOT, "merch", "wordmark")
@@ -29,7 +29,12 @@ INK = {
 
 
 def alpha_of(png):
+    # stitch.png draws its letters at alpha 237, not 255. Stretch the
+    # channel so solid strokes print at full ink; edges keep their ramp.
     a = Image.open(png).split()[-1]
+    h = a.histogram()
+    body = max(range(1, 255), key=lambda v: h[v])   # the stroke level, 237
+    a = a.point(lambda v: min(255, round(v * 255 / body)))
     return a.crop(a.getbbox())
 
 
@@ -50,6 +55,9 @@ AF = af_mask()
 def stacked():
     """made / you / look. on three lines, centred, for the accent mug."""
     full = Image.open(os.path.join(WM, "stitch.png")).split()[-1]
+    h = full.histogram()
+    body = max(range(1, 255), key=lambda v: h[v])
+    full = full.point(lambda v: min(255, round(v * 255 / body)))
     cuts = [(0, 1389), (1535, 2549), (2695, full.width)]
     words = []
     for x0, x1 in cuts:
@@ -62,7 +70,9 @@ def stacked():
     H = pitch * 2 + full.height
     out = Image.new("L", (W, H), 0)
     for i, w in enumerate(words):
-        out.paste(w, ((W - w.width) // 2, i * pitch), w)
+        layer = Image.new("L", (W, H), 0)
+        layer.paste(w, ((W - w.width) // 2, i * pitch))
+        out = ImageChops.lighter(out, layer)
     return out.crop(out.getbbox())
 
 
@@ -86,7 +96,9 @@ def top_placed(mask, cx, top, width_px):
 def write(name, W, H, items, ink):
     alpha = Image.new("L", (W, H), 0)
     for m, xy in items:
-        alpha.paste(m, xy, m)
+        layer = Image.new("L", (W, H), 0)
+        layer.paste(m, xy)
+        alpha = ImageChops.lighter(alpha, layer)
     img = Image.new("RGBA", (W, H), INK[ink] + (0,))
     img.putalpha(alpha)
     img.save(os.path.join(OUT, name + ".png"), dpi=(DPI, DPI), optimize=True)
@@ -166,3 +178,43 @@ for ink in ("burgundy", "ink"):
     write(f"mug-accent-{ink}", W, H,
           [placed(STACK, W * 0.75, H / 2, height_px=H * 0.74),
            placed(AF, W * 0.25, H / 2, height_px=H * 0.13)], ink)
+
+# Round two (2026-12-12): cap, tote, pocket mirror. Printify has no
+# printable sleep mask, so that idea needs another supplier.
+
+# Dad cap, Yupoong 6245CM (blueprint 1447, Printful). Front embroidery
+# 1200x675 (4 x 2.25 in): the eyes alone, 2.6 in wide, stitched. Back strap
+# 600x300 (2 x 1 in): af. 0.6 in tall, stitched.
+for ink in ("ink", "cream"):
+    write(f"cap-front-eyes-{ink}", 1200, 675,
+          [placed(EYES, 600, 337, width_px=2.6 * i)], ink)
+    write(f"cap-back-af-{ink}", 600, 300,
+          [placed(AF, 300, 150, height_px=0.6 * i)], ink)
+
+# Tote, Liberty Bags OAD113 12 oz canvas (blueprint 1313, Monster Digital).
+# Front 3000x3600 (10 x 12 in): the eyes peek over the top edge, 7 in wide;
+# the wordmark sits 0.6 in under them; af. 0.7 in tall near the base.
+eyes7 = EYES.height * 7 * i / EYES.width
+write("tote-front-eyes-ink", 3000, 3600,
+      [top_placed(EYES, 1500, 0.3 * i, 7 * i),
+       top_placed(WORDMARK, 1500, 0.3 * i + eyes7 + 0.6 * i, 5 * i),
+       placed(AF, 1500, 3600 - 1.0 * i, height_px=0.7 * i)], "ink")
+
+
+# Compact mirror (blueprint 10698, M.i.A Merchandise), UV print, 750x750
+# (2.5 in). Full colour, so the lid is a burgundy square with the stacked
+# wordmark in cream: you open it and you are the one looking.
+def write_filled(name, W, H, items, ink, ground):
+    alpha = Image.new("L", (W, H), 0)
+    for m, xy in items:
+        layer = Image.new("L", (W, H), 0)
+        layer.paste(m, xy)
+        alpha = ImageChops.lighter(alpha, layer)
+    img = Image.new("RGB", (W, H), INK[ground])
+    img.paste(Image.new("RGB", (W, H), INK[ink]), (0, 0), alpha)
+    img.save(os.path.join(OUT, name + ".png"), dpi=(DPI, DPI), optimize=True)
+    print(f"{name}: {W}x{H}")
+
+
+write_filled("mirror-lid-stack", 750, 750,
+             [placed(STACK, 375, 375, width_px=750 * 0.62)], "cream", "burgundy")
