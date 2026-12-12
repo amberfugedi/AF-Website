@@ -80,6 +80,25 @@
     for (var i = 0; i < views.length; i++) if (views[i].isDefault) return i;
     return 0;
   }
+  // "Embroidered", "Printed" or "Embroidered + printed", for the badge.
+  function makeLabel(p) {
+    var m = {};
+    (p.decorations || []).forEach(function (d) { m[d.method] = true; });
+    if (m.Embroidered && m.Printed) return "Embroidered + printed";
+    return m.Embroidered ? "Embroidered" : m.Printed ? "Printed" : "";
+  }
+  // The photo a card shows on hover: the other side of the piece.
+  function hoverImage(p, variantId) {
+    var v = viewsFor(p, variantId);
+    if (v.length < 2) return null;
+    var first = startIndex(p, v);
+    function cam(name) {
+      for (var i = 0; i < v.length; i++) if (i !== first && v[i].src.indexOf("camera_label=" + name) !== -1) return v[i];
+      return null;
+    }
+    var onFront = v[first].src.indexOf("camera_label=front") !== -1;
+    return (onFront ? cam("back") : cam("front")) || v[(first + 1) % v.length];
+  }
   function cardImage(p, variantId) {
     var v = viewsFor(p, variantId);
     return v.length ? v[startIndex(p, v)] : p.images[0] || null;
@@ -103,6 +122,14 @@
     var a = el("a", { class: "shop-card", href: "/merch/" + p.slug });
     var fig = el("div", { class: "shop-img" });
     if (img) fig.appendChild(el("img", { src: img.src, alt: "", loading: idx < 6 ? "eager" : "lazy", decoding: "async", width: "1200", height: "1200" }));
+    // Second photo, shown on hover by CSS: an instant swap, no fade.
+    var alt2 = img && hoverImage(p, v.id);
+    if (alt2 && alt2.src !== img.src) {
+      fig.classList.add("has-alt");
+      fig.appendChild(el("img", { class: "shop-img-alt", src: alt2.src, alt: "", loading: "lazy", decoding: "async", width: "1200", height: "1200" }));
+    }
+    var made = makeLabel(p);
+    if (made) fig.appendChild(el("span", { class: "shop-made" }, made));
     a.appendChild(fig);
     var body = el("div", { class: "shop-card-body" });
     body.appendChild(el("h3", null, p.name));
@@ -252,6 +279,23 @@
     // Copy
     var copy = splitCopy(p.description);
     $("[data-product-lead]").textContent = copy.lead;
+    var madeBox = $("[data-product-made]");
+    if (madeBox) {
+      madeBox.textContent = "";
+      var label = makeLabel(p);
+      madeBox.hidden = !label;
+      if (label) {
+        madeBox.appendChild(el("p", { class: "shop-made shop-made-pdp" }, label));
+        // Spell out each placement when there is more than one, or a mix.
+        if ((p.decorations || []).length > 1) {
+          var ul = el("ul", { class: "shop-made-list" });
+          p.decorations.forEach(function (d) {
+            ul.appendChild(el("li", null, d.where + ": " + d.method.toLowerCase()));
+          });
+          madeBox.appendChild(ul);
+        }
+      }
+    }
     $("[data-product-spec]").textContent = copy.rest;
     $("[data-product-details]").hidden = !copy.rest;
 

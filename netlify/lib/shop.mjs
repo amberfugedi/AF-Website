@@ -148,6 +148,29 @@ export function slugFor(title = '') {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
 }
 
+// Where each design sits and how it is made, from Printify's print
+// areas: embroidery is "Embroidered"; dtg, dye-sublimation and uv are
+// all "Printed". Only placements that carry an image count.
+const PLACES = {
+  front: 'Front', back: 'Back', front_center_chest: 'Chest', front_left_chest: 'Left chest',
+  left_sleeve: 'Left sleeve', right_sleeve: 'Right sleeve', left_sleeve_embroidery: 'Left sleeve',
+  right_sleeve_embroidery: 'Right sleeve', front_embroidery: 'Front', back_embroidery: 'Back',
+  large_center_embroidery: 'Front', back_hat_embroidery: 'Back', left_hat_embroidery: 'Left side',
+  right_hat_embroidery: 'Right side',
+};
+export function decorationsOf(p) {
+  const seen = new Map();
+  for (const area of p.print_areas || []) {
+    for (const ph of area.placeholders || []) {
+      if (!ph.images?.length) continue;
+      const method = /embroid/i.test(ph.decoration_method || ph.position) ? 'Embroidered' : 'Printed';
+      const where = PLACES[ph.position] || ph.position.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+      seen.set(`${where}|${method}`, { where, method });
+    }
+  }
+  return [...seen.values()];
+}
+
 // The public shape of one product: what the shop page needs and nothing
 // else. Cost (what Printify charges Amber) is deliberately dropped.
 export function publicProduct(p) {
@@ -171,6 +194,7 @@ export function publicProduct(p) {
     name: displayName(p.title),
     slug: slugFor(p.title),
     description: p.description?.replace(/<[^>]+>/g, '') || '',
+    decorations: decorationsOf(p),
     tags: Array.isArray(p.tags) ? p.tags.filter((t) => typeof t === 'string').slice(0, 20) : [],
     options,
     variants: enabled.map((v) => ({ id: v.id, title: v.title, price: v.price, options: v.options, isDefault: !!v.is_default })),
