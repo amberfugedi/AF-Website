@@ -15,7 +15,11 @@ export default async () => {
     }
     const products = all.filter((p) => p.visible !== false && !p.is_deleted).map(publicProduct)
       .filter((p) => p.variants.length);
-    return json({ products }, 200, {
+    return json({
+      products,
+      shipping: Number(process.env.SHOP_SHIPPING_CENTS || 800),
+      mode: (process.env.SHOP_MODE || 'test') === 'live' ? 'live' : 'test',
+    }, 200, {
       'cache-control': 'public, max-age=60',
       'netlify-cdn-cache-control': 'public, s-maxage=300, stale-while-revalidate=600',
     });

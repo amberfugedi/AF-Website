@@ -118,6 +118,69 @@ four things go together:
 
 ---
 
+## 1c. made you look. shop (/shop, built 2026-12-12)
+
+Unlisted preview: `/shop` is noindex, not in the sitemap, linked from
+nowhere. Catalog is read live from the Printify "AF" shop (id 30109143,
+custom integration). Checkout is Stripe Checkout opened by a Netlify
+Function; a second function takes Stripe's webhook and creates the
+Printify order. Code: `netlify/functions/shop-*.mjs`, `netlify/lib/shop.mjs`,
+`shop.html`, `shop.js`, the `shop-*` block at the end of `styles.css`.
+
+Decisions (Amber, 2026-12-12): automatic order flow; unlisted preview
+first; live orders go **straight to production**; one flat US shipping
+rate per order. The course keeps its payment link; the merch webhook
+ignores any session without `metadata.kind = merch`.
+
+### Set up (Amber, in the dashboards)
+
+- [ ] **Printify API token.** Printify → My account → Connections →
+      Generate token (scopes: shops, products, orders). Netlify env var
+      `PRINTIFY_API_TOKEN`.
+- [ ] **Stripe keys.** Netlify env vars `STRIPE_SECRET_KEY` (sk_live_…)
+      and `STRIPE_SECRET_KEY_TEST` (sk_test_…). A restricted key works:
+      Checkout Sessions write, PaymentIntents write.
+- [ ] **Stripe webhook, test mode.** Developers → Webhooks → Add endpoint
+      `https://www.amberfugedi.com/api/shop/webhook`, event
+      `checkout.session.completed` (and `checkout.session.async_payment_succeeded`).
+      Copy its signing secret into `STRIPE_WEBHOOK_SECRET_TEST`.
+- [ ] **Stripe webhook, live mode.** Same URL and events; secret into
+      `STRIPE_WEBHOOK_SECRET`.
+- [ ] `SHOP_MODE` = `test` until the rehearsal passes, then `live`.
+- [ ] `SHOP_SHIPPING_CENTS` — flat US rate in cents. Defaults to 800 ($8).
+      Printify's own standard US rate for a hoodie is close to that on
+      one item; check it against the heaviest likely order.
+- [ ] Sales tax: decide whether to turn on Stripe Tax
+      (`SHOP_AUTOMATIC_TAX=1`, after registering in Stripe Tax).
+- [ ] Printify billing method on file, or live orders will sit unpaid
+      in Printify instead of printing.
+
+### Rehearse in test mode
+
+- [ ] Open `/shop` on the deploy. Badge reads "Stripe test mode".
+- [ ] Add two items, check out with 4242 4242 4242 4242, a real US
+      address format, a test email.
+- [ ] Land back on `/shop` with "Order placed." and an empty bag.
+- [ ] In Printify → Orders, a **"TEST Stripe …"** order is on hold. Test
+      orders are never sent to production. Delete it.
+- [ ] Netlify → Functions → shop-webhook log shows the order id.
+
+### Before it goes public
+
+- [ ] Returns / replacements policy for merch, then replace the
+      `{{ADJUST}}` in `shop.html` ("If something is wrong") and add
+      merch terms to `/terms`.
+- [ ] `/privacy`: say that shipping name, address, email and phone go
+      to Stripe and Printify to fulfil the order.
+- [ ] Pastel tee: the Printify description names three colourways
+      (blossom, orchid, chalky mint) but five are enabled (also Island
+      Reef and Chambray). Fix one or the other in Printify.
+- [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),
+      drop the robots noindex in `shop.html`, add `/shop` to the nav Shop
+      menu and footer Shop column on every page, and to `sitemap.xml`.
+
+---
+
 ## 1b. Opening the course for sale
 
 The course page is BUILT to sell and SHIPPED as a waitlist. Nothing about

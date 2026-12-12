@@ -5,6 +5,12 @@ consultant, CT). Twenty-five plain HTML pages + shared `styles.css`/
 `main.js`. No framework, no build step. Only external dependency:
 Google Fonts.
 
+The exception is the merch shop: `/shop` (`shop.html`, `shop.js`,
+unlisted) plus three Netlify Functions in `netlify/` that talk to
+Printify and Stripe. Keys live in Netlify env vars, never in the repo.
+`shop.html` carries the shared nav/footer too, so it is a twenty-sixth
+page to keep in sync. Setup and launch steps: TODO.md section 1c.
+
 Sixteen of those are the original pages. The other nine are the case
 study pages, `work-<slug>.html`, each served at `/projects/<slug>`.
 They share one editorial template (the `cst-*` block in `styles.css`)

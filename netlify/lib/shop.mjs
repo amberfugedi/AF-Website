@@ -138,7 +138,9 @@ export function publicProduct(p) {
     name: o.type === 'color' ? 'Colour' : o.type === 'size' ? 'Size' : o.name,
     type: o.type,
     values: o.values.filter((v) => used.has(v.id)).map((v) => ({ id: v.id, title: v.title, hex: v.colors?.[0] })),
-  })).filter((o) => o.values.length);
+  })).filter((o) => o.values.length)
+    // Colour first: it changes the picture, so it is the first choice made.
+    .sort((a, b) => (b.type === 'color') - (a.type === 'color'));
 
   const images = (p.images || [])
     .filter((im) => im.is_selected_for_publishing !== false)
