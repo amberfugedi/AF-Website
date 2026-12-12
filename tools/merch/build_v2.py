@@ -107,11 +107,13 @@ write("hoodie-back-eyes-cream", BW, BH,
 # Front: af. 1.1 in tall on the wearer's left chest (viewer's right).
 write("hoodie-front-af-cream", FW, FH,
       [placed(AF, FW * 0.70, 2.0 * i, height_px=1.1 * i)], "cream")
-# Wordmark hoodie: 9 in across the chest; af. 0.8 in under the back collar.
+# Wordmark hoodie: 9 in across the chest; af. 0.8 in tall on the back.
 write("hoodie-front-wordmark-ink", FW, FH,
       [placed(WORDMARK, FW / 2, 3.0 * i, width_px=9 * i)], "ink")
+# The hood covers the top of the back canvas, so the af. sits 2.6 in down,
+# just below where the hood falls.
 write("hoodie-back-af-ink", BW, BH,
-      [placed(AF, BW / 2, 1.2 * i, height_px=0.8 * i)], "ink")
+      [placed(AF, BW / 2, 2.6 * i, height_px=0.8 * i)], "ink")
 
 # Tee, Comfort Colors 1717 (blueprint 706, Printful). Canvas at L 4500x5100.
 # "Eyes in the back of your head": eyes 4 in wide, 1.25 in under the collar.
