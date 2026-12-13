@@ -215,12 +215,17 @@
   function viewsFor(p, variantId, plain) {
     // The size chart image is left out: the size guide shows it as a table.
     var all = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && !/camera_label=size-chart$/.test(im.src); });
+    // Mockups made with Printify's AI mockup tool carry no camera label.
+    // They lead, and stand in for the people photos for that colour.
+    var ai = all.filter(function (im) { return !camOf(im); });
+    all = all.filter(function (im) { return camOf(im); });
     var keep = KEEP[p.id], v = all;
     if (keep) {
       var picked = keep.map(function (cam) { return all.find(function (im) { return camOf(im) === cam; }); }).filter(Boolean);
       if (picked.length) v = picked;
     }
-    if (plain) return v;
+    if (plain) return v.length ? v : ai;
+    if (ai.length) return ai.map(function (im) { return Object.assign({}, im, { lifestyle: true }); }).concat(v);
     var lead = [];
     (MODEL[p.id] || []).forEach(function (cam) {
       var im = all.find(function (x) { return camOf(x) === cam; });
