@@ -238,6 +238,18 @@ ignores any session without `metadata.kind = merch`.
       keeps Printify's plain views after the photos. These are
       AI-generated people: replace them with real photos when there are
       some.
+- [x] Lifestyle placements match the Printify product (2026-12-13).
+      Amber's rule: Printify's mockup is what gets made, so a photo copies
+      its size and position, measured on the mockup as a share of the
+      garment, and centres the art on the wearer (over the nose on a
+      hat, which wraps it round a turned head). Measured ratios:
+      cuff beanie text 32% of the hat's width, wool 50%, fisherman 59%,
+      each centred in the cuff; cap eyes 37% of the crown's width,
+      their middle 65% of the way from crown top to brim seam;
+      crewneck text 19% of shoulder width, its middle 31% of shoulder
+      width below the neckline; logo hoodie 32%, 25% below the hood's
+      V; look-back eyes 53%, their top 15% below the hood seam. Any new
+      photo, or a placement change in Printify, re-measures these.
 - [x] Shop images load through Netlify's image CDN (`netlify.toml`,
       `px()` in `shop.js`): Printify sends mockups uncached. Printify
       renders a mockup the first time it is asked for (5-15s); if a
