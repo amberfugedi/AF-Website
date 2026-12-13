@@ -248,8 +248,15 @@ ignores any session without `metadata.kind = merch`.
       their middle 65% of the way from crown top to brim seam;
       crewneck text 19% of shoulder width, its middle 31% of shoulder
       width below the neckline; logo hoodie 32%, 25% below the hood's
-      V; look-back eyes 53%, their top 15% below the hood seam. Any new
-      photo, or a placement change in Printify, re-measures these.
+      V; look-back eyes 52.5% of the width across the shoulder corners,
+      their top 10% of that width below the shoulder line, which sets
+      them either side of the hood's tip. Measure caps to the brim
+      seam, not the brim's edge, and cuffs from the fold to the edge
+      over the forehead. A generated hood much bigger than the real one
+      cannot carry the print where Printify puts it: regenerate the
+      photo. Any new photo, or a placement change in Printify,
+      re-measures these. Audit 2026-12-13 measured every photo against
+      the mockups and corrected six.
       Mugs and the mirror copy Printify's views the same way: the
       two-tone wordmark 66% of the body tall, the almond wordmark 47%
       down the body with af. below it, the mirror art filling the lid.
