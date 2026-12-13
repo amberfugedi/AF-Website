@@ -40,6 +40,7 @@
     "6b1cbfa87771576db509a194": { file: "almond-mug", order: ["w", "m"], colors: ["Almond"] },
     "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", order: ["m", "w"], colors: ["Army", "Black", "Ecru", "Bone", "Camel", "Orchid", "Pink"] },
     "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", order: ["m", "w"], colors: ["Athletic Heather", "Asphalt Heather"] },
+    "6b1ed6a342f89e3e5601b930": { file: "fisherman-beanie", order: ["w", "m"], colors: ["Army"] },
     "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", order: ["w", "m"], colors: ["White", "Stone", "Khaki", "Spruce", "Light Blue", "Navy", "Black", "Pink", "Cranberry"] },
     "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["w", "m"] }
   };
@@ -192,6 +193,7 @@
     "6b1cbfa87771576db509a194": ["right"],                        // almond mug: wordmark and af.
     "6b1cbfa5b0f79b8c1a0a2c49": ["front"],                        // cuff beanie
     "6b1cbfa32f6c15917a061abb": ["front"],                        // wool beanie
+    "6b1ed6a342f89e3e5601b930": ["front"],                        // fisherman beanie
     "6b1cbf9232f8c4fad2021e9e": ["front"],                        // crewneck
     "6b1cbf7032f8c4fad2021e6e": ["front", "person-3-left-sleeve"], // pastel logo tee: chest, sleeve
     "6b1cbf5332f8c4fad2021e58": ["back", "front"],                // back of your head tee
