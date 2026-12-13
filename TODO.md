@@ -124,7 +124,11 @@ Unlisted preview: `/merch` is noindex, not in the sitemap, linked from
 nowhere. Catalog is read live from the Printify "AF" shop (id 30109143,
 custom integration). Checkout is Stripe Checkout opened by a Netlify
 Function; a second function takes Stripe's webhook and creates the
-Printify order. Code: `netlify/functions/shop-*.mjs`, `netlify/lib/shop.mjs`,
+Printify order. A third, `shop-publish` (scheduled, every ten minutes),
+reports each publish back to Printify: Printify locks a published
+product against edits until the store confirms it, and this store had
+no code to confirm, so every product sat locked (found 2026-12-13).
+Netlify → Functions → shop-publish → Run now runs it at once. Code: `netlify/functions/shop-*.mjs`, `netlify/lib/shop.mjs`,
 `merch.html`, `shop.js`, the `shop-*` block at the end of `styles.css`.
 
 Decisions (Amber, 2026-12-12): automatic order flow; unlisted preview

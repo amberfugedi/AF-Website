@@ -8,7 +8,7 @@ Google Fonts.
 The exception is the merch shop, unlisted: `/merch` (`merch.html`),
 `/merch/<product>` (`merch-product.html`, one template for every
 product) and `/merch/bag` (`merch-bag.html`), all driven by `shop.js`,
-plus three Netlify Functions in `netlify/` that talk to Printify and
+plus four Netlify Functions in `netlify/` that talk to Printify and
 Stripe. Keys live in Netlify env vars, never in the repo. The three
 merch pages carry the shared nav/footer too, so they are pages
 twenty-six to twenty-eight to keep in sync. Setup and launch steps: TODO.md section 1c.
