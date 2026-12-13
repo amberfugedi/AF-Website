@@ -10312,6 +10312,7 @@ footer p,
   box-shadow: var(--shadow-soft);
   font-weight: 600; font-size: var(--fs-btn); color: var(--ink); text-decoration: none;
 }
+.shop-bag-pin span:not(:empty) { margin-left: 0.3em; } /* flex trims the count's leading space */
 .shop-bag-pin:hover { border-color: var(--ink); }
 .shop-bag-pin:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 3px; }
 
@@ -10545,7 +10546,11 @@ footer p,
   .shop-line-price { grid-area: price; text-align: right; }
   .shop-qty { grid-area: qty; }
   .shop-remove { grid-area: rm; justify-self: end; }
-  .shop-bag-pin { right: 16px; bottom: 16px; }
+  /* A pin at the bottom covers whatever scrolls under it on a phone, so
+     there it joins the fixed nav bar, beside the menu button. It sits
+     outside <main> so it can stack above the bar; the open menu hides it. */
+  .shop-bag-pin { top: 8px; right: 62px; bottom: auto; z-index: 51; min-height: 44px; padding: 8px 14px; box-shadow: none; }
+  body:has(.nav-links.open) .shop-bag-pin { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shop-card { transition: none; }
