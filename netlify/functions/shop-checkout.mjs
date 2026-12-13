@@ -116,7 +116,13 @@ export default async (req) => {
     return json({ url: session.url });
   } catch (err) {
     console.error(err);
-    return json({ error: 'Checkout could not open right now. Nothing has been charged.' }, 502);
+    // In test mode the reason goes back too, so a broken setup (a missing or
+    // wrong key, a parameter Stripe rejects) can be read from the browser.
+    // Live mode keeps it to the logs.
+    return json({
+      error: 'Checkout could not open right now. Nothing has been charged.',
+      ...(livemode ? {} : { reason: String(err.message || err).slice(0, 300) }),
+    }, 502);
   }
 };
 
