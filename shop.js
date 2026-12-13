@@ -26,24 +26,28 @@
   };
 
   // Lifestyle photos in merch-photos/: AI scenes with the real artwork laid
-  // on, in the thread or ink each color is made with. Every color in
-  // `colors` has two, a woman and a man of different races:
-  // `<file>-<color-slug>-<w|m>.webp` (Navy Blue → navy-blue), shown in
-  // `order`; the second is the card's hover photo. `order` is set so the
-  // grid's lead photos mix gender and race without leaning on any one. No colors means one
-  // pair for every color, `<file>-<w|m>.webp`. Keyed by product id, like VIEW.
+  // on, in the thread or ink each color is made with, placed and sized as on
+  // the product. `colors` maps each color to the people shown in it, as
+  // `<file>-<color-slug>-<who>.webp` (Navy Blue → navy-blue). A product's
+  // colors are split between a woman and a man of different races, each in
+  // their own scene and pose, so paging through colors does not repeat one
+  // backdrop; one-color products show both. No colors means the same photos
+  // for every color, `<file>-<who>.webp`, in `order`. When a color has one
+  // photo, the card's hover shows the plain product view. Keyed by product
+  // id, like VIEW.
   var PHOTO = {
-    "6b1cbe8bcf8c3ed42d00dd03": { file: "logo-hoodie", order: ["m", "w"], colors: ["White", "Heather Grey", "Paprika", "Mushroom", "Navy Blue"] },
-    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", order: ["m", "w"], colors: ["Mushroom", "Paprika", "Black", "Storm", "Navy Blue"] },
-    "6b1cbf9232f8c4fad2021e9e": { file: "embroidered-logo-crewneck", order: ["w", "m"], colors: ["Blue Spruce", "Terracotta", "Butter", "Pepper", "Chalky Mint", "Orchid", "Crimson"] },
-    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", order: ["w", "m"], colors: ["Black", "Maroon", "Light Blue", "Pink"] },
-    "6b1cbfa87771576db509a194": { file: "almond-mug", order: ["w", "m"], colors: ["Almond"] },
-    "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", order: ["m", "w"], colors: ["Army", "Black", "Ecru", "Bone", "Camel", "Orchid", "Pink"] },
-    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", order: ["m", "w"], colors: ["Athletic Heather", "Asphalt Heather"] },
-    "6b1ed6a342f89e3e5601b930": { file: "fisherman-beanie", order: ["w", "m"], colors: ["Army"] },
-    "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", order: ["w", "m"], colors: ["White", "Stone", "Khaki", "Spruce", "Light Blue", "Navy", "Black", "Pink", "Cranberry"] },
-    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["w", "m"] }
+    "6b1cbe8bcf8c3ed42d00dd03": { file: "logo-hoodie", colors: { "White": ["m"], "Heather Grey": ["w"], "Paprika": ["w"], "Mushroom": ["m"], "Navy Blue": ["m"] } },
+    "6b1cbe71fe65ec61e60faced": { file: "look-back-hoodie", colors: { "Mushroom": ["m"], "Paprika": ["w"], "Black": ["m"], "Storm": ["m"], "Navy Blue": ["w"] } },
+    "6b1cbf9232f8c4fad2021e9e": { file: "embroidered-logo-crewneck", colors: { "Blue Spruce": ["m"], "Terracotta": ["m"], "Butter": ["w"], "Pepper": ["m"], "Chalky Mint": ["w"], "Orchid": ["w"], "Crimson": ["m"] } },
+    "6b1cbfac32f8c4fad2021ece": { file: "two-tone-mug", colors: { "Black": ["w"], "Maroon": ["m"], "Light Blue": ["m"], "Pink": ["w"] } },
+    "6b1cbfa87771576db509a194": { file: "almond-mug", colors: { "Almond": ["m", "w"] } },
+    "6b1cbfa5b0f79b8c1a0a2c49": { file: "cuff-beanie", colors: { "Army": ["m"], "Black": ["w"], "Ecru": ["m"], "Bone": ["w"], "Camel": ["m"], "Orchid": ["w"], "Pink": ["w"] } },
+    "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", colors: { "Athletic Heather": ["w"], "Asphalt Heather": ["m"] } },
+    "6b1ed6a342f89e3e5601b930": { file: "fisherman-beanie", colors: { "Army": ["w", "m"] } },
+    "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", colors: { "White": ["m"], "Stone": ["m"], "Khaki": ["m"], "Spruce": ["m"], "Light Blue": ["m"], "Navy": ["w"], "Black": ["w"], "Pink": ["w"], "Cranberry": ["w"] } },
+    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["w", "w2"] }
   };
+
 
   // On-model photos for the pieces with no photo set above: Printify
   // renders these for every color, so they lead the gallery and the card
@@ -114,13 +118,14 @@
   function photosFor(p, variantId) {
     var ph = PHOTO[p.id];
     if (!ph) return [];
-    var stem = ph.file;
+    var stem = ph.file, who = ph.order;
     if (ph.colors) {
       var c = colorOf(p, variantId);
-      if (ph.colors.indexOf(c) === -1) return [];
+      who = ph.colors[c];
+      if (!who) return [];
       stem += "-" + c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     }
-    return ph.order.map(function (who) { return { src: "/merch-photos/" + stem + "-" + who + ".webp", variants: [variantId], lifestyle: true }; });
+    return who.map(function (who) { return { src: "/merch-photos/" + stem + "-" + who + ".webp", variants: [variantId], lifestyle: true }; });
   }
 
   // ---- helpers ------------------------------------------------------------

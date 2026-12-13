@@ -250,6 +250,18 @@ ignores any session without `metadata.kind = merch`.
       width below the neckline; logo hoodie 32%, 25% below the hood's
       V; look-back eyes 53%, their top 15% below the hood seam. Any new
       photo, or a placement change in Printify, re-measures these.
+      Mugs and the mirror copy Printify's views the same way: the
+      two-tone wordmark 66% of the body tall, the almond wordmark 47%
+      down the body with af. below it, the mirror art filling the lid.
+- [x] One person per color, each in their own scene (2026-12-13).
+      Amber chose this over both people in every color: a product's
+      colors are split between a woman and a man of different races,
+      so paging through colors never repeats a backdrop. One-color
+      products (almond mug, fisherman beanie, pocket mirror) show two
+      people in two scenes. The mirror shows two women. Who wears which
+      color is `PHOTO[...].colors` in `shop.js`. Garment colors were
+      checked against Printify's mockup and corrected where they
+      drifted (crewneck, cap, hoodies, cuff beanie).
 - [x] Shop images load through Netlify's image CDN (`netlify.toml`,
       `px()` in `shop.js`): Printify sends mockups uncached. Printify
       renders a mockup the first time it is asked for (5-15s); if a
