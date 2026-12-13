@@ -257,8 +257,25 @@
     var v = viewsFor(p, variantId, plain);
     return v.length ? v[startIndex(p, v)] : p.images[0] || null;
   }
+  // Printify lists variants by id, which can open a page on 2XL at the
+  // upcharge price with half the colours greyed out. Keep the colour it
+  // picks, then take that colour's first size at its lowest price.
   function defaultVariant(p) {
-    return p.variants.find(function (v) { return v.isDefault; }) || p.variants[0];
+    var d = p.variants.find(function (v) { return v.isDefault; }) || p.variants[0];
+    var size = p.options.find(function (o) { return o.type === "size"; });
+    var color = colorOption(p);
+    if (!size || !d) return d;
+    var c = color && d.options.find(function (id) {
+      return color.values.some(function (x) { return x.id === id; });
+    });
+    var same = p.variants.filter(function (v) { return !c || v.options.indexOf(c) !== -1; });
+    var lo = Math.min.apply(null, same.map(function (v) { return v.price; }));
+    var rank = function (v) {
+      for (var i = 0; i < size.values.length; i++) if (v.options.indexOf(size.values[i].id) !== -1) return i;
+      return 99;
+    };
+    return same.filter(function (v) { return v.price === lo; })
+      .sort(function (a, b) { return rank(a) - rank(b); })[0] || d;
   }
   function priceLabel(p) {
     var prices = p.variants.map(function (v) { return v.price; });
