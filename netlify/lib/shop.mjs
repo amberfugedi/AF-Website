@@ -171,6 +171,17 @@ export function decorationsOf(p) {
   return [...seen.values()];
 }
 
+// A variant's options as a buyer reads them: colour first, then size,
+// with "One size" left out. Printify's own titles put size first on some
+// products ("S / Blossom") and colour first on others.
+export function variantLabel(p, v) {
+  const rank = (o) => (o.type === 'color' ? 0 : o.type === 'size' ? 1 : 2);
+  const parts = [...(p.options || [])].sort((a, b) => rank(a) - rank(b))
+    .map((o) => o.values.find((x) => (v.options || []).includes(x.id))?.title)
+    .filter((t) => t && !/^one size$/i.test(t));
+  return parts.join(' / ') || v.title;
+}
+
 // The public shape of one product: what the shop page needs and nothing
 // else. Cost (what Printify charges Amber) is deliberately dropped.
 export function publicProduct(p) {
@@ -197,7 +208,7 @@ export function publicProduct(p) {
     decorations: decorationsOf(p),
     tags: Array.isArray(p.tags) ? p.tags.filter((t) => typeof t === 'string').slice(0, 20) : [],
     options,
-    variants: enabled.map((v) => ({ id: v.id, title: v.title, price: v.price, options: v.options, isDefault: !!v.is_default })),
+    variants: enabled.map((v) => ({ id: v.id, title: variantLabel(p, v), price: v.price, options: v.options, isDefault: !!v.is_default })),
     images,
   };
 }

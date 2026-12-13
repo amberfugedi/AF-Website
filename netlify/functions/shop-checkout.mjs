@@ -5,7 +5,7 @@
 // every price, title and image is re-read from Printify here, and a
 // variant that is disabled or unavailable is refused.
 
-import { getProduct, stripe, json, SITE, MAX_LINES, MAX_QTY } from '../lib/shop.mjs';
+import { getProduct, stripe, json, SITE, MAX_LINES, MAX_QTY, variantLabel } from '../lib/shop.mjs';
 
 // Stripe Tax product codes. Clothing (tees, hoodies, the crewneck, the
 // beanies) is taxed differently from general goods in several states.
@@ -101,7 +101,7 @@ export default async (req) => {
         tax_behavior: 'exclusive',
         product_data: {
           name: p.title,
-          description: v.title,
+          description: variantLabel(p, v),
           tax_code: taxCode(p),
           images: image ? { 0: image } : undefined,
           metadata: { printify_product: p.id, printify_variant: String(v.id) },
