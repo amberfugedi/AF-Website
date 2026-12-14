@@ -22,7 +22,21 @@
     "6b1cbfac32f8c4fad2021ece": "right", // two-tone mug: handle right, whole wordmark
     "6b1cbfa87771576db509a194": "right", // almond mug: wordmark and af. both showing
     "6b1cbe71fe65ec61e60faced": "back",  // look back hoodie: the design is on the back
-    "6b1cbf5332f8c4fad2021e58": "back"   // back of your head tee: eyes under the back collar
+    "6b1cbf5332f8c4fad2021e58": "back",  // back of your head tee: eyes under the back collar
+    // made you look. graphic hoodies and crewnecks: the graphic is on the
+    // back, the front carries only a small af., so every front looks alike
+    "6b1efd1a6db1e425240ae252": "back", // lemonade stand hoodie
+    "6b1efe3942f89e3e5601e9be": "back", // good day hoodie
+    "6b1efe3e436ab505360a7b12": "back", // road trip hoodie
+    "6b1efe41d72a6a00350788e4": "back", // the strut hoodie
+    "6b1efe456db1e425240ae385": "back", // beach walk hoodie
+    "6b1efe496db1e425240ae38a": "back", // sun's out hoodie
+    "6b1efcde64142f35a7037f47": "back", // lemonade stand crewneck
+    "6b1efdfa6db1e425240ae328": "back", // good day crewneck
+    "6b1efdfea10903733e0d7daf": "back", // road trip crewneck
+    "6b1efe003c9a0fc42a0b75cd": "back", // the strut crewneck
+    "6b1efe03e6647f0b11033aaa": "back", // beach walk crewneck
+    "6b1efe09a10903733e0d7dbc": "back"  // sun's out crewneck
   };
 
   // Lifestyle photos in merch-photos/: AI scenes with the real artwork laid
@@ -193,6 +207,7 @@
   // the label and repeat model shots are left out. Keyed by product id,
   // like VIEW; a product missing here, or whose labels Printify changes,
   // shows every view.
+  var GRAPHIC = ["back", "front", "person-1-back", "person-2-front"];
   var KEEP = {
     "6b1cbfac32f8c4fad2021ece": ["right", "left"],                // two-tone mug: wordmark, af.
     "6b1cbfa87771576db509a194": ["right"],                        // almond mug: wordmark and af.
@@ -206,7 +221,15 @@
     "6b1cbe71fe65ec61e60faced": ["back", "front"],                // look back hoodie
     "6b1cb6fe51a291182e00e5af": ["front"],                        // pocket mirror
     "6b1cb6fcb0f79b8c1a0a2266": ["front"],                        // tote bag
-    "6b1cb6f932f8c4fad2021411": ["front", "left", "back"]         // cap: eyes, profile, strap
+    "6b1cb6f932f8c4fad2021411": ["front", "left", "back"],        // cap: eyes, profile, strap
+    // made you look. graphic hoodies and crewnecks: back graphic first,
+    // then the af. front, then Printify's on-model shots for fit
+    "6b1efd1a6db1e425240ae252": GRAPHIC, "6b1efe3942f89e3e5601e9be": GRAPHIC,
+    "6b1efe3e436ab505360a7b12": GRAPHIC, "6b1efe41d72a6a00350788e4": GRAPHIC,
+    "6b1efe456db1e425240ae385": GRAPHIC, "6b1efe496db1e425240ae38a": GRAPHIC,
+    "6b1efcde64142f35a7037f47": GRAPHIC, "6b1efdfa6db1e425240ae328": GRAPHIC,
+    "6b1efdfea10903733e0d7daf": GRAPHIC, "6b1efe003c9a0fc42a0b75cd": GRAPHIC,
+    "6b1efe03e6647f0b11033aaa": GRAPHIC, "6b1efe09a10903733e0d7dbc": GRAPHIC
   };
   function camOf(im) { var m = /camera_label=([a-z0-9-]+)$/.exec(im.src); return m ? m[1] : ""; }
 
