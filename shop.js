@@ -280,9 +280,26 @@
     if (m.Embroidered && m.Printed) return "Embroidered + printed";
     return m.Embroidered ? "Embroidered" : m.Printed ? "Printed" : "";
   }
-  // The photo a card shows on hover: a second lifestyle photo when there
-  // is one, else the plain product view, else the other side of the piece.
+  // The photo a card shows on hover: the other side of the piece; failing
+  // that, a second lifestyle photo, else the plain product view.
+  // Which side of the piece a view shows. Our own lifestyle photos carry
+  // no camera: they show the side the card opens on.
+  function sideOf(p, im) {
+    var c = camOf(im);
+    if (c) return /back/.test(c) ? "back" : /front/.test(c) || /^person-\d+$/.test(c) ? "front" : null;
+    return im.lifestyle ? (VIEW[p.id] === "back" ? "back" : "front") : null;
+  }
   function hoverImage(p, variantId) {
+    // Hover turns the piece round: a card on the back shows the front, and
+    // the other way about, in the plain view when there is one.
+    var main = cardImage(p, variantId), side = main && sideOf(p, main);
+    if (side) {
+      var want = side === "back" ? "front" : "back";
+      var pool = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && camOf(im) !== "size-chart"; });
+      var hit = pool.find(function (im) { return camOf(im) === want; }) ||
+        pool.find(function (im) { return camOf(im) && sideOf(p, im) === want; });
+      if (hit) return hit;
+    }
     var all = viewsFor(p, variantId);
     if (all[1] && all[1].lifestyle) return all[1];
     if (all[0] && all[0].lifestyle) return cardImage(p, variantId, true);
@@ -396,7 +413,7 @@
   // Each style is its own product and card. A product belongs to a design
   // when its name is the design's name plus a style word; its page links
   // to the design's other styles in one line.
-  var DESIGNS = ["lemonade stand", "good day", "road trip", "the strut", "beach walk", "sun's out"];
+  var DESIGNS = ["lemonade stand", "good day", "road trip", "the strut", "beach walk", "sun's out", "tonal"];
   var STYLES = ["hoodie", "crewneck", "tee"];
   function styleOf(p) { var m = / (hoodie|crewneck|tee)$/.exec(p.name); return m ? m[1] : null; }
   function designOf(p) {
