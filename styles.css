@@ -10448,6 +10448,19 @@ footer p,
 .shop-swatch input:focus-visible + .shop-dot { outline: 2px solid var(--coral-deep); outline-offset: 3px; }
 .shop-swatch input:disabled + .shop-dot { opacity: 0.3; }
 .shop-swatch input:disabled { cursor: not-allowed; }
+/* Style: links to the same design as a hoodie, crewneck or tee, drawn
+   like the size select, the current one with an ink border */
+.shop-styles { border: 0; margin: 0; padding: 0; min-width: 0; }
+.shop-styles legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-small); line-height: 1.4; font-weight: 600; color: var(--ink); }
+.shop-style-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.shop-style {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px;
+  font-size: var(--fs-btn); line-height: 1.2; color: var(--ink); text-decoration: none;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px;
+}
+.shop-style:hover { border-color: var(--ink); }
+.shop-style[aria-current="page"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.shop-style:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 2px; }
 .shop-select { display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-small); line-height: 1.4; font-weight: 600; color: var(--ink); }
 .shop-select select, .shop-qty select {
   font: inherit; font-weight: 400; font-size: var(--fs-btn); color: var(--ink);

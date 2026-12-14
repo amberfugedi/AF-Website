@@ -354,8 +354,9 @@
   // ---- grid: /merch ---------------------------------------------------------
   // Name, price and colour count under a full-bleed square photo. The
   // description lives on the product page.
-  function gridCard(p, idx) {
+  function gridCard(p, idx, members) {
     var v = defaultVariant(p);
+    var many = members && members.length > 1;
     var img = cardImage(p, v.id);
     var a = el("a", { class: "shop-card", href: "/merch/" + p.slug });
     var fig = el("div", { class: "shop-img" });
@@ -370,6 +371,15 @@
     if (made) fig.appendChild(el("span", { class: "shop-made" }, made));
     a.appendChild(fig);
     var body = el("div", { class: "shop-card-body" });
+    if (many) {
+      // A design in several styles: its name, the lowest price of any style,
+      // and the styles in place of the colour count.
+      body.appendChild(el("h3", null, designOf(p)));
+      body.appendChild(el("p", { class: "shop-price" }, "From " + money(Math.min.apply(null, members.map(minPrice)))));
+      body.appendChild(el("p", { class: "shop-card-colors" }, styleList(members)));
+      a.appendChild(body);
+      return a;
+    }
     body.appendChild(el("h3", null, p.name));
     body.appendChild(el("p", { class: "shop-price" }, priceLabel(p)));
     var c = colorOption(p);
@@ -394,6 +404,45 @@
   }
   function minPrice(p) {
     return Math.min.apply(null, p.variants.map(function (v) { return v.price; }));
+  }
+
+  // ---- designs in several styles --------------------------------------------
+  // One graphic made as a hoodie, a crewneck and a tee is one design: the
+  // grid shows it once, and its page offers the styles. A product belongs
+  // to a design when its name is the design's name plus a style word.
+  var DESIGNS = ["lemonade stand", "good day", "road trip", "the strut", "beach walk", "sun's out"];
+  var STYLES = ["hoodie", "crewneck", "tee"];
+  function styleOf(p) { var m = / (hoodie|crewneck|tee)$/.exec(p.name); return m ? m[1] : null; }
+  function designOf(p) {
+    var s = styleOf(p);
+    if (!s) return null;
+    var base = p.name.slice(0, -(s.length + 1));
+    return DESIGNS.indexOf(base) !== -1 ? base : null;
+  }
+  function byStyle(a, b) { return STYLES.indexOf(styleOf(a)) - STYLES.indexOf(styleOf(b)); }
+  function stylesOf(p) {
+    var d = designOf(p);
+    return d ? catalog.products.filter(function (x) { return designOf(x) === d; }).sort(byStyle) : [p];
+  }
+  // A list of products as grid entries: each design once, its card the
+  // first style in STYLES order, at the place its first style held.
+  function groupDesigns(list) {
+    var at = {}, out = [];
+    list.forEach(function (p) {
+      var d = designOf(p);
+      if (d && at[d]) { at[d].members.push(p); return; }
+      var e = { p: p, members: [p], design: d };
+      if (d) at[d] = e;
+      out.push(e);
+    });
+    out.forEach(function (e) { e.members.sort(byStyle); e.p = e.members[0]; });
+    return out;
+  }
+  function entryPrice(e) { return Math.min.apply(null, e.members.map(minPrice)); }
+  function styleList(members) {
+    var names = members.map(function (m) { return styleOf(m); });
+    names[0] = names[0].charAt(0).toUpperCase() + names[0].slice(1);
+    return names.length < 3 ? names.join(" or ") : names.slice(0, -1).join(", ") + " or " + names[names.length - 1];
   }
 
   function renderGrid() {
@@ -431,8 +480,9 @@
       .filter(function (x) { return (!col || collectionOf(x.p).key === col) && (!type || typeOf(x.p) === type); })
       .sort(function (a, b) { return rank[typeOf(a.p)] - rank[typeOf(b.p)] || a.i - b.i; })
       .map(function (x) { return x.p; });
-    if (sort === "price-asc") list = list.slice().sort(function (a, b) { return minPrice(a) - minPrice(b); });
-    if (sort === "price-desc") list = list.slice().sort(function (a, b) { return minPrice(b) - minPrice(a); });
+    var entries = groupDesigns(list);
+    if (sort === "price-asc") entries.sort(function (a, b) { return entryPrice(a) - entryPrice(b); });
+    if (sort === "price-desc") entries.sort(function (a, b) { return entryPrice(b) - entryPrice(a); });
 
     // Keep the choice in the address so a filtered view can be shared.
     if (typeSel) {
@@ -444,7 +494,7 @@
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     }
 
-    if (count) count.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+    if (count) count.textContent = entries.length + (entries.length === 1 ? " piece" : " pieces");
     grid.textContent = "";
     // Featured order groups the pieces under their collection's heading and
     // line, one collection or several; a price sort is one flat grid.
@@ -452,7 +502,7 @@
       grid.classList.add("is-grouped");
       var n = 0;
       cols.forEach(function (c) {
-        var items = list.filter(function (p) { return collectionOf(p).key === c.key; });
+        var items = entries.filter(function (e) { return collectionOf(e.p).key === c.key; });
         if (!items.length) return;
         var head = el("div", { class: "shop-group-head" });
         var txt = el("div", { class: "shop-group-text" });
@@ -461,11 +511,11 @@
         head.appendChild(txt);
         if (cols.length > 1 && !col) head.appendChild(el("a", { class: "arrow-link", href: "/merch?collection=" + c.key }, "Only this collection"));
         grid.appendChild(head);
-        items.forEach(function (p) { grid.appendChild(gridCard(p, n++)); });
+        items.forEach(function (e) { grid.appendChild(gridCard(e.p, n++, e.members)); });
       });
     } else {
       grid.classList.remove("is-grouped");
-      list.forEach(function (p, i) { grid.appendChild(gridCard(p, i)); });
+      entries.forEach(function (e, i) { grid.appendChild(gridCard(e.p, i, e.members)); });
     }
   }
 
@@ -585,6 +635,26 @@
 
     var fixed = p.options.filter(function (o) { return o.values.length === 1; }).map(function (o) { return o.values[0].title; });
     if (fixed.length) fields.appendChild(el("p", { class: "shop-fixed" }, fixed.join(" · ")));
+
+    // A design made in several styles: each style is its own product and
+    // page, so the choice is a set of links, the current one marked.
+    var sibs = stylesOf(p);
+    if (sibs.length > 1) {
+      var sfs = el("fieldset", { class: "shop-styles" });
+      var slg = el("legend");
+      slg.appendChild(document.createTextNode("Style: "));
+      slg.appendChild(el("span", { class: "shop-swatch-name" }, styleOf(p).charAt(0).toUpperCase() + styleOf(p).slice(1)));
+      sfs.appendChild(slg);
+      var srow = el("div", { class: "shop-style-row" });
+      sibs.forEach(function (s) {
+        var nm = styleOf(s).charAt(0).toUpperCase() + styleOf(s).slice(1);
+        var link = el("a", { class: "shop-style", href: "/merch/" + s.slug }, nm + " · " + money(minPrice(s)));
+        if (s === p) link.setAttribute("aria-current", "page");
+        srow.appendChild(link);
+      });
+      sfs.appendChild(srow);
+      fields.appendChild(sfs);
+    }
 
     p.options.forEach(function (o, i) {
       if (o.values.length === 1) return;
@@ -716,16 +786,19 @@
 
     // Three more pieces from the same collection, starting after this one
     // so every page shows a different set; topped up from the rest.
+    // This design's other styles are already offered above, so they are
+    // left out, and any other design shows once.
+    var own = designOf(p);
     var same = catalog.products.filter(function (x) { return collectionOf(x).key === pc.key; });
     var at = same.indexOf(p);
     var ring = same.slice(at + 1).concat(same.slice(0, at));
     var rest = catalog.products.filter(function (x) { return collectionOf(x).key !== pc.key; });
-    var pick = ring.concat(rest).slice(0, 3);
+    var pick = groupDesigns(ring.concat(rest).filter(function (x) { return !own || designOf(x) !== own; })).slice(0, 3);
     var moreName = $("[data-more-name]");
     if (moreName) moreName.textContent = pc.tag ? pc.name : "the shop";
     if (pick.length) {
       var more = $("[data-more-grid]");
-      pick.forEach(function (x, i) { more.appendChild(gridCard(x, 3 + i)); });
+      pick.forEach(function (e, i) { more.appendChild(gridCard(e.p, 3 + i, e.members)); });
       $("[data-more]").hidden = false;
     }
   }
