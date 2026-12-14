@@ -59,7 +59,15 @@
     "6b1cbfa32f6c15917a061abb": { file: "wool-beanie", colors: { "Athletic Heather": ["w"], "Asphalt Heather": ["m"] } },
     "6b1ed6a342f89e3e5601b930": { file: "fisherman-beanie", colors: { "Army": ["w", "m"] } },
     "6b1cb6f932f8c4fad2021411": { file: "embroidered-eyes-cap", colors: { "White": ["m"], "Stone": ["m"], "Khaki": ["m"], "Spruce": ["m"], "Light Blue": ["m"], "Navy": ["w"], "Black": ["w"], "Pink": ["w"], "Cranberry": ["w"] } },
-    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["w", "w2"] }
+    "6b1cb6fe51a291182e00e5af": { file: "pocket-mirror", order: ["w", "w2"] },
+    // made you look. graphic hoodies: Printify's own on-model back shots,
+    // so the print is exactly as made, set in a new scene per color
+    "6b1efd1a6db1e425240ae252": { file: "lemonade-stand-hoodie", colors: { "White": ["w"], "Flo Blue": ["m"], "Pepper": ["w"] } },
+    "6b1efe3942f89e3e5601e9be": { file: "good-day-hoodie", colors: { "White": ["m"], "Flo Blue": ["w"], "Pepper": ["w"] } },
+    "6b1efe3e436ab505360a7b12": { file: "road-trip-hoodie", colors: { "White": ["w"], "Flo Blue": ["m"], "Pepper": ["w"] } },
+    "6b1efe41d72a6a00350788e4": { file: "the-strut-hoodie", colors: { "White": ["m"], "Flo Blue": ["w"], "Pepper": ["w"] } },
+    "6b1efe456db1e425240ae385": { file: "beach-walk-hoodie", colors: { "White": ["w"], "Flo Blue": ["m"], "Pepper": ["w"] } },
+    "6b1efe496db1e425240ae38a": { file: "suns-out-hoodie", colors: { "White": ["m"], "Flo Blue": ["w"], "Pepper": ["w"] } }
   };
 
 

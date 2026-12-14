@@ -260,6 +260,18 @@ ignores any session without `metadata.kind = merch`.
       Mugs and the mirror copy Printify's views the same way: the
       two-tone wordmark 66% of the body tall, the almond wordmark 47%
       down the body with af. below it, the mirror art filling the lid.
+- [x] Graphic hoodie photos (2026-12-14). The six made you look. graphic
+      hoodies lead with a back view, one scene per color (18 photos,
+      `<design>-hoodie-<color>-<w|m>.webp`). Each starts from Printify's
+      own on-model back shot, so the print is pixel for pixel what
+      Printify renders: Recraft replaces the studio backdrop, then the
+      original person is cut out and laid back over the new scene,
+      because Recraft's background swap redraws the artwork. If a
+      design or placement changes in Printify, redo these from the new
+      mockups. These are AI scenes around Printify's models: replace
+      them with real photos when there are some. Cards and galleries
+      for these hoodies and the six graphic crewnecks open on the back
+      (`VIEW`), since their fronts carry only a small af.
 - [x] One person per color, each in their own scene (2026-12-13).
       Amber chose this over both people in every color: a product's
       colors are split between a woman and a man of different races,
