@@ -405,6 +405,8 @@
     var base = p.name.slice(0, -(s.length + 1));
     return DESIGNS.indexOf(base) !== -1 ? base : null;
   }
+  // Hoodies before crewnecks where the two share a filter.
+  function styleRank(p) { var i = STYLES.indexOf(styleOf(p)); return i === -1 ? STYLES.length : i; }
   function otherStyles(p) {
     var d = designOf(p);
     if (!d) return [];
@@ -449,7 +451,7 @@
     var list = catalog.products
       .map(function (p, i) { return { p: p, i: i }; })
       .filter(function (x) { return (!col || collectionOf(x.p).key === col) && (!type || typeOf(x.p) === type); })
-      .sort(function (a, b) { return rank[typeOf(a.p)] - rank[typeOf(b.p)] || a.i - b.i; })
+      .sort(function (a, b) { return rank[typeOf(a.p)] - rank[typeOf(b.p)] || styleRank(a.p) - styleRank(b.p) || a.i - b.i; })
       .map(function (x) { return x.p; });
     if (sort === "price-asc") list = list.slice().sort(function (a, b) { return minPrice(a) - minPrice(b); });
     if (sort === "price-desc") list = list.slice().sort(function (a, b) { return minPrice(b) - minPrice(a); });
