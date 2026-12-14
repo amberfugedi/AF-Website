@@ -286,13 +286,15 @@
   // no camera: they show the side the card opens on.
   function sideOf(p, im) {
     var c = camOf(im);
-    if (c) return /back/.test(c) ? "back" : /front/.test(c) || /^person-\d+$/.test(c) ? "front" : null;
+    if (c) return /back/.test(c) ? "back" : /front|^person|context|lifestyle|folded/.test(c) ? "front" : null;
     return im.lifestyle ? (VIEW[p.id] === "back" ? "back" : "front") : null;
   }
   function hoverImage(p, variantId) {
     // Hover turns the piece round: a card on the back shows the front, and
     // the other way about, in the plain view when there is one.
-    var main = cardImage(p, variantId), side = main && sideOf(p, main);
+    // Garments only: a mug or a beanie has no front and back to turn to.
+    var wear = typeOf(p) === "hoodies" || typeOf(p) === "tees";
+    var main = wear && cardImage(p, variantId), side = main && sideOf(p, main);
     if (side) {
       var want = side === "back" ? "front" : "back";
       var pool = p.images.filter(function (im) { return im.variants.indexOf(variantId) !== -1 && camOf(im) !== "size-chart"; });
