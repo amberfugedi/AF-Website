@@ -10402,6 +10402,11 @@ footer p,
 .shop-main-img img:not([src]) { visibility: hidden; }
 /* Lifestyle photos fill the frame; product renders keep their margin. */
 .shop-main-img img.is-photo { object-fit: cover; padding: 0; }
+/* Hover to zoom (shop.js): scale under the pointer, no transition. */
+@media (hover: hover) and (pointer: fine) {
+  .shop-main-img { cursor: zoom-in; }
+  .shop-main-img.is-zoomed img { transform: scale(2.2); }
+}
 .shop-thumb img[src^="/merch-photos/"] { object-fit: cover; }
 .shop-thumbs { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .shop-thumbs[hidden] { display: none; }

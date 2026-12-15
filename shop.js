@@ -567,9 +567,11 @@
       var val = p.options[ci].values.find(function (x) { return x.id === chosen[ci]; });
       return val ? val.title : "";
     }
+    var cur = 0;
     function showView(i) {
       var im = views[i];
       if (!im) return;
+      cur = i;
       main.src = px(im.src, 1200);
       main.classList.toggle("is-photo", !!im.lifestyle);
       var colorName = colorLabel();
@@ -591,6 +593,36 @@
       thumbs.hidden = views.length < 2;
       showView(startIndex(p, views));
     }
+
+    // Hover to zoom, for a mouse or trackpad only: the picture scales up
+    // under the pointer and follows it. Instant, with no easing: the
+    // motion budget is closed, so this is a change of view, not an
+    // animation. A sharper copy loads on the first hover of each view and
+    // swaps in once it has arrived.
+    var frame = main.parentNode;
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    function zoomAt(e) {
+      var r = frame.getBoundingClientRect();
+      var x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
+      var y = Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100));
+      main.style.transformOrigin = x + "% " + y + "%";
+    }
+    frame.addEventListener("pointerenter", function (e) {
+      if (!fine.matches || e.pointerType !== "mouse" || !views[cur]) return;
+      var big = px(views[cur].src, 2000);
+      if (main.src.indexOf("w=2000") === -1 && big !== main.src) {
+        var pre = new Image(), was = cur;
+        pre.onload = function () { if (cur === was) main.src = big; };
+        pre.src = big;
+      }
+      zoomAt(e);
+      frame.classList.add("is-zoomed");
+    });
+    frame.addEventListener("pointermove", function (e) { if (frame.classList.contains("is-zoomed")) zoomAt(e); });
+    frame.addEventListener("pointerleave", function () {
+      frame.classList.remove("is-zoomed");
+      main.style.transformOrigin = "";
+    });
 
     // Copy
     var copy = splitCopy(p.description);
