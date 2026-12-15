@@ -576,6 +576,15 @@
       main.classList.toggle("is-photo", !!im.lifestyle);
       var colorName = colorLabel();
       main.alt = p.name + (colorName ? ", " + colorName : "") + ", view " + (i + 1) + " of " + views.length;
+      // Tap or click opens the full-screen viewer in main.js at this view,
+      // with the rest following in order, so its arrows page through them.
+      var link = $("[data-main-link]");
+      if (link) {
+        var label = p.name + (colorName ? ", " + colorName : "");
+        link.href = px(im.src, 2000);
+        link.setAttribute("data-caption", label);
+        link.setAttribute("data-more", JSON.stringify(views.slice(i + 1).concat(views.slice(0, i)).map(function (x) { return [px(x.src, 2000), label]; })));
+      }
       thumbs.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
     }
     function buildGallery(v) {
@@ -599,7 +608,7 @@
     // motion budget is closed, so this is a change of view, not an
     // animation. A sharper copy loads on the first hover of each view and
     // swaps in once it has arrived.
-    var frame = main.parentNode;
+    var frame = main.closest(".shop-main-img");
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     function zoomAt(e) {
       var r = frame.getBoundingClientRect();
