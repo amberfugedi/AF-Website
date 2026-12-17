@@ -118,6 +118,219 @@ four things go together:
 
 ---
 
+## 1c. Merch shop (/merch, built 2026-12-12)
+
+Unlisted preview: `/merch` is noindex, not in the sitemap, linked from
+nowhere. Catalog is read live from the Printify "AF" shop (id 30109143,
+custom integration). Checkout is Stripe Checkout opened by a Netlify
+Function; a second function takes Stripe's webhook and creates the
+Printify order. A third, `shop-publish` (scheduled, every ten minutes),
+reports each publish back to Printify: Printify locks a published
+product against edits until the store confirms it, and this store had
+no code to confirm, so every product sat locked (found 2026-12-13).
+Netlify → Functions → shop-publish → Run now runs it at once. Code: `netlify/functions/shop-*.mjs`, `netlify/lib/shop.mjs`,
+`merch.html`, `shop.js`, the `shop-*` block at the end of `styles.css`.
+
+Decisions (Amber, 2026-12-12): automatic order flow; unlisted preview
+first; live orders go **straight to production**; one flat US shipping
+rate per order. The course keeps its payment link; the merch webhook
+ignores any session without `metadata.kind = merch`.
+
+### Set up (Amber, in the dashboards)
+
+- [ ] **Printify API token.** Printify → My account → Connections →
+      Generate token (scopes: shops, products, orders). Netlify env var
+      `PRINTIFY_API_TOKEN`.
+- [ ] **Stripe keys.** Netlify env vars `STRIPE_SECRET_KEY` (sk_live_…)
+      and `STRIPE_SECRET_KEY_TEST` (sk_test_…). A restricted key works:
+      Checkout Sessions write, PaymentIntents write.
+- [ ] **Stripe webhook, test mode.** Developers → Webhooks → Add endpoint
+      `https://www.amberfugedi.com/api/shop/webhook`, event
+      `checkout.session.completed` (and `checkout.session.async_payment_succeeded`).
+      Copy its signing secret into `STRIPE_WEBHOOK_SECRET_TEST`.
+- [ ] **Stripe webhook, live mode.** Same URL and events; secret into
+      `STRIPE_WEBHOOK_SECRET`.
+- [ ] `SHOP_MODE` = `test` until the rehearsal passes, then `live`.
+- [ ] `SHOP_SHIPPING_CENTS` — flat US rate in cents. Defaults to 800 ($8).
+      Printify's own standard US rate for a hoodie is close to that on
+      one item; check it against the heaviest likely order.
+- [ ] **Sales tax (Stripe Tax).** Code is ready (2026-12-12): prices and
+      shipping are tax-exclusive, clothing is coded `txcd_30011000`,
+      mugs `txcd_99999999`, shipping `txcd_92010001`. In Stripe → Tax:
+      set the origin address (CT), add the Connecticut registration
+      and any others your accountant names, then set
+      `SHOP_AUTOMATIC_TAX=1` in Netlify. Leave it unset until the
+      registration exists, or Checkout will refuse to open. Clothing
+      codes rely on the Printify tags (t-shirt, hoodie, crewneck,
+      sweatshirt, beanie); a new product type needs its tag in
+      `CLOTHING` in `shop-checkout.mjs`.
+- [ ] Resale certificate with Printify, so Printify does not also
+      charge you sales tax on the cost of each order.
+- [ ] **Discount codes.** On (2026-12-12). Create them in Stripe →
+      Product catalog → Coupons, then add a promotion code (the word
+      customers type). Test mode and live mode have separate codes.
+- [ ] Stripe → Settings → Customer emails → turn on "Successful
+      payments" so buyers get a receipt.
+- [ ] Printify billing method on file, or live orders will sit unpaid
+      in Printify instead of printing.
+
+### Rehearse in test mode
+
+- [ ] Open `/merch` on the deploy. Badge reads "Stripe test mode".
+- [ ] Add two items, check out with 4242 4242 4242 4242, a real US
+      address format, a test email.
+- [ ] Land back on `/merch` with "Order placed." and an empty bag.
+- [ ] In Printify → Orders, a **"TEST Stripe …"** order is on hold. Test
+      orders are never sent to production. Delete it.
+- [ ] Netlify → Functions → shop-webhook log shows the order id.
+
+### Before it goes public
+
+- [ ] **Products are locked in Printify** (found 2026-12-12). The AF shop
+      is a custom integration: on publish, Printify locks a product until
+      the store confirms the listing, and nothing confirms it yet, so
+      the products cannot be edited (API or dashboard). Decide how to
+      confirm: by hand per product, or let the site do it (each listing's
+      address would be `/merch/<slug>`).
+- [x] Cap, tote and mirror were never locked: renamed and described
+      2026-12-12 (cap → "embroidered eyes cap", tote → "eyes tote bag",
+      tote and mirror now say "printed"). Their addresses moved to
+      `/merch/embroidered-eyes-cap` and `/merch/eyes-tote-bag`.
+- [x] The nine locked products were re-created in Printify (new ids,
+      unlocked, new prices) around 03:25 UTC 2026-12-12. Renamed and
+      re-described the same day: every description now says printed or
+      embroidered. `VIEW` in `shop.js` points at the new ids; if a
+      product is re-created again, update its id there.
+- [x] Lifestyle photos for all twelve (2026-12-12), in `merch-photos/`,
+      mapped in `PHOTO` in `shop.js` (product id → file and the one
+      color it shows). Nine are the exact Printify render cut out and
+      placed in a Recraft-generated scene. The two beanies and the mirror
+      had only flat drawings, so their whole photo is generated, with the
+      real wordmark artwork laid over the lid or cuff: close, not a photo
+      of the product. Replace those three with real photos when samples
+      arrive.
+- [x] People in the photos (2026-12-12). The crewneck, both tees, the
+      tote and the cap lead with Printify's own on-model shots, which
+      exist in every color (`MODEL` in `shop.js`). The hoodies, beanies,
+      mugs and mirror lead with AI photos of people (Recraft image edit
+      from the Printify render). Wherever the model changed the
+      lettering, the real wordmark was laid back on: as stitched thread
+      on the beanies, as print on the hoodie and almond mug. The earlier
+      scene is now each one's second photo (`-2.webp`). These people do
+      not exist: swap in photos of real customers or samples once you
+      have them.
+- [x] Embroidery shows as thread: satin texture and raised edges on the
+      beanie, cap and crewneck photos. Printify's own beanie views are
+      flat drawings; they now sit behind the photos.
+- [x] A woman and a man in every color (2026-12-12). Every lifestyle
+      photo has a person in it, and each color has two: a woman and a
+      man of different races (Black, East Asian, South Asian, Latina
+      and Latino, white), `<file>-<color-slug>-<w|m>.webp`, in the
+      order `PHOTO.order` gives; the second shows on card hover. Each
+      is a Recraft edit (person swapped, garment recolored, lettering
+      removed), then the real artwork laid back on in the thread or ink
+      Printify uses for that color: stitched (satin lines, raised edge,
+      shadow) on everything embroidered, printed on the hoodies, and
+      the mug's own color on the two-tone mug. The almond mug's line
+      now sits on the mug; it used to run off its edge. The still lifes
+      and flat-lays are gone. The two tees and the tote use Printify's
+      own on-model shots, a woman and a man (`MODEL`), and every product
+      keeps Printify's plain views after the photos. These are
+      AI-generated people: replace them with real photos when there are
+      some.
+- [x] Lifestyle placements match the Printify product (2026-12-13).
+      Amber's rule: Printify's mockup is what gets made, so a photo copies
+      its size and position, measured on the mockup as a share of the
+      garment, and centres the art on the wearer (over the nose on a
+      hat, which wraps it round a turned head). Measured ratios:
+      cuff beanie text 32% of the hat's width, wool 50%, fisherman 59%,
+      each centred in the cuff; cap eyes 37% of the crown's width,
+      their middle 65% of the way from crown top to brim seam;
+      crewneck text 19% of shoulder width, its middle 31% of shoulder
+      width below the neckline; logo hoodie 32%, 25% below the hood's
+      V; look-back eyes 52.5% of the width across the shoulder corners,
+      their top 10% of that width below the shoulder line, which sets
+      them either side of the hood's tip. Measure caps to the brim
+      seam, not the brim's edge, and cuffs from the fold to the edge
+      over the forehead. A generated hood much bigger than the real one
+      cannot carry the print where Printify puts it: regenerate the
+      photo. Any new photo, or a placement change in Printify,
+      re-measures these. Audit 2026-12-13 measured every photo against
+      the mockups and corrected six.
+      Mugs and the mirror copy Printify's views the same way: the
+      two-tone wordmark 66% of the body tall, the almond wordmark 47%
+      down the body with af. below it, the mirror art filling the lid.
+- [x] Graphic hoodie photos (2026-12-14). The six made you look. graphic
+      hoodies lead with a back view, one scene per color (18 photos,
+      `<design>-hoodie-<color>-<w|m>.webp`). Each starts from Printify's
+      own on-model back shot, so the print is pixel for pixel what
+      Printify renders: Recraft replaces the studio backdrop, then the
+      original person is cut out and laid back over the new scene,
+      because Recraft's background swap redraws the artwork. If a
+      design or placement changes in Printify, redo these from the new
+      mockups. These are AI scenes around Printify's models: replace
+      them with real photos when there are some. Cards and galleries
+      for these hoodies and the six graphic crewnecks open on the back
+      (`VIEW`), since their fronts carry only a small af.
+- [x] One person per color, each in their own scene (2026-12-13).
+      Amber chose this over both people in every color: a product's
+      colors are split between a woman and a man of different races,
+      so paging through colors never repeats a backdrop. One-color
+      products (almond mug, fisherman beanie, pocket mirror) show two
+      people in two scenes. The mirror shows two women. Who wears which
+      color is `PHOTO[...].colors` in `shop.js`. Garment colors were
+      checked against Printify's mockup and corrected where they
+      drifted (crewneck, cap, hoodies, cuff beanie).
+- [x] Shop images load through Netlify's image CDN (`netlify.toml`,
+      `px()` in `shop.js`): Printify sends mockups uncached. Printify
+      renders a mockup the first time it is asked for (5-15s); if a
+      product is edited in Printify, open each color once to warm it.
+
+- [x] Policy decided 2026-12-12: all sales final, no returns or refunds.
+      Shown on the bag page, the product pages and above Stripe's Pay
+      button. Damaged or misprinted pieces are replaced if reported
+      within 30 days of delivery (Printify's own claim window); confirm
+      that exception. The "How it ships" sections are gone.
+- [ ] Add the merch sale terms to `/terms` (final sale, the damaged or
+      misprinted exception, US shipping only).
+- [x] Collections: a collection is a Printify tag plus one line in
+      `COLLECTIONS` in `shop.js` (key, name, tag, one-line idea). The
+      /merch header speaks for the whole shop; each collection gets its
+      own heading and line. With two or more, a Collection filter and
+      "Only this collection" links appear; `/merch?collection=<key>`
+      links straight to one (use it in a campaign's links). Product
+      pages take their title and breadcrumb from their collection.
+- [x] Size guide (2026-12-12): every garment is unisex (Comfort Colors
+      1566 and 1717, Lane Seven hoodie). The Size label says "(unisex)",
+      and a Size guide under it gives fit advice for women's sizes plus
+      a measurement table (`GARMENT` and `SIZES` in `shop.js`, from the
+      providers' charts). A new garment needs its rows added there. The
+      size-chart image is no longer in the gallery.
+- [x] Two-tone mug lettering matches the mug color (2026-12-12):
+      burgundy on Maroon, near-black on Black, deep blue (#1F5E96) on
+      Light Blue, pink (#B04E62) on Pink. One product, four print areas
+      in Printify, one artwork file per color. The two Black-mug photos
+      were recolored to match.
+- [x] Shop copy approved by Amber 2026-12-12: the /merch lede ("Each
+      collection is a small campaign with its own idea. Every piece is
+      printed or embroidered to order and shipped anywhere in the US.")
+      and the made you look. line ("A pair of eyes on everything, and a
+      second look wherever you wear it."). Merch speaks to anyone; do not
+      aim it at marketers only.
+- [ ] `/privacy`: say that shipping name, address, email and phone go
+      to Stripe and Printify to fulfil the order.
+- [ ] Remove the "Preview · not public" badge (`shop.js`, end of file),
+      drop the robots noindex in `merch.html`, add
+      `/merch` to the nav Shop menu and footer Shop column on every page, and to `sitemap.xml`.
+- [ ] Bare `/shop` 404s; decide later whether it becomes a hub for
+      courses and merch or redirects. `/merch` lists every visible
+      Printify product, so new products appear on their own. A second
+      collection is a section on `/merch` first; it gets its own
+      `/merch/<slug>` page only if it needs a launch page of its own
+      (checkout already accepts that path).
+
+---
+
 ## 1b. Opening the course for sale
 
 The course page is BUILT to sell and SHIPPED as a waitlist. Nothing about

@@ -16,6 +16,7 @@
 /undefined/*        /404.html  404!
 /.claude/*          /404.html  404!
 /skills-lock.json   /404.html  404!
+/netlify/*          /404.html  404!
 
 # ---- One URL per page -------------------------------------------------
 # Canonical form is https://www.amberfugedi.com/<clean>. The .html twins
@@ -31,6 +32,9 @@
 /privacy.html                        /privacy                                 301!
 /terms.html                          /terms                                   301!
 /thank-you.html                      /thank-you                               301!
+/merch.html                          /merch                                   301!
+/merch-bag.html                      /merch/bag                               301!
+/shop/made-you-look                  /merch                                   301
 /course-marketing-foundation.html    /courses/build-your-marketing-foundation  301!
 /service-fractional-leadership.html  /services/fractional-leadership           301!
 /service-consulting.html           /services/consulting                        301!
@@ -103,6 +107,9 @@
 /privacy                                  /privacy.html                      200
 /terms                                    /terms.html                        200
 /thank-you                                /thank-you.html                    200
+/merch                                    /merch.html                        200
+/merch/bag                                /merch-bag.html                    200
+/merch/*                                  /merch-product.html                200
 /projects/marketing-function-next-stage  /work-marketing-function-next-stage.html  200
 /projects/demand-generation-to-revenue   /work-demand-generation-to-revenue.html   200
 /projects/scan-optics                    /work-scan-optics.html                    200

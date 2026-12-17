@@ -1,0 +1,10 @@
+# Only image settings live here; build settings stay in the Netlify UI.
+# The merch pages load Printify's mockups through Netlify's image CDN
+# (/.netlify/images), which caches them at the edge and resizes them.
+# Generated mockups come from images-api; mockups made with Printify's AI
+# mockup tool are stored on Printify's file CDN on CloudFront.
+[images]
+  remote_images = [
+    "https://images-api\\.printify\\.com/.*",
+    "https://d123s6f1z9g2wk\\.cloudfront\\.net/files/.*",
+  ]
