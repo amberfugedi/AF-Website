@@ -2807,6 +2807,14 @@ a.bld-item .bld-item-arrow {
   gap: clamp(16px, 1.8vw, 24px);
 }
 @media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; } }
+/* NINE CARDS, NOT THREE. The home page grid holds three, so one
+   column below 900 costs it nothing; About runs 1879px that way.
+   Two up through the tablet range halves it and still leaves each
+   card a readable measure. Scoped to this grid so the home page
+   keeps its single column rather than a 2+1 orphan. (2026-12-17) */
+@media (min-width: 620px) and (max-width: 900px) {
+  #recommendations .quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .quote-marquee {
   position: relative;
   overflow: hidden;

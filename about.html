@@ -549,44 +549,38 @@
          her the same way"). The quotes are largely about mentoring,
          collaboration and how she is to work with, so they now read as proof
          of the two sections directly above them rather than arriving before
-         the claims they support. The duplicate .quote-set exists only to make
-         the marquee loop seamlessly and stays aria-hidden + inert, so it is
-         not announced and adds no interactive duplicates. -->
+         the claims they support. -->
     <!-- ============ Testimonials: people Amber has worked with ============ -->
     <!-- id="recommendations" is the target of the Services mentorship link,
          and matches the /recommendations WordPress redirect in _redirects. -->
     <section class="band-cream" id="recommendations" aria-labelledby="team-quotes-title">
       <div class="wrap">
         <h2 class="section-title reveal" id="team-quotes-title">From people I've worked with.</h2>
-        <div class="quote-marquee" style="--marquee-duration: 112s">
-          <div class="quote-track">
-            <div class="quote-set">
-          <figure class="quote-card reveal q-peach">
-            <blockquote>“I’ve had the pleasure of working alongside Amber during my time at PERQ, and she is truly a standout colleague and leader.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">SS</span>
-              <span><span class="who-name">Stephanie Sellstrom</span><br><span class="who-role">Teammate at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-lavender">
-            <blockquote>“Amber is easily one of the best mentors I have ever learned from.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">VM</span>
-              <span><span class="who-name">Vincent Mascola Jr.</span><br><span class="who-role">Colleague at Scan-Optics</span></span>
-            </figcaption>
-          </figure>
+        <!-- A GRID, NOT A MARQUEE. The home page retired its loop in the
+             2026-07 audit; this one survived on the note that "six voices
+             are the point and six will not fit". There are nine now, and
+             measuring it at 1440 showed TWO on screen at a time and 110
+             seconds of waiting to see all nine — on the page /recommendations
+             redirects to, whose whole job is to be read. A phone already
+             showed all nine at once, so desktop was the worse experience.
+             It also failed WCAG 2.2.2: .marquee-toggle, the visible pause
+             control the CSS provides, was never in this markup, and
+             hover/focus is not a mechanism on a touch tablet above 760px.
+             Same .quote-grid the home page uses. The duplicate set went
+             with the loop: it existed only to make the scroll seamless. -->
+        <div class="quote-grid">
           <figure class="quote-card reveal q-blush">
-            <blockquote>“I watched Amber navigate through her responsibilities with genuine passion, care, and positivity.”</blockquote>
+            <blockquote>“I appreciate her confidence in growing her marketing team, understanding the skills needed and the talent required, and then watching every person she leads hit the ground running.”</blockquote>
             <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">TZ</span>
-              <span><span class="who-name">Tova Zaretsky, SHRM-CP</span><br><span class="who-role">HR Leader, Scan-Optics</span></span>
+              <span class="monogram" aria-hidden="true">KB</span>
+              <span><span class="who-name">Kathryn Benadum</span><br><span class="who-role">Senior National Account Manager at PERQ</span></span>
             </figcaption>
           </figure>
           <figure class="quote-card reveal q-sage">
-            <blockquote>“Her eye for design and ability to write content made her a valuable asset to both the Sales and Marketing teams.”</blockquote>
+            <blockquote>“She has a great instinct for connecting marketing initiatives to sales priorities, and is always looking for ways to make that partnership stronger and more effective.”</blockquote>
             <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">WL</span>
-              <span><span class="who-name">Wayne L.</span><br><span class="who-role">VP Sales, Nutmeg Technologies</span></span>
+              <span class="monogram" aria-hidden="true">BH</span>
+              <span><span class="who-name">Brooke Higginbotham</span><br><span class="who-role">VP of Account Management at PERQ</span></span>
             </figcaption>
           </figure>
           <figure class="quote-card reveal q-peach">
@@ -594,6 +588,14 @@
             <figcaption class="quote-foot">
               <span class="monogram" aria-hidden="true">AP</span>
               <span><span class="who-name">Amanda P.</span><br><span class="who-role">Marketing Intern, StormwaterONE</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal q-peach">
+            <blockquote>“I’ve had the pleasure of working alongside Amber during my time at PERQ, and she is truly a standout colleague and leader.”</blockquote>
+            <figcaption class="quote-foot">
+              <span class="monogram" aria-hidden="true">SS</span>
+              <span><span class="who-name">Stephanie Sellstrom</span><br><span class="who-role">Teammate at PERQ</span></span>
             </figcaption>
           </figure>
           <figure class="quote-card reveal q-lavender">
@@ -604,41 +606,10 @@
             </figcaption>
           </figure>
           <figure class="quote-card reveal q-sage">
-            <blockquote>“She has a great instinct for connecting marketing initiatives to sales priorities, and is always looking for ways to make that partnership stronger and more effective.”</blockquote>
+            <blockquote>“Her eye for design and ability to write content made her a valuable asset to both the Sales and Marketing teams.”</blockquote>
             <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">BH</span>
-              <span><span class="who-name">Brooke Higginbotham</span><br><span class="who-role">VP of Account Management at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-blush">
-            <blockquote>“I appreciate her confidence in growing her marketing team, understanding the skills needed and the talent required, and then watching every person she leads hit the ground running.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">KB</span>
-              <span><span class="who-name">Kathryn Benadum</span><br><span class="who-role">Senior National Account Manager at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-peach">
-            <blockquote>“She considers how an idea will serve everyone, then moves quickly and delivers on time.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">LE</span>
-              <span><span class="who-name">Lindsey Elsbury</span><br><span class="who-role">Colleague at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <!-- Quote used with typos corrected at Amber's request (outperform / an efficient) -->
-            </div>
-            <div class="quote-set" aria-hidden="true" inert>
-          <figure class="quote-card reveal q-peach">
-            <blockquote>“I’ve had the pleasure of working alongside Amber during my time at PERQ, and she is truly a standout colleague and leader.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">SS</span>
-              <span><span class="who-name">Stephanie Sellstrom</span><br><span class="who-role">Teammate at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-lavender">
-            <blockquote>“Amber is easily one of the best mentors I have ever learned from.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">VM</span>
-              <span><span class="who-name">Vincent Mascola Jr.</span><br><span class="who-role">Colleague at Scan-Optics</span></span>
+              <span class="monogram" aria-hidden="true">WL</span>
+              <span><span class="who-name">Wayne L.</span><br><span class="who-role">VP Sales, Nutmeg Technologies</span></span>
             </figcaption>
           </figure>
           <figure class="quote-card reveal q-blush">
@@ -648,41 +619,6 @@
               <span><span class="who-name">Tova Zaretsky, SHRM-CP</span><br><span class="who-role">HR Leader, Scan-Optics</span></span>
             </figcaption>
           </figure>
-          <figure class="quote-card reveal q-sage">
-            <blockquote>“Her eye for design and ability to write content made her a valuable asset to both the Sales and Marketing teams.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">WL</span>
-              <span><span class="who-name">Wayne L.</span><br><span class="who-role">VP Sales, Nutmeg Technologies</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-peach">
-            <blockquote>“I had the fantastic opportunity to observe her kindness, effective communication, and immense knowledge of the marketing realm.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">AP</span>
-              <span><span class="who-name">Amanda P.</span><br><span class="who-role">Marketing Intern, StormwaterONE</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-lavender">
-            <blockquote>“I had the opportunity to work with Amber for over a year, and I’m genuinely grateful for everything I learned from her.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">EB</span>
-              <span><span class="who-name">Elmarie Bolalin</span><br><span class="who-role">Reported to Amber at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-sage">
-            <blockquote>“She has a great instinct for connecting marketing initiatives to sales priorities, and is always looking for ways to make that partnership stronger and more effective.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">BH</span>
-              <span><span class="who-name">Brooke Higginbotham</span><br><span class="who-role">VP of Account Management at PERQ</span></span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal q-blush">
-            <blockquote>“I appreciate her confidence in growing her marketing team, understanding the skills needed and the talent required, and then watching every person she leads hit the ground running.”</blockquote>
-            <figcaption class="quote-foot">
-              <span class="monogram" aria-hidden="true">KB</span>
-              <span><span class="who-name">Kathryn Benadum</span><br><span class="who-role">Senior National Account Manager at PERQ</span></span>
-            </figcaption>
-          </figure>
           <figure class="quote-card reveal q-peach">
             <blockquote>“She considers how an idea will serve everyone, then moves quickly and delivers on time.”</blockquote>
             <figcaption class="quote-foot">
@@ -690,9 +626,13 @@
               <span><span class="who-name">Lindsey Elsbury</span><br><span class="who-role">Colleague at PERQ</span></span>
             </figcaption>
           </figure>
-          <!-- Quote used with typos corrected at Amber's request (outperform / an efficient) -->
-            </div>
-          </div>
+          <figure class="quote-card reveal q-lavender">
+            <blockquote>“Amber is easily one of the best mentors I have ever learned from.”</blockquote>
+            <figcaption class="quote-foot">
+              <span class="monogram" aria-hidden="true">VM</span>
+              <span><span class="who-name">Vincent Mascola Jr.</span><br><span class="who-role">Colleague at Scan-Optics</span></span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
