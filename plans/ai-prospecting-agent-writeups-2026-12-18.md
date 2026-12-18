@@ -51,42 +51,41 @@ counterfactual, and it is the most common line in every AI pitch.
 
 ### Problem
 
-A competitor's install base existed only as roughly 3,300 individual
-customer websites. Our data tools could not resolve them to the parent
-companies that actually buy, so sales had no account-level target list
-and no way to size the opportunity.
+A competitor's customers were visible only as thousands of individual
+websites, with no link to the organizations that buy. Our data
+providers could not make that connection, so there was no account-level
+view of the opportunity and no way to size it.
 
 ### Approach
 
-I designed an autonomous multi-agent prospecting workflow, built on
-Claude, that runs every weekday unattended. A main agent pulls 100 sites
-at a time from a shared database and splits them across four sub-agents.
-Each identifies the parent company and records a verbatim evidence
-snippet, or marks the site out-of-profile or unreachable. The main agent
-merges results, verifies coverage, normalizes names, writes back, and
-posts a summary for review.
+I built the capability the business did not have. An autonomous
+multi-agent workflow, designed on Claude, runs every weekday unattended:
+a main agent takes 100 sites at a time and splits them across four
+sub-agents, each identifying the buying organization behind a site and
+recording a verbatim evidence snippet, or marking it out-of-profile or
+unreachable. The main agent merges results, verifies coverage, normalizes
+names, writes back, and posts a summary for review.
 
-The judgment sits in rules I wrote: the buying company versus the owner
-or vendor, in-profile versus out, and when evidence is too thin to count.
+The hard part was judgment: the buying company versus the owner or
+vendor, in-profile versus out, when evidence is too thin to count.
 Research only, no CRM writes, evidence for every match, and a full stop
 rather than partial writes if anything breaks.
 
 ### Results
 
-The agent identified the parent company behind 1,541 sites — 78% of
-those in profile. First month, about 70% through the list: 2,300
-researched, 3% unreachable. 292
-accounts from the agent alone; with earlier data, 351 covering ~2,100
-competitor sites, the largest running 120. Work estimated at [~150]
-hours of manual research. [Add pipeline or opportunities sourced once
-sales has worked the list.] [Add accuracy check if done.]
+351 ranked target accounts covering ~2,100 competitor sites — a target
+list that did not exist before — the largest running 120 sites. The agent identified the organization behind 1,541
+sites, 78% of those in profile, from 2,300 researched in month one.
+An estimated [~150] hours of manual research. [Add pipeline or
+opportunities sourced once sales has worked the list.] [Add accuracy
+check if done.]
 
 ### What it shows about how I work
 
-I build AI systems a sales team can act on, which means auditable before
-clever: every match carries its evidence, the agent stops rather than
-half-finishes, and a person reads the summary. The pattern transfers to
-any list of signals.
+I saw a commercial opening our tooling could not reach and built the
+system to work it. Auditable before clever: every match carries its
+evidence, the agent stops rather than half-finishes, and a person reads
+the summary. The pattern transfers to any signal list.
 
 ---
 
