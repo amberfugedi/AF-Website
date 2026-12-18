@@ -759,66 +759,59 @@ REL = ('              <li><a href="%s"><span class="cst-rel-tag">%s</span>'
 CASES.append(dict(
     slug='ai-prospecting-agent',
     # Strips jobTitle and worksFor: PERQ from this page's Person schema.
-    # Missed on the first build: the page named nothing in its visible
-    # text but its structured data still said VP of Growth Marketing &
-    # Enablement at PERQ, beside 351/78%/120. A machine reading it got
-    # exactly the pairing the anonymity exists to prevent. The other two
-    # anonymous figure-bearing cases both set this; this one did not.
     anon=True,
-    crumb='Finding the accounts the data could not',
-    title='Autonomous AI Prospecting Agent | Amber Fugedi',
-    desc='Designing and deploying an autonomous multi-agent AI research workflow that resolved thousands of unlinked websites into a ranked, account-level target list sales could act on.',
+    crumb='Turning competitor data into actionable sales intelligence',
+    title='AI Competitive Prospecting System | Amber Fugedi',
+    desc='Designing and deploying a multi-agent AI research system that connected thousands of competitor websites to their buying organizations, uncovering target accounts existing data providers could not identify.',
     eyebrow=SYS_CAT,
-    h1='Finding the accounts the data could not',
-    intro='A competitor&#8217;s customers were visible only as thousands of individual websites, with no link to the organizations that buy. The data providers could not make that connection, so there was no account-level view of the opportunity and no way to size it.',
+    h1='Turning competitor data into actionable sales intelligence',
+    # The hero states what she did. The old version restated the problem
+    # here and then again in the first section, so a reader met the same
+    # paragraph twice before reaching a single result.
+    intro='I designed and deployed a multi-agent AI system that connected thousands of individual competitor websites to their buying organizations, uncovering target accounts existing data providers could not identify.',
     meta=[('Context', 'In-house &middot; B2B SaaS'),
-          ('Role', 'Designed the system and the rules it runs on'),
-          ('Focus', 'Competitive displacement, account research, AI enablement'),
+          ('Role', 'Identified the opportunity, designed the system and the business logic'),
+          ('Focus', 'Competitive intelligence, sales enablement, AI enablement'),
           ('Built with', 'Claude, as a scheduled multi-agent workflow')],
     blocks=[
-        sec('The opening nobody could reach',
-            'The information was public and commercially useless at the same time. Thousands of sites, each one a customer of a competitor, and nothing connecting them to the organizations that actually sign contracts. Commercial data tools returned nothing on them.',
-            'So there was no target list, no way to rank anyone by how much of the competitor&#8217;s footprint they represented, and no way to tell the business how large the opportunity was. The work that would have answered it was weeks of manual research nobody was going to do.',
-            nav='The opening'),
-        sec('What I built',
-            'An autonomous multi-agent workflow that runs every weekday unattended. A main agent takes a hundred sites at a time from a shared database and splits them across four sub-agents running in parallel. Each one identifies the buying organization behind a site and records a verbatim evidence snippet for the match, or marks the site out-of-profile or unreachable.',
-            'The main agent then merges the results, verifies that every site in the batch was accounted for, normalizes company names so the same organization does not appear three ways, writes everything back, and posts a short summary for review. A dashboard rolls it up into a ranked, exportable target list ordered by how much of the competitor&#8217;s footprint each account represents.'),
-        sec('The hard part was judgment',
-            'The plumbing is the easy half. What took the work was deciding what the agent should conclude: the buying company as against the owner or the vendor, in-profile as against out, and the point at which evidence is too thin to count as a match at all.',
-            'Those rules are the difference between a list sales uses and a list sales stops trusting after the third wrong name.',
-            nav='Judgment'),
-        calls('The guardrails', [
-            ('Research only',
-             'No CRM writes. A bad run cannot reach the system of record; the worst case is a row in a staging database that a person rejects.'),
-            ('Evidence for every match',
-             'A verbatim snippet, so any row can be checked against its source in seconds. The output is auditable rather than asserted.'),
-            ('No guessing',
-             'Where the evidence is thin the agent marks the site instead of choosing the likeliest answer. That is why 3% came back unreachable rather than filled in.'),
-            ('A full stop, not a partial write',
-             'If anything breaks the run ends rather than leaving half a batch behind, because a half-finished batch is harder to notice than a failed one.'),
-        ]),
+        # Results first. They used to sit four sections down, which on a
+        # page whose point is commercial outcome is the wrong order.
         metrics('What it produced',
                 [('351', 'ranked target accounts, covering roughly 2,100 competitor sites', 'first month, about 70% through the list'),
+                 ('2,300', 'websites researched, at 3% unreachable', 'month one'),
                  ('78%', 'of in-profile sites resolved to the organization behind them', '1,541 sites identified'),
                  ('120', 'competitor sites run by the largest single account', 'ten accounts run 33 or more')],
-                'A target list that did not exist before, ranked by footprint so sales '
-                'could start at the top. 2,300 sites researched in the first month, 3% '
-                'unreachable. The identification rate is how often the agent found an '
+                '292 of the 351 came from the agent&#8217;s own research; the rest from earlier work, '
+                'merged into one ranked list. The identification rate is how often the agent found an '
                 'answer, not how often the answer was right.'
-                # Markers live in COMMENTS, the way every other one on the site does.
-                # The first draft put them in the visible note, which would have
-                # shipped "{{ADJUST}}~150 hours" to readers.
-                '<!-- {{ADJUST}} The ~150 hour estimate is off the page until it has a '
-                'defensible calculation behind it. It is the weakest figure in the set '
-                'and the easiest to challenge; the page does not need it. -->'
+                '<!-- {{ADJUST}} The ~150 hour estimate stays off the page until it has a '
+                'defensible calculation behind it. -->'
                 '<!-- {{ADJUST}} Add the accuracy spot-check once a sample is validated, '
-                'e.g. "spot-checked 100 matches, X% correct". That turns the sentence '
-                'above from a caveat into a result. -->'),
-        sec('What it says about how I work',
-            'I saw a commercial opening the tooling could not reach and built the system to work it. The principle underneath is auditable before clever: every match carries its evidence, the agent stops rather than half-finishes, and a person reads the summary before anyone acts on it.',
-            'The pattern transfers. Any list of signals &#8212; websites, job posts, technology installs &#8212; resolves into ranked target accounts the same way, and the expensive part is never the research. It is deciding what counts as evidence and what to do when the evidence runs out.',
-            nav='How I work'),
-        anon(ANON_NOTE),
+                'e.g. "spot-checked 100 matches, X% correct". -->'),
+        sec('The business problem',
+            'We knew where a competitor had a presence, but not which organizations were making the buying decisions. The data providers could not bridge that gap, and researching thousands of websites by hand was not realistic.',
+            'Without that, sales could not size the opportunity, prioritize it, or pursue it.',
+            nav='The problem'),
+        sec('What I built',
+            'A scheduled AI research system that identifies the buying organization behind each site, validates the evidence for every match, consolidates duplicates into single accounts, and ranks the result by competitive footprint. It runs every weekday unattended: a main agent takes a hundred sites at a time and splits them across four sub-agents, then merges, verifies coverage and posts a summary for review.',
+            'Most of the design work went into what the agent should conclude rather than how it should run &#8212; the buying company as against the owner or the vendor, in profile as against out, and the point at which evidence is too thin to count as a match at all. Those rules are the difference between a list sales uses and a list sales abandons after the third wrong name.'),
+        calls('Designed for reliability', [
+            ('Evidence for every account',
+             'A verbatim snippet behind each match, so any row can be checked against its source in seconds.'),
+            ('No direct changes to CRM records',
+             'The system is research-only. A bad run cannot reach the system of record.'),
+            ('Uncertain matches flagged, not guessed',
+             'Where the evidence is thin the agent marks the site. That is why 3% came back unreachable rather than filled in.'),
+            ('Batch verification and human review',
+             'Every site in a batch is accounted for before anything is written, and a person reads the summary. If anything breaks the run stops rather than leaving half a batch behind.'),
+        ]),
+        sec('The business impact',
+            'Sales got a prioritized view of target accounts nobody had been able to identify, ranked so the work could start at the top. The manual research it replaces does not have to be done, and the approach is repeatable: any list of signals resolves into ranked accounts the same way.',
+            'What started as a research problem became a sales intelligence capability the business did not have before.',
+            nav='Business impact'),
+        # NOT the standard ANON_NOTE. That one says the numbers have been
+        # left out, which is true of the culture-team page and false here.
+        anon('The organization, its market and its competitors are not named. The figures are mine to share.'),
     ],
     related=[('/projects/business-intelligence', 'Systems, technology &amp; AI',
               'Building the reporting the business plans from',
