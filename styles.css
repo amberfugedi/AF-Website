@@ -10108,6 +10108,22 @@ footer p,
             mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 30px), transparent);
   }
   .cst-nav li { scroll-snap-align: start; }
+  /* AND MAKE IT ACTUALLY STICK. .cst-nav is position: sticky and never
+     stuck: its parent .cst-rail wraps the nav and nothing else, so the
+     containing block was the nav's own height and the sticky range was
+     zero. Measured scrolling past it — the bar left the screen at every
+     scroll position on all ten case studies.
+
+     display: contents removes the rail's box below 1080, where it has
+     no styles of its own anyway, so the nav's containing block becomes
+     .cst-layout and the bar pins under the header for the length of the
+     article. Measured after: navTop holds at 60 against a 62 target
+     through the body instead of scrolling to -1557.
+
+     The aside stops being a complementary landmark on phones. The nav
+     inside keeps its own navigation landmark and its aria-label, which
+     is the one that was carrying the meaning. */
+  .cst-layout > .cst-rail { display: contents; }
 }
 /* The section nav belongs to the reading body. Without a shared container it
    sticks to the top of the viewport over the related work, the CTA and the
