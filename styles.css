@@ -8178,6 +8178,10 @@ footer p,
    About; lifting a single mentoring quote onto this page is the evidence
    it needs, and running the marquee here would import a piece of
    motion the page has no reason to carry. */
+/* The site's standalone quote: one card at a readable cap, outside any
+   grid. The svc- prefix is where it started and no longer the whole
+   truth — Expertise uses it too (2026-12-18). Kept as one rule rather
+   than renamed or duplicated: one job, one declaration. */
 .svc-quote { max-width: 640px; margin: clamp(28px, 3.2vw, 40px) 0 0; }
 /* A client's own voice inside their own case study. Every quote on this
    site is from a company that HAS a case study here, and until now none
