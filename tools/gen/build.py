@@ -758,6 +758,13 @@ REL = ('              <li><a href="%s"><span class="cst-rel-tag">%s</span>'
 # estimate and the accuracy spot-check. No pipeline figure exists yet.
 CASES.append(dict(
     slug='ai-prospecting-agent',
+    # Strips jobTitle and worksFor: PERQ from this page's Person schema.
+    # Missed on the first build: the page named nothing in its visible
+    # text but its structured data still said VP of Growth Marketing &
+    # Enablement at PERQ, beside 351/78%/120. A machine reading it got
+    # exactly the pairing the anonymity exists to prevent. The other two
+    # anonymous figure-bearing cases both set this; this one did not.
+    anon=True,
     crumb='Finding the accounts the data could not',
     title='Autonomous AI Prospecting Agent | Amber Fugedi',
     desc='Designing and deploying an autonomous multi-agent AI research workflow that resolved thousands of unlinked websites into a ranked, account-level target list sales could act on.',
