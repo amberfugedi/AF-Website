@@ -10,35 +10,40 @@ Amber's and stay until she fills them.
 
 ## 1. Resume bullets
 
+Each set leads with the resolution rate, because the fact that commercial
+data tools returned nothing and this returned 78% is the rarest thing
+here. Hours saved is demoted to one bullet: it is an estimate, it is
+counterfactual, and it is the most common line in every AI pitch.
+
 ### For a marketing leadership role
 
-- Designed and deployed an autonomous multi-agent AI prospecting workflow
-  that resolved ~3,300 unlinked competitor websites into 351 ranked target
-  accounts, giving sales its first account-level displacement list.
+- Resolved a target list commercial data vendors could not: designed an
+  autonomous multi-agent AI workflow that identified the parent company
+  behind 1,541 competitor-run websites, 78% of those in profile.
 
-- Sized and prioritized a displacement opportunity sales could not see:
-  351 accounts covering ~2,100 competitor sites, ranked by footprint, with
-  the largest running 120 and ten running 33 or more.
+- Built sales its first account-level view of the opportunity — 351
+  accounts covering ~2,100 competitor sites, ranked by footprint, the
+  largest running 120 and ten running 33 or more.
 
-- Cut an estimated [~150] hours of manual SDR research to minutes of
-  oversight per run, with a scheduled agent that ran daily for a month
-  unattended.
+- Ran it daily for a month with minutes of oversight per run, covering
+  work estimated at [~150] hours of manual SDR research.
 
 ### For a RevOps / AI-enablement role
 
-- Built an unattended multi-agent workflow on Claude that processes 100
-  records per cycle across four parallel sub-agents, with batch state
-  tracking, coverage verification and entity normalization written back
-  to a shared database.
+- Solved an entity-resolution problem commercial tooling could not:
+  matched ~3,300 customer websites to parent companies at a 78% rate on
+  in-profile sites, with 3% unreachable, via an unattended multi-agent
+  workflow on Claude.
 
-- Set the guardrails that made agent output safe for sales to act on:
-  evidence snippet required for every match, research-only scope with no
-  CRM writes, and a full stop rather than partial writes on failure.
+- Designed the batching and state model that let it run a month
+  unattended: 100 records per cycle across four parallel sub-agents, with
+  coverage verification and entity normalization written back to a shared
+  database.
 
-- Researched 2,300 websites in month one at a 78% identification rate on
-  in-profile sites and 3% unreachable, surfacing 292 net-new target
-  accounts. [Add accuracy check if done, e.g. "spot-checked X matches with
-  Y% accuracy."]
+- Made the output safe for sales to act on — a verbatim evidence snippet
+  required for every match, research-only scope with no CRM writes, and a
+  full stop rather than partial writes on failure. [Add accuracy check if
+  done, e.g. "spot-checked X matches with Y% accuracy."]
 
 ---
 
@@ -68,12 +73,13 @@ rather than partial writes if anything breaks.
 
 ### Results
 
-First month, about 70% through the list: 2,300 sites researched, 3%
-unreachable, parent company identified on 1,541 — a 78% hit rate on
-in-profile sites. 292 accounts from the agent alone; with earlier data,
-351 covering ~2,100 competitor sites, the largest running 120. Replaced
-an estimated [~150] hours of manual research. [Add pipeline or
-opportunities sourced if known.] [Add accuracy check if done.]
+The agent identified the parent company behind 1,541 sites — 78% of
+those in profile. First month, about 70% through the list: 2,300
+researched, 3% unreachable. 292
+accounts from the agent alone; with earlier data, 351 covering ~2,100
+competitor sites, the largest running 120. Work estimated at [~150]
+hours of manual research. [Add pipeline or opportunities sourced once
+sales has worked the list.] [Add accuracy check if done.]
 
 ### What it shows about how I work
 
@@ -86,9 +92,9 @@ any list of signals.
 
 ## 3. LinkedIn "Featured" caption
 
-> Designed an autonomous multi-agent AI agent that turned ~3,300
-> unlinked websites into 351 ranked target accounts — and the guardrails
-> that made sales trust the output.
+> Our data tools returned nothing on 3,300 websites. An autonomous AI
+> agent I designed resolved 78% of them into 351 ranked target accounts,
+> with evidence attached to every match.
 
 Alternates if that runs long in the card:
 
