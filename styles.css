@@ -10077,6 +10077,38 @@ footer p,
 }
 .cst-nav a:hover { color: var(--ink); }
 .cst-nav a[aria-current] { color: var(--coral-deep); border-bottom-color: var(--coral-deep); }
+
+/* ---- The section nav on a phone ----
+   It is a horizontal scroller and always was, but it read as broken
+   rather than scrollable (Amber, 2026-12-18, photo of /projects/
+   ai-prospecting-agent): the active item gets scrolled into view, so
+   the bar came to rest with half a word at the left edge, and both
+   ends were chopped 47px inside the screen with nothing to say there
+   was more to the right.
+
+   Snap stops it resting mid-item. The mask fades the cut instead of
+   slicing it, short on the left so the first item is not dimmed at
+   rest. No full-bleed: .cst-nav is position: sticky, and the usual
+   100vw + translateX trick creates a containing block and kills the
+   stick. Affects all ten case studies; the bug was in the template. */
+@media (max-width: 760px) {
+  /* Edge to edge. The bar sat 47px inside each screen edge, so a sticky
+     element that should feel attached to the top of the window read as
+     a floating white strip. Negative inline margins rather than
+     100vw + translateX, because a transform would make this its own
+     containing block and the stick would stop working. */
+  .cst-nav {
+    margin-top: clamp(24px, 3vw, 36px);
+    margin-inline: calc(50% - 50vw);
+  }
+  .cst-nav ul {
+    padding-inline: 20px;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 30px), transparent);
+            mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 30px), transparent);
+  }
+  .cst-nav li { scroll-snap-align: start; }
+}
 /* The section nav belongs to the reading body. Without a shared container it
    sticks to the top of the viewport over the related work, the CTA and the
    footer, which are not sections it lists. */
