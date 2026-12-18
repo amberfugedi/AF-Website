@@ -743,6 +743,86 @@ REL = ('              <li><a href="%s"><span class="cst-rel-tag">%s</span>'
        '<span class="cst-rel-go">Read the case study<span aria-hidden="true">&nbsp;&rarr;</span></span></a></li>')
 
 
+# ---- 11. Autonomous AI prospecting agent --------------------------------
+# Amber, 2026-12-18. Anonymous by instruction: no employer, no industry,
+# no competitor, no data sources. She confirmed on 2026-12-18 that the
+# figures are cleared for publication after I raised that these are a
+# competitor's install-base size and her employer's displacement
+# targeting, which is a different kind of figure from her own
+# performance data. Carries no job title: "VP of Growth Marketing &
+# Enablement" plus "B2B SaaS" is one click from a homepage that names
+# the employer, so the hero says "In-house - B2B SaaS" and nothing more,
+# the way the flagship does.
+#
+# Two brackets are hers and stay until she fills them: the ~150 hour
+# estimate and the accuracy spot-check. No pipeline figure exists yet.
+CASES.append(dict(
+    slug='ai-prospecting-agent',
+    crumb='Finding the accounts the data could not',
+    title='Autonomous AI Prospecting Agent | Amber Fugedi',
+    desc='Designing and deploying an autonomous multi-agent AI research workflow that resolved thousands of unlinked websites into a ranked, account-level target list sales could act on.',
+    eyebrow=SYS_CAT,
+    h1='Finding the accounts the data could not',
+    intro='A competitor&#8217;s customers were visible only as thousands of individual websites, with no link to the organizations that buy. The data providers could not make that connection, so there was no account-level view of the opportunity and no way to size it.',
+    meta=[('Context', 'In-house &middot; B2B SaaS'),
+          ('Role', 'Designed the system and the rules it runs on'),
+          ('Focus', 'Competitive displacement, account research, AI enablement'),
+          ('Built with', 'Claude, as a scheduled multi-agent workflow')],
+    blocks=[
+        sec('The opening nobody could reach',
+            'The information was public and commercially useless at the same time. Thousands of sites, each one a customer of a competitor, and nothing connecting them to the organizations that actually sign contracts. Commercial data tools returned nothing on them.',
+            'So there was no target list, no way to rank anyone by how much of the competitor&#8217;s footprint they represented, and no way to tell the business how large the opportunity was. The work that would have answered it was weeks of manual research nobody was going to do.',
+            nav='The opening'),
+        sec('What I built',
+            'An autonomous multi-agent workflow that runs every weekday unattended. A main agent takes a hundred sites at a time from a shared database and splits them across four sub-agents running in parallel. Each one identifies the buying organization behind a site and records a verbatim evidence snippet for the match, or marks the site out-of-profile or unreachable.',
+            'The main agent then merges the results, verifies that every site in the batch was accounted for, normalizes company names so the same organization does not appear three ways, writes everything back, and posts a short summary for review. A dashboard rolls it up into a ranked, exportable target list ordered by how much of the competitor&#8217;s footprint each account represents.'),
+        sec('The hard part was judgment',
+            'The plumbing is the easy half. What took the work was deciding what the agent should conclude: the buying company as against the owner or the vendor, in-profile as against out, and the point at which evidence is too thin to count as a match at all.',
+            'Those rules are the difference between a list sales uses and a list sales stops trusting after the third wrong name.',
+            nav='Judgment'),
+        calls('The guardrails', [
+            ('Research only',
+             'No CRM writes. A bad run cannot reach the system of record; the worst case is a row in a staging database that a person rejects.'),
+            ('Evidence for every match',
+             'A verbatim snippet, so any row can be checked against its source in seconds. The output is auditable rather than asserted.'),
+            ('No guessing',
+             'Where the evidence is thin the agent marks the site instead of choosing the likeliest answer. That is why 3% came back unreachable rather than filled in.'),
+            ('A full stop, not a partial write',
+             'If anything breaks the run ends rather than leaving half a batch behind, because a half-finished batch is harder to notice than a failed one.'),
+        ]),
+        metrics('What it produced',
+                [('351', 'ranked target accounts, covering roughly 2,100 competitor sites', 'first month, about 70% through the list'),
+                 ('78%', 'of in-profile sites resolved to the organization behind them', '1,541 sites identified'),
+                 ('120', 'competitor sites run by the largest single account', 'ten accounts run 33 or more')],
+                'A target list that did not exist before, ranked by footprint so sales '
+                'could start at the top. 2,300 sites researched in the first month, 3% '
+                'unreachable. The identification rate is how often the agent found an '
+                'answer, not how often the answer was right.'
+                # Markers live in COMMENTS, the way every other one on the site does.
+                # The first draft put them in the visible note, which would have
+                # shipped "{{ADJUST}}~150 hours" to readers.
+                '<!-- {{ADJUST}} The ~150 hour estimate is off the page until it has a '
+                'defensible calculation behind it. It is the weakest figure in the set '
+                'and the easiest to challenge; the page does not need it. -->'
+                '<!-- {{ADJUST}} Add the accuracy spot-check once a sample is validated, '
+                'e.g. "spot-checked 100 matches, X% correct". That turns the sentence '
+                'above from a caveat into a result. -->'),
+        sec('What it says about how I work',
+            'I saw a commercial opening the tooling could not reach and built the system to work it. The principle underneath is auditable before clever: every match carries its evidence, the agent stops rather than half-finishes, and a person reads the summary before anyone acts on it.',
+            'The pattern transfers. Any list of signals &#8212; websites, job posts, technology installs &#8212; resolves into ranked target accounts the same way, and the expensive part is never the research. It is deciding what counts as evidence and what to do when the evidence runs out.',
+            nav='How I work'),
+        anon(ANON_NOTE),
+    ],
+    related=[('/projects/business-intelligence', 'Systems, technology &amp; AI',
+              'Building the reporting the business plans from',
+              'The same instinct, pointed inward: build the thing the business cannot buy.'),
+             ('/projects/demand-generation-to-revenue', 'Leadership &amp; growth',
+              'Connecting demand generation to revenue',
+              'Where a target list has to end up to matter.')],
+    cta=CTA_HIRE,
+))
+
+
 def render(c, nav, foot):
     head = HEAD.format(title=c['title'], desc=c['desc'], slug=c['slug'],
                        crumb=c.get('crumb', c['h1']))

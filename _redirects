@@ -57,6 +57,7 @@
 /work-robert-james-restoration.html       /projects/robert-james-restoration       301!
 /work-a2-exteriors.html                   /projects/a2-exteriors                   301!
 /work-business-intelligence.html          /projects/business-intelligence          301!
+/work-ai-prospecting-agent.html           /projects/ai-prospecting-agent           301!
 
 # ---- WordPress URLs still in the index --------------------------------
 # One-to-one to the closest equivalent, not a blanket redirect to home.
@@ -119,3 +120,4 @@
 /projects/a2-exteriors                   /work-a2-exteriors.html                   200
 /projects/business-intelligence          /work-business-intelligence.html          200
 /projects/culture-team                   /work-culture-team.html                  200
+/projects/ai-prospecting-agent           /work-ai-prospecting-agent.html          200
