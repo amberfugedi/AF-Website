@@ -14,13 +14,6 @@
 # were simply absent. Each is inert on a site that behaves like this one,
 # which is why they go in without a staged rollout.
 #
-# NO Content-Security-Policy here, deliberately. A useful one would need
-# script-src 'self', and the site has inline <script> blocks on four pages
-# plus 29 inline onload handlers, so it would have to carry
-# 'unsafe-inline' — which removes most of what a CSP is for. Doing it
-# properly means hashing those scripts or moving them into main.js, and
-# that is a change to the pages, not a header. Worth doing; not worth
-# pretending a permissive CSP is protection.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -38,3 +31,30 @@
     # with an error nobody would connect back to a header set years
     # earlier. Not worth the trap for a capability no script here uses.
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()"
+    # Content-Security-Policy, added 2026-12-23 once the pages could carry
+    # one. script-src is 'self' with no 'unsafe-inline' and no hashes: the
+    # 29 inline onload handlers became a data attribute switched in
+    # main.js, the /services and /expertise blocks moved into main.js, and
+    # the course pages' pre-paint flag became boot.js. Nothing inline is
+    # left to allow.
+    #
+    # style-src keeps 'unsafe-inline' and that is not an oversight: there
+    # are 29 <noscript><style> blocks and six style attributes, and an
+    # injected stylesheet cannot execute. It is the weak directive in a
+    # policy whose point is the strong one above it.
+    #
+    # Everything else is 'self' because everything else is first-party.
+    # Fonts are the only third party. Merch images look remote but arrive
+    # through /.netlify/images on this origin, and shop.js only ever
+    # fetches /api/shop/*, so img-src and connect-src need nothing added —
+    # verified against the live shop with 24 images loading under this
+    # exact policy.
+    #
+    # frame-ancestors repeats X-Frame-Options for browsers that prefer it.
+    # No upgrade-insecure-requests: every URL here is already https, so it
+    # would only mask a mistake instead of surfacing it.
+    #
+    # Tested before shipping: all 29 pages rendered under this policy with
+    # zero violations, and the toggles, cards, font swap and the course
+    # buy flag were each exercised afterwards.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"

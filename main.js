@@ -2,6 +2,25 @@
 (function () {
   "use strict";
 
+  /* ---------- Web fonts ----------
+     The head carries <link rel="preload" as="style"> for the Google
+     Fonts CSS and then the same URL as a stylesheet at media="print",
+     so it downloads without blocking render and applies only once it
+     is switched to all. That switch used to be an inline
+     onload="this.media='all'" on every one of the 29 pages, which is
+     an inline event handler and the reason a Content-Security-Policy
+     could not have script-src 'self'. Same job, same file, no inline
+     code (2026-12-23).
+
+     Running here rather than earlier costs nothing measurable: the
+     preload above it has already fetched the CSS at high priority, so
+     this is a style recalc on a file the browser is holding, not a
+     network wait. The <noscript> copy in the head still covers a
+     reader with JavaScript off. First statement in the file so it
+     happens before any of the work below. */
+  var fontCss = document.querySelector('link[data-font-css]');
+  if (fontCss) fontCss.media = "all";
+
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Living aura ----------
@@ -966,4 +985,97 @@
   /* ---------- Footer year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ================= Moved out of the pages, 2026-12-23 =================
+     These three ran as inline <script> on /services and /expertise. Inline
+     is what stops a Content-Security-Policy using script-src 'self', and
+     they are the only reason a real policy was not already on the site.
+
+     Each was already an IIFE that returns early when its elements are not
+     on the page, so running them everywhere costs one failed querySelector
+     per page and changes nothing. Moved verbatim; the only edit is the
+     indentation needed to sit inside this file's own IIFE. They now run
+     deferred rather than at parse time, which is right for all three:
+     every one of them binds listeners to elements that must already
+     exist. (The course pages' pre-paint flag is the opposite case and
+     went to its own synchronous boot.js instead.) */
+
+  /* ---- /services — "What sounds like you?" card grid ---- */
+  /* ---- What sounds like you? — card grid ---- */
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.sp-card'));
+      if (!cards.length) return;
+
+      function setOpen(card, on) {
+        var btn = card.querySelector('.sp-open');
+        card.classList.toggle('open', on);
+        btn.setAttribute('aria-expanded', String(on));
+      }
+
+      cards.forEach(function (card) {
+        var openBtn  = card.querySelector('.sp-open');
+        var closeBtn = card.querySelector('.sp-close');
+
+        openBtn.addEventListener('click', function () {
+          /* the front button is a toggle; only one card open at a time */
+          var willOpen = !card.classList.contains('open');
+          cards.forEach(function (c) { setOpen(c, willOpen && c === card); });
+        });
+
+        closeBtn.addEventListener('click', function () {
+          setOpen(card, false);
+          openBtn.focus();
+        });
+
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && card.classList.contains('open')) {
+            setOpen(card, false);
+            openBtn.focus();
+          }
+        });
+      });
+    }());
+
+  /* ---- /expertise — hero graphic hover focus ---- */
+  /* ---- Expertise hero graphic: hover focus ----
+       A data attribute rather than :has(), which lost its own specificity
+       duel and dimmed every circle at once. Pointer only: no focus ring
+       work here because the graphic is decorative and every label is
+       repeated as a real heading in "Where I help" below. */
+    (function () {
+      var svg = document.querySelector('.xph');
+      if (!svg || !window.matchMedia('(hover: hover)').matches) return;
+      svg.querySelectorAll('[data-area]').forEach(function (g) {
+        g.addEventListener('pointerenter', function () {
+          svg.setAttribute('data-focus', g.getAttribute('data-area'));
+        });
+        g.addEventListener('pointerleave', function () {
+          svg.removeAttribute('data-focus');
+        });
+      });
+      svg.addEventListener('pointerleave', function () { svg.removeAttribute('data-focus'); });
+    }());
+
+  /* ---- /expertise — one capability list open at a time ---- */
+  /* ---- Where I help: one capability list open at a time ---- */
+    (function () {
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+      if (!rows.length) return;
+      function set(row, on) {
+        var btn = row.querySelector('.ch-toggle');
+        if (!btn) return;
+        row.classList.toggle('open', on);
+        btn.setAttribute('aria-expanded', String(on));
+        btn.querySelector('.ch-sign').textContent = on ? '\u2212' : '+';
+        btn.querySelector('.ch-toggle-t').textContent = on ? 'Hide details' : 'What this can include';
+      }
+      rows.forEach(function (row) {
+        var btn = row.querySelector('.ch-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var open = !row.classList.contains('open');
+          rows.forEach(function (r) { set(r, open && r === row); });
+        });
+      });
+    }());
 })();

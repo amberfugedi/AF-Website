@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" data-font-css>
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
   </noscript>
@@ -799,50 +799,7 @@
   </footer>
   <!-- ============ /SHARED FOOTER ============ -->
 
-  <script>
-  /* ---- Expertise hero graphic: hover focus ----
-     A data attribute rather than :has(), which lost its own specificity
-     duel and dimmed every circle at once. Pointer only: no focus ring
-     work here because the graphic is decorative and every label is
-     repeated as a real heading in "Where I help" below. */
-  (function () {
-    var svg = document.querySelector('.xph');
-    if (!svg || !window.matchMedia('(hover: hover)').matches) return;
-    svg.querySelectorAll('[data-area]').forEach(function (g) {
-      g.addEventListener('pointerenter', function () {
-        svg.setAttribute('data-focus', g.getAttribute('data-area'));
-      });
-      g.addEventListener('pointerleave', function () {
-        svg.removeAttribute('data-focus');
-      });
-    });
-    svg.addEventListener('pointerleave', function () { svg.removeAttribute('data-focus'); });
-  }());
-  </script>
 
-  <script>
-  /* ---- Where I help: one capability list open at a time ---- */
-  (function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.ch'));
-    if (!rows.length) return;
-    function set(row, on) {
-      var btn = row.querySelector('.ch-toggle');
-      if (!btn) return;
-      row.classList.toggle('open', on);
-      btn.setAttribute('aria-expanded', String(on));
-      btn.querySelector('.ch-sign').textContent = on ? '\u2212' : '+';
-      btn.querySelector('.ch-toggle-t').textContent = on ? 'Hide details' : 'What this can include';
-    }
-    rows.forEach(function (row) {
-      var btn = row.querySelector('.ch-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var open = !row.classList.contains('open');
-        rows.forEach(function (r) { set(r, open && r === row); });
-      });
-    });
-  }());
-  </script>
   <script src="/main.js" defer></script>
 </body>
 </html>
