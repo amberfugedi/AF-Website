@@ -8,3 +8,33 @@
     "https://images-api\\.printify\\.com/.*",
     "https://d123s6f1z9g2wk\\.cloudfront\\.net/files/.*",
   ]
+
+# Security headers, added 2026-12-23. HSTS was already being sent and
+# http and the apex both 301 to https, so transport was fine; these four
+# were simply absent. Each is inert on a site that behaves like this one,
+# which is why they go in without a staged rollout.
+#
+# NO Content-Security-Policy here, deliberately. A useful one would need
+# script-src 'self', and the site has inline <script> blocks on four pages
+# plus 29 inline onload handlers, so it would have to carry
+# 'unsafe-inline' — which removes most of what a CSP is for. Doing it
+# properly means hashing those scripts or moving them into main.js, and
+# that is a change to the pages, not a header. Worth doing; not worth
+# pretending a permissive CSP is protection.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Nothing on the site frames anything, so no legitimate framing breaks.
+    X-Frame-Options = "DENY"
+    # Stops a browser guessing a type for a response and running it.
+    X-Content-Type-Options = "nosniff"
+    # Full URLs stop leaking to third parties; the origin still goes, so
+    # referral analytics keeps working.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # The site asks for none of these, so refuse them at the door.
+    # payment=() is deliberately NOT in the list. Stripe Checkout redirects
+    # away today so it would be inert, but this domain sells things, and
+    # the day someone embeds Stripe Elements it would break the checkout
+    # with an error nobody would connect back to a header set years
+    # earlier. Not worth the trap for a capability no script here uses.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()"

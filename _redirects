@@ -4,6 +4,18 @@
 # file is shadowed by that file unless the status is forced.
 # screenshots, attached_assets, undefined and the bare .md catch-all were
 # added 2026-11-18 during the IP review; the rest already existed.
+#
+# /tools/* was missing until 2026-12-23 and all four generators were being
+# served at 200. That is worse than leaked source: shell.py's anonymize()
+# explains in prose that the Person schema "carries worksFor: PERQ on every
+# page" and is stripped from the anonymized case studies, and build.py
+# repeats it fifteen lines above the AI prospecting case and its figures.
+# Anyone who opened either file learned which employer the anonymous case
+# studies are about, which is the one thing the 2026-12-02 decision exists
+# to prevent. .agents/* is added alongside it: dot-prefixed paths appear to
+# 404 on their own, but .claude/* was never left to that assumption either.
+/tools/*            /404.html  404!
+/.agents/*          /404.html  404!
 /TODO.md            /404.html  404!
 /CLAUDE.md          /404.html  404!
 /*.md               /404.html  404!
